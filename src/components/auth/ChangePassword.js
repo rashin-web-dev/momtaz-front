@@ -1,0 +1,208 @@
+
+import React, { useContext } from "react";
+import { useChangePasswordMutation } from "../../redux/services/auth/registerAPI";
+import { useFormik } from "formik";
+import { useNavigate } from "react-router-dom";
+import Swal from 'sweetalert2';
+import Box from '@mui/material/Box';
+import HeadShake from 'react-reveal/HeadShake';
+import { FaUserEdit } from "react-icons/fa";
+import { PasswordInput } from "./PasswordInput";
+import { UserContext } from "../../UserContext";
+
+
+// 09076566666
+
+
+
+
+export default function ChangePassword({ setChangePass, setExpanded, user_id }) {
+    // const [remember, setRemember] = useState(JSON.parse(localStorage.getItem('remember')));
+    const [ChangePassword, { error, isError }] = useChangePasswordMutation();
+
+    const navigate = useNavigate();
+    console.log(user_id)
+
+    const form = useFormik({
+        initialValues: {
+            password: "", repassword: "", checkboxField: false,
+        },
+    
+        onSubmit: async (values, { setSubmitting, resetForm }) => {
+            if (isError) {
+                console.log(error.data.json());
+            } else {
+                const response = await ChangePassword({
+                    id: user_id,
+                    password: String(values.password),
+                });
+        
+                if (response.data) {
+                    localStorage.removeItem("user");
+        
+                    Swal.fire({
+                        icon: 'success',
+                        text: response.data
+                    }).then(() => {
+                        // Callback function after the Swal modal is closed
+                        resetForm();
+                    });
+        
+                    const redirectUrl = localStorage.getItem('redirectUrl');
+                    if (redirectUrl) {
+                        navigate(`${redirectUrl}`);
+                    } else {
+                        navigate('/');
+                        setExpanded(false);
+                        setChangePass(false);
+                    }
+        
+                    setTimeout(() => {
+                        setSubmitting(false);
+                    }, 2000);
+                } else {
+                    Swal.fire({
+                        icon: 'warning',
+                        text: response.error.data,
+                    }).then(() => {
+                        // Callback function after the Swal modal is closed
+                        resetForm();
+                    });
+                }
+    
+            }
+
+        },
+        validate: (values) => {
+            const errors = {};
+            if (!values.password) {
+                errors.password = 'رمز عبور خود رابنویسید'
+            } else if ((values.password).length < 4) {
+                errors.password = 'رمز عبور باید حداقل 4 کارکتر یا عدد باشد'
+            }
+            if (!values.repassword) {
+                errors.repassword = 'تکرار رمز جدید را وارد کنید'
+
+            }
+            if (values.password !== values.repassword) {
+                errors.repassword = 'رمز عبور و تکرار آن باهم مغایرت دارند'
+            }
+            return errors
+        }
+    })
+
+
+    return (
+        <div dir="rtl" className=" relative top-16 ">
+            <Box position='relative' marginBottom={15}>
+                <Box
+                    maxWidth={{ sm: 720, md: 1236 }}
+                    width={1}
+                    margin='0 auto'
+                    paddingX={2}
+                    paddingY={{ xs: 4, sm: 6, md: 8 }}
+                    paddingBottom={10}
+                >
+
+
+                    <div className="    relative py-3  max-w-xs md:max-w-xl sm:mx-auto m-auto ">
+                        <div className="relative px-4  pb-10 pt-5 bg-[#ffffff71] backdrop-blur-[9px]  shadow-2xl   z-[90]  rounded-md ">
+                            {/* < Link to='/'>
+                                <img className=' relative right-0 cursor-pointer h-[4.5rem] ' src='../../../media/logo/light_logo.png' alt='logo' />
+                            </Link> */}
+                            <button className=" text-gray-600" onClick={() => { setExpanded(false); setChangePass(false) }}>
+                                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                            </button>
+
+
+                            <div className="max-w-md mx-auto pt-6 text-grey font-bold">
+                                <div className="flex justify-between items-center mb-2">
+                                    <div className=" flex gap-2 justify-center items-center">
+                                        <FaUserEdit size={20} />
+                                        <h4>تغییر رمز عبور</h4>
+
+                                    </div>
+                                    {/* <div className=" flex gap-1 cursor-pointer" onClick={() => navigate(-1)}>
+                                        <span>بازگشت</span>
+                                        <AiFillBackward size={25} />
+                                    </div> */}
+                                </div>
+                                <div className="divide-y divide-gray-200">
+                                    <form  onSubmit={form.handleSubmit}>
+                                        <div className="  leading-6 space-y-2 text-gray-700  sm:leading-7   text-sm child:text-white child:md:text-light-blue child:md:dark:text-white  ">
+
+                                            <HeadShake bottom >
+                                                {form.errors.mobile_number && form.touched.mobile_number &&
+                                                    <span className=" block text-gold !mb-5 ">
+                                                        <Box sx={{
+                                                            // color: theme.palette.primary.main,
+                                                        }}>{form.errors.mobile_number}
+                                                        </Box>
+                                                    </span>}
+                                            </HeadShake>
+                                            <div className="relative">
+                                                <PasswordInput
+                                                    id="password"
+                                                    name="password"
+                                                    value={form.values.password}
+                                                    onChange={form.handleChange}
+                                                    onBlur={form.handleBlur}
+                                                    placeholder="رمز عبور"
+                                                />
+                                            </div>
+                                            <HeadShake bottom >
+                                                {form.errors.password && form.touched.password &&
+                                                    <span className=" block pl-5 text-gold !mb-5 ">
+                                                        <Box sx={{
+                                                            // color: theme.palette.primary.main,
+                                                        }}>{form.errors.password}
+                                                        </Box>
+                                                    </span>}
+                                            </HeadShake>
+                                            <div className="relative">
+                                                <PasswordInput
+                                                    id="repassword"
+                                                    name="repassword"
+                                                    value={form.values.repassword}
+                                                    onChange={form.handleChange}
+                                                    onBlur={form.handleBlur}
+                                                    placeholder="تکرار رمز عبور"
+                                                />
+                                            </div>
+                                            <HeadShake bottom >
+                                                {form.errors.repassword && form.touched.repassword &&
+                                                    <span className=" block pl-5 text-gold !mb-5 ">
+                                                        <Box sx={{
+                                                            // color: theme.palette.primary.main,
+                                                        }}>{form.errors.repassword}
+                                                        </Box>
+                                                    </span>}
+                                            </HeadShake>
+
+
+
+                                            <div class=" bg-[#e6e4e4ee] backdrop-blur-[2px]   mt-2 relative mx-auto max-w-md rounded-lg  from-pink-300 to-blue-300  flex   bg-gradient-to-tr from-pink-300 to-blue-300 p-0.5 shadow-lg">
+                                                <button
+                                                    type="submit"
+                                                    onClick={form.submitForm}
+                                                    disabled={form.isSubmitting}
+                                                    class=" w-full  m-[0.1rem] text-lg font-bold inline-block rounded bg-neutral-50 px-6 pb-2   uppercase leading-normal 
+                                                    text-grey hover:text-secondary-900 flex-1  backdrop-brightness-150 shadow-2xl   py-3 focus:bg-neutral-100 focus:shadow-[0_8px_9px_-4px_rgba(203,203,203,0.3),0_4px_18px_0_rgba(203,203,203,0.2)] focus:outline-none focus:ring-0 active:bg-neutral-200 active:shadow-[0_8px_9px_-4px_rgba(203,203,203,0.3),0_4px_18px_0_rgba(203,203,203,0.2)]  ">
+                                                    {form.isSubmitting ? <span className=" pt-3">درحال بارگذاری...</span> : <span>ارسال</span>}
+                                                </button>
+                                            </div>
+
+
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </Box>
+            </Box>
+        </div>
+    );
+}

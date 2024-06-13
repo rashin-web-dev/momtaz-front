@@ -1,0 +1,564 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap');
+
+/*  */
+body{
+    background-color: #ebebec83;
+}
+.video-player-wrapper {
+    position: relative;
+    /* width: 100%; */
+    max-width: 800px;
+    margin: 0 auto;
+    /* border: 1px solid #ccc; */
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: #000;
+}
+div{
+    text-wrap: pretty !important;
+}
+.VideoPlayer-module_videoContainer__3wLzP {
+    width: -webkit-fill-available !important;
+    object-fit: fill !important;
+    /* border: 5px solid #BF953F; */
+}
+
+.custom-play-pause-button {
+    background-color: #BF953F;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.custom-play-pause-button:hover {
+    background-color: #BF953F;
+}
+
+.image-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.image-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.image-wrapper.active {
+    opacity: 1;
+}
+
+.custom-shape {
+    clip-path: polygon(40% 0%, 40% 20%, 100% 20%, 100% 80%, 40% 80%, 40% 100%, 0% 50%);
+
+}
+
+.nav_items {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.nav_items:after {
+    display: block;
+    content: '';
+    width: inherit;
+    padding-bottom: 1.2rem;
+    border-bottom: solid 4px #BF953F;
+    transform: scaleX(0);
+    transition: transform 250ms ease-in-out;
+    margin-bottom: 0.5rem;
+}
+.nav_items.single:after {
+    padding-bottom: 0.5rem;
+}
+
+.swal2 , .swal2-popup , .swal2-toast , .swal2-icon-success , .swal2-show , .swal2-title{
+    font-family: 'Yekan Bakh'!important;
+    text-align: center;
+}
+
+
+.student:after {
+    width: 5rem;
+}
+
+.nav_items:hover:after {
+    transform: scaleX(1);
+}
+
+.background-animate {
+    background-size: 400%;
+
+    -webkit-animation: AnimationName 3s ease infinite;
+    -moz-animation: AnimationName 3s ease infinite;
+    animation: AnimationName 3s ease infinite;
+}
+
+@keyframes AnimationName {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.react-datepicker__input-container input {
+    padding-left: 0.4rem;
+    border-radius: 0.2rem;
+}
+
+.react-datepicker__input-container input:focus {
+    border: none;
+    outline: none;
+}
+
+@layer base {
+
+    @font-face {
+        font-family: 'Yekan Bakh';
+        src: local('Yekan Bakh'), local('Yekan-Bakh'),
+            /* url('../public/static/styles/fonts/Barlow/BarlowCondensed-Regular.ttf') format('woff2'); */
+            url('../public/static/styles/fonts/Yekan_Bakh.ttf') format('woff2');
+
+        font-weight: 400;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'Vazir Bold';
+        src: local('vazir Bold'), local('vazir-Bold'),
+            /* url('../public/static/styles/fonts/Barlow/BarlowCondensed-Regular.ttf') format('woff2'); */
+            url('../public/static/styles/fonts/vazir-font-v18.0.0/Vazir-Bold.woff2') format('woff2');
+        font-weight: 400;
+        font-style: bold;
+    }
+    @font-face {
+        font-family: 'Vazir Light';
+        src: local('vazir Light'), local('vazir-Light'),
+            /* url('../public/static/styles/fonts/Barlow/BarlowCondensed-Regular.ttf') format('woff2'); */
+            url('../public/static/styles/fonts/vazir-font-v18.0.0/Vazir-Light.woff2') format('woff2');
+        font-weight: 400;
+        font-style: light;
+    }
+    @font-face {
+        font-family: 'BYekan';
+        src: local('BYekan'), local('BYekan'),
+            /* url('../public/static/styles/fonts/Barlow/BarlowCondensed-Regular.ttf') format('woff2'); */
+            url('../public/static/styles/fonts/BYekan.ttf') format('woff2');
+
+        font-weight: 300;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'Barlow Regular';
+        src: local('Barlow Regular'), local('Barlow-Regular'),
+            /* url('../public/static/styles/fonts/Barlow/BarlowCondensed-Regular.ttf') format('woff2'); */
+            url('../public/static/styles/fonts/Barlow/BarlowCondensed-Regular.ttf') format('woff2');
+
+        font-weight: 400;
+        font-style: normal;
+    }
+
+    @font-face {
+        font-family: 'Iran Sanse';
+        src: local('Iran Sanse'), local('Iran-Sanse'),
+            /* url('../public/static/styles/fonts/Barlow/BarlowCondensed-Regular.ttf') format('woff2'); */
+            url('../public/static/styles/fonts/iran/woff/IRANSansX-Medium.woff') format('woff');
+
+        font-weight: 400;
+        font-style: normal;
+    }
+
+    @font-face {
+        font-family: 'Iran Sanse Light';
+        src: local('Iran Sanse Light'), local('Iran-Sanse-Light'),
+            /* url('../public/static/styles/fonts/Barlow/BarlowCondensed-Regular.ttf') format('woff2'); */
+            url('../public/static/styles/fonts/iran/woff/IRANSansX-Light.woff') format('woff');
+
+        font-weight: 400;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'Iran Sanse Web';
+        src: local('Iran Sanse Web'), local('Iran-Sanse-Web'),
+            /* url('../public/static/styles/fonts/Barlow/BarlowCondensed-Regular.ttf') format('woff2'); */
+            url('../public/static/styles/fonts/iransansweb.ttf') format('ttf');
+
+        font-weight: 400;
+        font-style: normal;
+    }
+
+    @font-face {
+        font-family: 'Chalk';
+        src: local('Chalk'), local('Chalk'),
+            url('../public/static/styles/fonts/Chalk-Regular.ttf') format('truetype');
+
+        font-weight: 400;
+        font-style: normal;
+    }
+
+    @font-face {
+        font-family: 'Marker';
+        src: local('Marker'), local('Marker'),
+            url('../public/static/styles/fonts/PermanentMarker-Regular.ttf') format('truetype');
+
+    }
+
+    @font-face {
+        font-family: 'ChalklineOutline';
+        src: local('ChalklineOutline'), local('ChalklineOutline'),
+            url('../public/static/styles/fonts/ChalklineOutline-AjZM.otf') format('otf');
+
+        /* font-style: normal; */
+    }
+
+    @font-face {
+        font-family: 'Kalam-Bold';
+        src: local('Kalam-Bold'), local('Kalam-Bold'),
+            url('../public/static/styles/fonts/Kalam/Kalam-Bold.ttf') format('truetype');
+
+
+    }
+
+    @font-face {
+        font-family: 'Kalam-Light';
+        src: local('Kalam-Light'), local('Kalam-Light'),
+            url('../public/static/styles/fonts/Kalam/Kalam-Light.ttf') format('truetype');
+
+    }
+
+    @font-face {
+        font-family: 'Kalam-Regular';
+        src: local('Kalam-Regular'), local('Kalam-Regular'),
+            url('../public/static/styles/fonts/Kalam/Kalam-Regular.ttf') format('truetype');
+
+
+    }
+
+
+
+}
+
+@layer components {
+    .leading-paint {
+        line-height: 0.25rem !important;
+    }
+}
+
+
+/* @layer components {
+    .arrow-button {
+        @apply relative inline-block px-4 py-2 bg-gray-300 border-none outline-none cursor-pointer text-lg font-bold;
+
+        &::before,
+        &::after {
+            @apply content "";
+            @apply absolute top-1/2 transform -translate-y-1/2 w-4 h-4 bg-black;
+        }
+
+        &::before {
+            @apply left-4 border-t-2 border-l-2 transform rotate-45;
+        }
+
+        &::after {
+            @apply right-4 border-t-2 border-r-2 transform rotate-45;
+        }
+    }
+
+    .arrow-button__text {
+        @apply relative z-10;
+    }
+} */
+
+/* swipper */
+.swiper-slide img {
+    display: block;
+    /* width: 100%;
+    height: 100%; */
+    object-fit: cover;
+}
+
+
+.swiper {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+.swiper-pagination-bullet {
+    width: 20px;
+    height: 20px;
+    text-align: center;
+    line-height: 20px;
+    font-size: 0px;
+    color: #000;
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.swiper-pagination-bullet-active {
+    color: #fff;
+    background: #BF953F !important;
+}
+
+.swiper-slide {
+    margin: auto !important;
+}
+
+/*
+\ .swiper-button-prev {
+    display: none !important;
+}
+
+.swiper-button-prev,
+ {
+    display: none !important;
+} */
+.swiper-button-next,
+.swiper-rtl .swiper-button-prev {
+    top: 8rem !important;
+    display: none !important;
+    box-shadow: none !important;
+
+
+}
+
+.swiper-button-prev,
+.swiper-rtl .swiper-button-next {
+    /* left: 0rem; */
+    /* right: 3rem; */
+    top: 8rem !important;
+    display: none !important;
+    box-shadow: none !important;
+
+}
+
+.swiper.swiper-initialized.swiper-horizontal.mySwiper.swiper-backface-hidden {
+    height: auto !important;
+    border: none;
+    box-shadow: none !important;
+
+
+}
+
+.swiper-pagination.swiper-pagination-clickable.swiper-pagination-bullets.swiper-pagination-horizontal {
+    position: static;
+    margin-top: 4rem;
+}
+
+
+/* course card */
+.ribbon {
+    --f: 10px;
+    /* control the folded part*/
+    --r: 15px;
+    /* control the ribbon shape */
+    --t: 6.5rem;
+    /* the top offset */
+
+    position: absolute;
+    inset: var(--t) calc(-1*var(--f)) auto auto;
+    padding: 0 10px var(--f) calc(10px + var(--r));
+    clip-path:
+        polygon(0 0, 100% 0, 100% calc(100% - var(--f)), calc(100% - var(--f)) 100%,
+            calc(100% - var(--f)) calc(100% - var(--f)), 0 calc(100% - var(--f)),
+            var(--r) calc(50% - var(--f)/2));
+    background: #BF953F;
+    box-shadow: 0 calc(-1*var(--f)) 0 inset #0005;
+}
+
+
+
+/* course card */
+
+/* info ribbon */
+.info {
+    position: relative;
+    margin: 0 auto 20px;
+    padding: 10px 40px;
+    text-align: center;
+    background-color: #BF953F;
+}
+
+.info::before,
+.info::after {
+    content: '';
+    width: 80px;
+    height: 100%;
+    background-color: #BF953F;
+
+    /* position ribbon ends behind and slightly lower */
+    position: absolute;
+    z-index: -1;
+    top: 20px;
+
+    /* clip ribbon end shape */
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 25% 50%);
+
+    /* draw and position the folded ribbon bit */
+    background-image: linear-gradient(45deg, transparent 50%, #957535 50%);
+    background-size: 20px 20px;
+    background-repeat: no-repeat;
+    background-position: bottom right;
+}
+
+.info::before {
+    left: -60px;
+}
+
+.info::after {
+    right: -60px;
+    transform: scaleX(-1);
+    /* flip horizontally */
+}
+
+.arrow-pointer {
+    width: -webkit-fill-available;
+    height: 50px;
+    background: #BF953F;
+    position: relative;
+
+    &:after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 0;
+        height: 0;
+        border-left: 25px solid #ffffff;
+        border-top: 25px solid transparent;
+        border-bottom: 25px solid transparent;
+    }
+
+    &:before {
+        content: '';
+        position: absolute;
+        right: -25px;
+        bottom: 0;
+        width: 0;
+        height: 0;
+        border-left: 25px solid #BF953F;
+        border-top: 25px solid transparent;
+        border-bottom: 25px solid transparent;
+    }
+}
+
+
+/* end info ribbon */
+/* .card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+} */
+/* .card .image {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+} */
+.card .image img {
+    /* width: 100%; */
+    transition: .5s;
+}
+.card:hover .image img {
+    /* opacity: .5; */
+    top: 2rem;
+    transform: translateX(30%);/*100%*/
+    z-index: 99;
+}
+.card .details {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 60%;/*100%*/
+    height: 100%;
+    background: #BF953F;
+    transition: .5s;
+    transform-origin: right;
+    transform: perspective(2000px) rotateY(-90deg);
+}
+
+.card:hover .details {
+    transform: perspective(2000px) rotateY(0deg);
+}
+.card:hover .card-name{
+    top: 6rem;
+    z-index: 99;
+    margin-right: 6rem;
+}
+.card:hover .card-branch{
+    display: none;
+}
+.card .card-branch{
+    transition: .5s;
+}
+.card .details .center {
+    padding: 20px;
+    text-align: center;
+    background: #fff;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+.card .details .center h1 {
+    margin: 0;
+    padding: 0;
+    color: #ff3636;
+    line-height: 20px;
+    font-size: 20px;
+    text-transform: uppercase;
+}
+.card .details .center h1 span {
+    font-size: 14px;
+    color: #262626;
+}
+.card .details .center p {
+    margin: 10px 0;
+    padding: 0;
+    color: #262626;
+}
+.card .details .center ul {
+    margin: 10px auto 0;
+    padding: 0;
+    display: table;
+}
+.card .details .center ul li {
+    list-style: none;
+    margin: 0 5px;
+    float: left;
+}
+.card .details .center ul li a {
+    display: block;
+    background: #262626;
+    color: #fff;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    text-align: center;
+    transform: .5s;
+}
+.card .details .center ul li a:hover {
+    background: #ff3636;
+}
