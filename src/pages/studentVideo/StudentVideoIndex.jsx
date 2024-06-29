@@ -7,7 +7,7 @@ function StudentVideoIndex() {
     const {data} = useGetStudentVideosQuery()
 
     return (
-        <div  className=" m-auto max-w-[80%]  mb-10">
+        <div  className=" m-auto max-w-[80%]  mb-24">
         <div id='student_vid' className=' relative top-[-3rem]'></div>
 
             <div className=' flex justify-between child:text-gray-700 child:text-[1rem] child:md:text-xl mt-10'>

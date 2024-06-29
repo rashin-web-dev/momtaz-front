@@ -1,15 +1,15 @@
 import React, { useContext } from "react";
 import { Fade, Zoom } from "react-awesome-reveal";
 import VideoPlayer from "./VideoPlayer";
-import { UserContext } from "../UserContext";
-import { useGetPanelQuery } from "../redux/services/auth/Panel";
+// import { UserContext } from "../UserContext";
+// import { useGetPanelQuery } from "../pages/auth/Panel";
 
 
 
 function Info() {
 
-    const { user } = useContext(UserContext);
-    const { data: c_user } = useGetPanelQuery(user?.id);
+    // const { user } = useContext(UserContext);
+    // const { data: c_user } = useGetPanelQuery(user?.id);
 
 
     return (
@@ -47,10 +47,9 @@ function Info() {
                     <img className=' m-auto h-[10rem] w-[10rem] sm:h-[15.5rem] sm:w-[15.5rem] rotate-45  ' src={`../../media/logo/one.gif`} alt='start' />
                 </div>
                 <div>
-                { user? 
+                {/* { user? 
                 <div>
                     <div className=" text-[#ff6c00] drop-shadow-lg m-auto  lg:text-lg xl:text-xl">
-                        {/* <div href="https://www.momtaz-academy.ir/#auth" > */}
                         <Fade delay={1e2} cascade damping={1e-1} >
 
                             <h3 className=" m-auto pt-[0.7rem]">
@@ -64,13 +63,10 @@ function Info() {
                     
                 
             
-                </div>
-                
+                </div>  
                 :
                 <div>
                     <div className=" text-[#ff6c00] drop-shadow-lg m-auto  lg:text-lg xl:text-xl">
-                        {/* <div onClick={handelStart} > */}
-                        {/* <div href="https://www.momtaz-academy.ir/#auth" > */}
                             <h3 className=" m-auto pt-[0.7rem] text-pretty">
                             <Fade delay={1e2} cascade damping={1e-1}>
                             بیا این سفر هیجان انگیز یادگیری زبان را با هم شروع کنیم
@@ -78,12 +74,18 @@ function Info() {
                             </Fade>
                             </h3>
                     </div>
-
-                    
-                
-            
                 </div>
-                }
+                } */}
+                        <div>
+                            <div className=" text-[#ff6c00] drop-shadow-lg m-auto  lg:text-lg xl:text-xl">
+                                <h3 className=" m-auto pt-[0.7rem] text-pretty">
+                                    <Fade delay={1e2} cascade damping={1e-1}>
+                                        بیا این سفر هیجان انگیز یادگیری زبان را با هم شروع کنیم
+
+                                    </Fade>
+                                </h3>
+                            </div>
+                        </div>
                 </div>
                 </div>
             </div>

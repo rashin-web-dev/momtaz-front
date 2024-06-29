@@ -1,6 +1,6 @@
 import React, { createContext, useState, useEffect } from 'react';
 import { jwtDecode } from "jwt-decode";
-import { useRefreshUserMutation } from './redux/services/auth/refreshTokenAPI';
+import { useRefreshUserMutation } from './pages/auth/refreshTokenAPI';
 import queryString from 'query-string';
 
 

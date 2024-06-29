@@ -1,6 +1,6 @@
 
 import React from "react";
-import { useRememberPasswordAPIMutation } from "../../redux/services/auth/registerAPI";
+import { useRememberPasswordAPIMutation } from "../../pages/auth/registerAPI";
 import { useFormik } from "formik";
 import queryString from 'query-string';
 import Swal from 'sweetalert2';

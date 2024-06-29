@@ -6,24 +6,28 @@ import TopHeader from "./components/TopHeader"
 import BaseHeader from "./components/BaseHeader"
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import ScrollToTop from './components/ScrollToTop';
-import AuthRoutes from './AuthRoutes';
+// import AuthRoutes from './AuthRoutes';
 import Footer from './components/Footer';
 import { SearchProvider } from './components/SearchContext';
 import CourseDetail from './pages/course/CourseDetail';
 import TeacherDetail from './pages/teacher/TeacherDetail'
 import VideoList from './components/VideoList';
-import Profile from './pages/Profile/Profile';
+// import Profile from './pages/Profile/Profile';
 
-import Course from './pages/Profile/Course';
+// import Course from './pages/Profile/Course';
 import CourseList from './components/CourseList';
 import TeacherList from './components/TeacherList';
 import About from './pages/about/About';
-import Update from './pages/Profile/Update';
+// import Update from './pages/Profile/Update';
 import Loading from './components/Loading';
 
-const Index = React.lazy(() => import('./components/Index'));
+// const Index = React.lazy(() => import('./components/Index'));
 
-
+const Index = React.lazy(() => {
+  return new Promise(resolve => {
+    setTimeout(() => resolve(import("./components/Index")), 5000);
+  });
+});
 
 
 function App() {
@@ -35,7 +39,7 @@ function App() {
           <BrowserRouter>
             <ScrollToTop />
             <Routes>
-              <Route path="/*" element={<AuthRoutes />} />
+              {/* <Route path="/*" element={<AuthRoutes />} /> */}
               <Route path="/" element={
                 <>
 
@@ -43,8 +47,8 @@ function App() {
                   <BaseHeader />
                   <Suspense fallback={<Loading />}>
                     <Index />
+                    <Footer />
                   </Suspense>
-                  <Footer />
 
                 </>
               } />
@@ -54,6 +58,16 @@ function App() {
                   <TopHeader />
                   <BaseHeader />
                   {/* <Contct /> */}
+                </>
+              } />
+              <Route path="/video/:type" element={
+                <>
+                  <Suspense fallback={<Loading />}>
+                    <TopHeader />
+                    <BaseHeader />
+                    <VideoList />
+                    <Footer />
+                  </Suspense>
                 </>
               } />
               <Route path="/course/:id" element={
@@ -78,29 +92,18 @@ function App() {
                   {/* <Contct /> */}
                 </>
               } />
-              <Route path="/video/:type" element={
-                <>
 
-                  <TopHeader />
-                  <BaseHeader />
-                  <VideoList />
-                  <Footer />
-
-                  {/* <Contct /> */}
-                </>
-              } />
-              <Route path="/panel" element={
+              {/* <Route path="/panel" element={
                 <>
 
                   <TopHeader />
                   <BaseHeader />
                   <Profile />
                   <Footer />
-
-                  {/* <Contct /> */}
                 </>
-              } />
-              <Route path="/user-course" element={
+              } /> */}
+
+              {/* <Route path="/user-course" element={
                 <>
 
                   <TopHeader />
@@ -109,8 +112,8 @@ function App() {
                   <Footer />
 
                 </>
-              } />
-              <Route path="/user-update" element={
+              } /> */}
+              {/* <Route path="/user-update" element={
                 <>
 
                   <TopHeader />
@@ -119,15 +122,21 @@ function App() {
                   <Footer />
 
                 </>
-              } />
-              <Route path="/courses/:type" element={
+              } /> */}
+              {/* <Route path="/courses/:type" element={
                 <>
-
                   <TopHeader />
                   <BaseHeader />
                   <CourseList />
                   <Footer />
-
+                </>
+              } /> */}
+              <Route path="/courses" element={
+                <>
+                  <TopHeader />
+                  <BaseHeader />
+                  <CourseList />
+                  <Footer />
                 </>
               } />
               <Route path="/branch/:id" element={

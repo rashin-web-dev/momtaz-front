@@ -64,7 +64,7 @@ function TeacherDetail() {
         <div>
         <div className=" image w-[10rem] h-[10rem] rounded-md shadow-lg mb-2 md:mb-0 ">
           <img
-            className=" object-fill   p-1  bg-gold rounded-md "
+            className=" object-fill w-full  p-1  bg-gold rounded-md "
             src={teacher?.user?.main_img}
             alt="teacher"
           />

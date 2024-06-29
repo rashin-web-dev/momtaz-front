@@ -1,6 +1,6 @@
 
 import React, { useContext } from "react";
-import { useVerifyUserMutation } from "../../redux/services/auth/verifyAPI";
+import { useVerifyUserMutation } from "../../pages/auth/verifyAPI";
 import { useFormik } from "formik";
 import queryString from 'query-string';
 import Swal from 'sweetalert2';

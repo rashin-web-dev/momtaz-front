@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import "react-responsive-carousel/lib/styles/carousel.min.css";
 import { Link } from "react-router-dom";
 import { Flip } from "react-reveal";
+import { Button } from "@mui/material";
 
 const CourseCard = ({ course }) => {
   const [currentTime, setCurrentTime] = useState(new Date().getTime());
@@ -71,7 +72,7 @@ const CourseCard = ({ course }) => {
                 ...
               </div>
             </div>
-            <Link  to={`/course/${course.id}`}>
+            {/* <Link  to={`/course/${course.id}`}>
             <div class="group flex w-full cursor-pointer items-center justify-center rounded-sm bg-[#BF953F] px-6 sm:py-2 text-white transition">
               <svg
                 class="flex-0 ml-2 h-6 w-12 transition-all group-hover:ml-10"
@@ -89,7 +90,11 @@ const CourseCard = ({ course }) => {
                 ادامه مطلب 
               </div>
             </div>
-            </Link> 
+            </Link>  */}
+
+              <Link to={`/course/${course.id}`}>
+              <Button className="!bg-[#BF953F]  !font-vazir-Light !font-bold w-full" variant="contained">اطلاعات بیشتر</Button>
+              </Link>
           </div>
         </div>
       </div>

@@ -1,19 +1,19 @@
 import React, { useState, useEffect, useRef, useContext } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import Reveal from 'react-reveal/Reveal';
-import Swal from 'sweetalert2';
-import { useNavigate } from "react-router-dom";
-import { UserContext } from '../UserContext';
+// import Swal from 'sweetalert2';
+// import { useNavigate } from "react-router-dom";
+// import { UserContext } from '../UserContext';
 import Search from './search/search';
-import Login from './auth/Login';
-import Register from './auth/Register';
-import CheckMobile from './auth/CheckMobile';
-import Verify from './auth/Verify';
-import ChangePassword from './auth/ChangePassword';
+// import Login from './auth/Login';
+// import Register from './auth/Register';
+// import CheckMobile from './auth/CheckMobile';
+// import Verify from './auth/Verify';
+// import ChangePassword from './auth/ChangePassword';
 import { useLocation } from 'react-router-dom';
 import { Bounce } from "react-reveal";
 import { FaLongArrowAltRight } from "react-icons/fa";
-import { useGetPanelQuery } from '../redux/services/auth/Panel';
+// import { useGetPanelQuery } from '../redux/services/auth/Panel';
 import SideBar from './SideBar';
 import { FaLandmark } from "react-icons/fa6";
 import { GiProgression } from "react-icons/gi";
@@ -30,10 +30,10 @@ const BaseHeader = () => {
     const isMobile = window.innerWidth < 950;
     const [navbar, setNavbar] = useState(false);
     const [openSidebar, setOpenSidebar] = useState(false);
-    const [mobile_number, setMobileNumber] = useState('');
-    const [password, setPassword] = useState('');
-    const [user_id, setUser] = useState(null);
-    const [check_mobile, setCheckMobile] = useState(false);
+    // const [mobile_number, setMobileNumber] = useState('');
+    // const [password, setPassword] = useState('');
+    // const [user_id, setUser] = useState(null);
+    // const [check_mobile, setCheckMobile] = useState(false);
     const { data:learn_vid} = useGetLearnVideosQuery()
     const { data:school_vid} = useGetSchoolVideosQuery()
     const { data:student_vid } = useGetStudentVideosQuery()
@@ -63,47 +63,47 @@ const BaseHeader = () => {
     const open = isMobile && openSidebar;
 
     const navbarRef = useRef(null);
-    const { user, LogoutUser } = useContext(UserContext);
-    const { data: c_user } = useGetPanelQuery(user?.id);
+    // const { user, LogoutUser } = useContext(UserContext);
+    // const { data: c_user } = useGetPanelQuery(user?.id);
 
-    const navigate = useNavigate();
+    // const navigate = useNavigate();
 
     const [expanded, setExpanded] = useState(false);
-    const [login, setLogin] = useState(false);
-    const [register, setRegister] = useState(false);
-    const [rememberPass, setRememberPass] = useState(false);
-    const [verify, setVerify] = useState(false);
-    const [changePass, setChangePass] = useState(false);
+    // const [login, setLogin] = useState(false);
+    // const [register, setRegister] = useState(false);
+    // const [rememberPass, setRememberPass] = useState(false);
+    // const [verify, setVerify] = useState(false);
+    // const [changePass, setChangePass] = useState(false);
 
-    const loginHandle = () => {
-        setExpanded(!expanded);
-        setLogin(true);
-    };
-    const registerHandle = () => {
-        setExpanded(!expanded);
-        setRegister(true);
-    };
+    // const loginHandle = () => {
+    //     setExpanded(!expanded);
+    //     setLogin(true);
+    // };
+    // const registerHandle = () => {
+    //     setExpanded(!expanded);
+    //     setRegister(true);
+    // };
 
-    const logoutHandle = async () => {
-        LogoutUser();
+    // const logoutHandle = async () => {
+    //     LogoutUser();
 
-        const Toast = Swal.mixin({
-            toast: true,
-            position: 'top-end',
-            showConfirmButton: false,
-            timer: 3000,
-            timerProgressBar: true,
-            didOpen: (toast) => {
-                toast.addEventListener('mouseenter', Swal.stopTimer)
-                toast.addEventListener('mouseleave', Swal.resumeTimer)
-            }
-        })
-        Toast.fire({
-            icon: 'success',
-            title: 'با موفقیت خارج شدید'
-        })
-        navigate('/');
-    }
+    //     const Toast = Swal.mixin({
+    //         toast: true,
+    //         position: 'top-end',
+    //         showConfirmButton: false,
+    //         timer: 3000,
+    //         timerProgressBar: true,
+    //         didOpen: (toast) => {
+    //             toast.addEventListener('mouseenter', Swal.stopTimer)
+    //             toast.addEventListener('mouseleave', Swal.resumeTimer)
+    //         }
+    //     })
+    //     Toast.fire({
+    //         icon: 'success',
+    //         title: 'با موفقیت خارج شدید'
+    //     })
+    //     navigate('/');
+    // }
 
     useEffect(() => {
         let timeoutId;
@@ -142,7 +142,7 @@ const BaseHeader = () => {
         } */}
             
                 <div className={`text-md w-full bg-[#ffffff71] backdrop-blur-[9px] shadow-2xl absolute z-[90] top-8  ${expanded ? 'h-screen ' : 'h-[3.8rem] md:h-[4.7rem] transition duration-[900ms] ease-in-out'}`}>
-                    {expanded && login ? (
+                    {/* {expanded && login ? (
                         <Bounce right>
                             <div className="absolute w-full h-full">
                                 <Login expanded={expanded} setExpanded={setExpanded} setLogin={setLogin} setRegister={setRegister} setRememberPass={setRememberPass} />
@@ -172,7 +172,7 @@ const BaseHeader = () => {
                                 <ChangePassword  setLogin={setLogin} user_id={user_id} data={data} setChangePass={setChangePass} expanded={expanded} setExpanded={setExpanded} setRegister={setRegister} setRememberPass={setRememberPass} setVerify={setVerify} />
                             </div>
                         </Bounce >
-                    ) : null))))}
+                    ) : null))))} */}
 
 
                     {/* <div className='  text-sm h-[4.7rem]  w-full bg-[#ffffff71] backdrop-blur-[9px]  shadow-2xl absolute  z-[90] '> */}
@@ -280,18 +280,18 @@ const BaseHeader = () => {
                                                         <Reveal effect="fadeInUp" effectOut="fadeOutLeft">
 
                                                             <li>
-                                                            <Link to={`/video/learn`} state={{videos:learn_vid}}>
+                                                            <Link to={`/video/learn`} state={{ videos: learn_vid, value:"0" }} >
                                                                     <h3 className='text-[1rem] font-semibold nav_items single px-4'> آموزش رایگان</h3>
 
                                                                 </Link>
                                                             </li>
                                                             <li>
-                                                                <Link to={`/video/student`} state={{videos:student_vid, }}>
+                                                            <Link to={`/video/student`} state={{ videos: student_vid, value:"1" }} >
                                                                     <h3 className='text-[1rem] font-semibold nav_items single    px-4 text-justify'> دانش آموزان</h3>
                                                                 </Link>
                                                             </li>
                                                             <li>
-                                                            <Link to={`/video/school`} state={{videos:school_vid, }}>
+                                                            <Link to={`/video/school`} state={{ videos: school_vid, value:"2" }}>
 
                                                                     <h3 className='text-[1rem] font-semibold nav_items  single   px-4 text-justify'>آموزشگاه</h3>
                                                                 </Link>
@@ -302,7 +302,7 @@ const BaseHeader = () => {
                                                         </Reveal>
                                                     </ul>
                                                 </li>
-                                                <li className="relative group list-none">
+                                                {/* <li className="relative group list-none">
                                                     <Link exact='true' className="text-[1rem] font-semibold mb-[69px] " >
                                                         <div className=' flex justify-center gap-1 items-baseline'>
                                                             <h3 className='h-[3.9rem] mt-6'>دوره ها</h3>
@@ -329,7 +329,13 @@ const BaseHeader = () => {
                                                             </li>
                                                         </Reveal>
                                                     </ul>
-                                                </li>
+                                                </li> */}
+                                            <NavLink exact='true' to={`/courses`}>
+                                                <div className=' flex justify-center gap-1 items-baseline'>
+                                                    <h3 className='h-[3.9rem] mt-6 text-[1rem] font-semibold nav_items'>دوره ها</h3>
+                                                    <span><GiProgression /></span>
+                                                </div>
+                                            </NavLink>
                                                 <li className="relative group list-none">
                                                     <Link exact='true' className="text-[1rem] font-semibold mb-[69px] " >
                                                         <div className=' flex justify-center gap-1 items-baseline'>

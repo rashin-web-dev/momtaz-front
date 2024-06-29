@@ -1,7 +1,7 @@
 
 import queryString from 'query-string';
 import Swal from 'sweetalert2';
-import { useLoginUserMutation } from "../../redux/services/auth/loginAPI";
+import { useLoginUserMutation } from "../../pages/auth/loginAPI";
 
 
 

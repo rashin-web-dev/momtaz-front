@@ -1,0 +1,119 @@
+/* HTML: <div class="loader"></div>
+.loader {
+    width: 60px;
+    height: 40px;
+    position: relative;
+}
+
+.loader::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(farthest-side at bottom, #ffc10a 92%, #0000) top /30px 15px,
+        radial-gradient(farthest-side at top left, #0000 92%, #ffc10a) bottom left / 15px 20px,
+        radial-gradient(farthest-side at top right, #0000 92%, #ffc10a) bottom right/ 15px 20px,
+        linear-gradient(#ffc10a 0 0) bottom/30px 26px;
+    background-repeat: no-repeat;
+    transform-origin: 50% -3px;
+    animation: l10-1 .5s infinite alternate linear;
+}
+
+.loader::before {
+    content: "";
+    position: absolute;
+    inset: -6px calc(50% - 10px) -10px;
+    background:
+        radial-gradient(farthest-side, #ff9f04 90%, #0000) top /10px 10px,
+        radial-gradient(farthest-side, #ff9f04 90%, #0000) bottom/20px 20px;
+    background-repeat: no-repeat;
+    transform-origin: 50% 3px;
+    animation: l10-2 .5s infinite alternate linear;
+}
+
+@keyframes l10-1 {
+    0% {
+        transform: rotate(-30deg)
+    }
+
+    100% {
+        transform: rotate(30deg)
+    }
+}
+
+@keyframes l10-2 {
+    0% {
+        transform: rotate(-20deg)
+    }
+
+    100% {
+        transform: rotate(20deg)
+    }
+} */
+ /* HTML: <div class="loader"></div> */
+ .loader {
+     --c1: #673b14;
+     --c2: #f8b13b;
+     width: 40px !important;
+     height: 80px !important;
+     border-top: 4px solid var(--c1);
+     border-bottom: 4px solid var(--c1);
+     background: linear-gradient(90deg, var(--c1) 2px, var(--c2) 0 5px, var(--c1) 0) 50%/7px 8px no-repeat;
+     display: grid;
+     overflow: hidden;
+     animation: l5-0 2s infinite linear;
+ }
+
+ .loader::before,
+ .loader::after {
+     content: "";
+     grid-area: 1/1;
+     width: 75%;
+     height: calc(50% - 4px);
+     margin: 0 auto;
+     border: 2px solid var(--c1);
+     border-top: 0;
+     box-sizing: content-box;
+     border-radius: 0 0 40% 40%;
+     -webkit-mask:
+         linear-gradient(#000 0 0) bottom/4px 2px no-repeat,
+         linear-gradient(#000 0 0);
+     -webkit-mask-composite: destination-out;
+     mask-composite: exclude;
+     background:
+         linear-gradient(var(--d, 0deg), var(--c2) 50%, #0000 0) bottom /100% 205%,
+         linear-gradient(var(--c2) 0 0) center/0 100%;
+     background-repeat: no-repeat;
+     animation: inherit;
+     animation-name: l5-1;
+ }
+
+ .loader::after {
+     transform-origin: 50% calc(100% + 2px);
+     transform: scaleY(-1);
+     --s: 3px;
+     --d: 180deg;
+ }
+
+ @keyframes l5-0 {
+     80% {
+         transform: rotate(0)
+     }
+
+     100% {
+         transform: rotate(0.5turn)
+     }
+ }
+
+ @keyframes l5-1 {
+
+     10%,
+     70% {
+         background-size: 100% 205%, var(--s, 0) 100%
+     }
+
+     70%,
+     100% {
+         background-position: top, center
+     }
+ }

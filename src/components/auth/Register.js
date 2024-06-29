@@ -1,6 +1,6 @@
 
 import React, { useState } from "react";
-import { useCreateUserMutation, } from '../../redux/services/auth/registerAPI';
+import { useCreateUserMutation, } from '../../pages/auth/registerAPI';
 import { useFormik } from "formik";
 import queryString from 'query-string';
 import Swal from 'sweetalert2';

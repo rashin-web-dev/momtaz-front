@@ -2,7 +2,7 @@ import React from 'react';
 import { Zoom, JackInTheBox } from 'react-awesome-reveal';
 function IndexAbout() {
     return (
-        <div className=" child:mb-[8rem] child:bg-[white] child:p-2 my-24 flex justify-between flex-wrap items-baseline child:m-auto">
+        <div className=" child:mb-[8rem] child:bg-[white] child:p-2 md:my-24 mb-8  flex justify-between flex-wrap items-baseline child:m-auto">
 
             <div className='   my-32  flex flex-col justify-between rounded-md shadow-md h-[7rem] w-[14rem]'>
             <span className="animate_span text-center">آموزش تخصصی کودکان</span>
@@ -42,7 +42,7 @@ function IndexAbout() {
                 </div>
             </div>
     
-            <div className='my-32  flex flex-col justify-between rounded-md shadow-md  h-[7rem] w-[14rem]'>
+            <div className='mb-32 md:my-32  flex flex-col justify-between rounded-md shadow-md  h-[7rem] w-[14rem]'>
             <span className="animate_span text-center">محیط شاد ومثبت</span>
                 <div className="children_training" id="happy">
                     <Zoom>

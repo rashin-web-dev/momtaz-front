@@ -1,6 +1,6 @@
 import React, {useContext, useEffect} from 'react';
 import { UserContext } from '../../UserContext';
-import { useGetScoreQuery } from '../../redux/services/auth/Panel';
+import { useGetScoreQuery } from '../auth/Panel';
 import { useNavigate } from "react-router-dom";
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';

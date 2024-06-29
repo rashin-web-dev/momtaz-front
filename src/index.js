@@ -10,7 +10,8 @@ import { UserProvider } from './UserContext';
 import ErrorBoundary from './components/ErrorBoundary';
 
 
-
+if (process.env.NODE_ENV !== "test")
+  console.log = () => { };
 
 ReactDOM.render(
   <React.StrictMode>

@@ -4,8 +4,8 @@ import { ImExit } from "react-icons/im";
 import { UserContext } from '../UserContext';
 import { ImProfile } from "react-icons/im";
 import { FaUserEdit } from "react-icons/fa";
-import { useGetPanelQuery } from '../redux/services/auth/Panel';
-import { useUpdateUserProfileMutation } from '../redux/services/auth/registerAPI';
+import { useGetPanelQuery } from '../pages/auth/Panel';
+import { useUpdateUserProfileMutation } from '../pages/auth/registerAPI';
 import Swal from 'sweetalert2';
 import { IoLibrary } from "react-icons/io5";
 

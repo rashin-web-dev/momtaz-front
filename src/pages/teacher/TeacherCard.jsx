@@ -97,18 +97,7 @@ const TeacherCard = ({ teacher }) => {
           <div class="details right-[6rem] w-12 ">
             {/* <h4 className=" relative flex flex-col justify-between top-16 right-[9rem] font-vazir-Bold text-grey">معرفی استاد</h4> */}
             <div class="group w-[15rem] transition-all group-hover:ml-10 relative top-[4.2rem] -right-[1rem] flex cursor-pointer items-center justify-center rounded-sm text-grey  hover:drop-shadow-lg px-6 sm:py-2  ">
-              {/* <svg
-                class="flex-0  h-6 w-2 transition-all group-hover:ml-10"
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                stroke="white"
-              >
-                <path
-                  style={{ fill: "#ff8e31" }}
-                  d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z"
-                />
-              </svg> */}
+
               <div class="group flex w-full items-center font-vazir-Bold text-sm justify-center rounded-sm py-1 text-center font-bold">
                 معرفی استاد
               </div>

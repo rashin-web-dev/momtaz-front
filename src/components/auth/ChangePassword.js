@@ -1,6 +1,6 @@
 
 import React, { useContext } from "react";
-import { useChangePasswordMutation } from "../../redux/services/auth/registerAPI";
+import { useChangePasswordMutation } from "../../pages/auth/registerAPI";
 import { useFormik } from "formik";
 import { useNavigate } from "react-router-dom";
 import Swal from 'sweetalert2';

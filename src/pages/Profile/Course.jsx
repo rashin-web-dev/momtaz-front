@@ -10,11 +10,11 @@ import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
 import { UserContext } from "../../UserContext";
-import { useGetPanelQuery } from "../../redux/services/auth/Panel";
+import { useGetPanelQuery } from "../auth/Panel";
 import Score from './Score';
 import Button from '@mui/material/Button';
 import Modal from '@mui/material/Modal';
-import { useGetScoreQuery } from '../../redux/services/auth/Panel';
+import { useGetScoreQuery } from '../auth/Panel';
 
 
 

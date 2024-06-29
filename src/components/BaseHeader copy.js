@@ -13,7 +13,7 @@ import ChangePassword from './auth/ChangePassword';
 import { useLocation } from 'react-router-dom';
 import { Bounce } from "react-reveal";
 import { FaLongArrowAltRight } from "react-icons/fa";
-import { useGetPanelQuery } from '../redux/services/auth/Panel';
+import { useGetPanelQuery } from '../pages/auth/Panel';
 import SideBar from './SideBar';
 import { FaLandmark } from "react-icons/fa6";
 import { GiProgression } from "react-icons/gi";

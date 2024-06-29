@@ -17,7 +17,7 @@ import SchoolVideoIndex from '../pages/SchoolVideo/SchoolVideoIndex';
 function Index() {
 
     return (
-        <div dir='rtl' className=' ' >
+        <div dir='rtl' className='' >
             {/* <Suspense fallback={<div className=' h-screen bg-gold w-full'>Loading ... </div>}> */}
                 <Gallery />
             {/* </Suspense> */}
