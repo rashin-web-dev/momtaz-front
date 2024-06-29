@@ -39,6 +39,7 @@ function TeacherDetail() {
   const { data } = useGetTeacherQuery();
   const { slug } = useParams();
   const teacher = data?.find((teacher) => teacher.slug === slug);
+  console.log(teacher);
   // const activeIndex = Math.floor(
   //     (currentTime / 2000) % (teacher?.book?.length || 1)
   // );
@@ -62,13 +63,13 @@ function TeacherDetail() {
       {console.log(teacher)}
       <div className="flex justify-between flex-wrap">
         <div>
-        <div className=" image w-[10rem] h-[10rem] rounded-md shadow-lg mb-2 md:mb-0 ">
-          <img
-            className=" object-fill w-full  p-1  bg-gold rounded-md "
-            src={teacher?.user?.main_img}
-            alt="teacher"
-          />
-        </div>
+          <div className=" image w-[10rem] h-[10rem] rounded-md shadow-lg mb-2 md:mb-0 ">
+            <img
+              className=" object-fill w-full  p-1  bg-gold rounded-md "
+              src={teacher?.user?.main_img}
+              alt="teacher"
+            />
+          </div>
           <Bounce top>
             <div className=" flex mb-8 justify-start gap-1 md:mt-10 text-lg  items-baseline">
               {/* <div className=" card-name w-max font-vazir-Bold flex  hover:drop-shadow-xl justify-start gap-1 pt-2 mr-2 relative -top-8"> */}
@@ -127,10 +128,40 @@ function TeacherDetail() {
         )}
       </div>
       <div class="w-full ">
-        <div class="">
-          <div className=" mt-5 text-justify  text-lg leading-5 ">
-            {teacher?.Skills}
-          </div>
+        <div class=" mt-5 md:mt-0">
+          {teacher?.Skills && (
+            <div>
+              <he3>مهارت ها:</he3>
+              <div className=" mb-5 text-justify  text-lg leading-5 ">
+                {teacher?.Skills}
+              </div>
+            </div>
+          )}
+          {teacher?.work_experience && (
+            <div>
+              <he3>سوابق:</he3>
+              <div className=" mb-5 text-justify  text-lg leading-5 ">
+                {teacher?.work_experience}
+              </div>
+            </div>
+          )}
+
+          {teacher?.work_experience && (
+            <div>
+              <he3>اطلاعات بیش تر:</he3>
+              <div className=" mb-5 text-justify  text-lg leading-5 ">
+                {teacher?.work_experience}
+              </div>
+            </div>
+          )}
+          {teacher?.education && (
+            <div>
+              <he3>تحصیلات:</he3>
+              <div className=" mb-5 text-justify  text-lg leading-5 ">
+                {teacher?.education}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>
