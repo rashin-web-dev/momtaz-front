@@ -40,7 +40,7 @@ const CourseCard = ({ course }) => {
 
         <div className="">
           <div className="flex justify-between">
-            <h4 class="text-md  font-bold  text-right">
+            <h4 class="text-[1.2rem]  font-bold  text-right">
               {course.course_name}
             </h4>
             <div className="image-container w-[6.5rem] h-[9.1rem] rounded-sm flex">
@@ -64,7 +64,7 @@ const CourseCard = ({ course }) => {
           </div>
 
           <div>
-            <div class="w-full md:w-2/3">
+            <div class="w-full">
               <div class="">
                 <div className=" text-grey overflow-ellipsis text-justify overflow-hidden text-sm  h-24">
                   {course.more_information}

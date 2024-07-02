@@ -167,7 +167,7 @@ const SideBar = ({ navbar, handleSidebarClose, setOpenSidebar, openSidebar, open
                                         </li>
                                         <li>
                                         <Link to={`/video/student`} state={{ videos: student_vid, value:"1" }}>
-                                                <h3 className='text-[1rem] font-semibold nav_items single  px-4'> دانش آموزان</h3>
+                                                <h3 className='text-[1rem] font-semibold nav_items single  px-4'> زبان آموزان</h3>
                                             </Link>
                                         </li>
                                         <li>

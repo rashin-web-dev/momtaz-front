@@ -148,7 +148,7 @@ function VideoList() {
                                         : " text-grey font-Yekan-Bakh text-[0.9rem] font-semibold"
                                         }   `}
                                 >
-                                   دانش آموزان{" "}
+                                   زبان آموزان{" "}
                                 </span>
                             }
                         />

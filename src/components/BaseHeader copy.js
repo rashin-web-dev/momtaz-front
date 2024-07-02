@@ -331,7 +331,7 @@ const BaseHeader = () => {
                                                             </li>
                                                             <li>
                                                                 <Link to={`/video/student`} state={{videos:student_vid, }}>
-                                                                    <h3 className='text-[1rem] font-semibold nav_items single  px-8 student w-40 text-justify'> دانش آموزان</h3>
+                                                                    <h3 className='text-[1rem] font-semibold nav_items single  px-8 student w-40 text-justify'> زبان آموزان</h3>
                                                                 </Link>
                                                             </li>
                                                             <li>
