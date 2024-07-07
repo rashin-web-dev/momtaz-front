@@ -5,10 +5,14 @@ export const galleryAPI = createApi({
     baseQuery: fetchBaseQuery({baseUrl:'https://api.momtaz-academy.ir/'}),
     endpoints: (builder) => ({
         getPicture: builder.query({
-            query: ()=>'gallery/picture/?is_active=true&media_type=5',
+            query: ()=>'gallery/picture/?is_active=true&media_type__slug=header',
+            providesTags: ['picture'],
+        }),
+        getmobilePicture: builder.query({
+            query: ()=>'gallery/picture/?is_active=true&media_type__slug=mobile-header',
             providesTags: ['picture'],
         }),
 
     })
 })
-export const {useGetPictureQuery,} = galleryAPI;
+export const {useGetPictureQuery, useGetmobilePictureQuery} = galleryAPI;
