@@ -73,13 +73,13 @@ function TeacherDetail() {
           <Bounce top>
             <div className=" flex mb-8 justify-start gap-1 md:mt-10 text-lg  items-baseline">
               {/* <div className=" card-name w-max font-vazir-Bold flex  hover:drop-shadow-xl justify-start gap-1 pt-2 mr-2 relative -top-8"> */}
-              <h4 class="text-md  font-bold  text-right">
+              <h4 class="text-md  font-bold  text-right mb-1">
                 {teacher?.user?.name}
               </h4>
-              <h4 class="text-md  font-bold  text-right">
+              <h4 class="text-md  font-bold  text-right mb-1">
                 {teacher?.user?.family}
               </h4>
-              <BiSolidLeftArrow />
+              <BiSolidLeftArrow style={{marginTop:'0.5rem'}} />
             </div>
           </Bounce>
           <div className=" mb-5 text-lg  flex gap-5 flex-wrap md:gap-16 font-bold child:mb-2 child:flex child:flex-col child:items-center ">
@@ -131,34 +131,34 @@ function TeacherDetail() {
         <div class=" mt-5 md:mt-0">
           {teacher?.Skills && (
             <div>
-              <he3>مهارت ها:</he3>
-              <div className=" mb-5 text-justify  text-lg leading-5 ">
+              <he3 className="text-secondary-900">مهارت ها:</he3>
+              <div className=" mb-5 text-justify  text-lg leading-5 text-text_grey ">
                 {teacher?.Skills}
               </div>
             </div>
           )}
           {teacher?.work_experience && (
             <div>
-              <he3>سوابق:</he3>
-              <div className=" mb-5 text-justify  text-lg leading-5 ">
+              <he3 className="text-secondary-900">سوابق:</he3>
+              <div className=" mb-5 text-justify  text-lg leading-5 text-text_grey ">
                 {teacher?.work_experience}
               </div>
             </div>
           )}
 
-          {teacher?.work_experience && (
+          {teacher?.education && (
             <div>
-              <he3>اطلاعات بیش تر:</he3>
-              <div className=" mb-5 text-justify  text-lg leading-5 ">
-                {teacher?.work_experience}
+              <he3 className="text-secondary-900">تحصیلات:</he3>
+              <div className=" mb-5 text-justify  text-lg leading-5 text-text_grey ">
+                {teacher?.education}
               </div>
             </div>
           )}
-          {teacher?.education && (
+          {teacher?.work_experience && (
             <div>
-              <he3>تحصیلات:</he3>
-              <div className=" mb-5 text-justify  text-lg leading-5 ">
-                {teacher?.education}
+              <he3 className="text-secondary-900">اطلاعات بیش تر:</he3>
+              <div className=" mb-5 text-justify  text-lg leading-5 text-text_grey ">
+                {teacher?.work_experience}
               </div>
             </div>
           )}

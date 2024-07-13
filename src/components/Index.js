@@ -9,6 +9,7 @@ import LearnVideoIndex from '../pages/learnVideo/LearnVideoIndex';
 import StudentVideoIndex from '../pages/studentVideo/StudentVideoIndex';
 import IndexAbout from '../pages/about/IndexAbout';
 import SchoolVideoIndex from '../pages/SchoolVideo/SchoolVideoIndex';
+import "react-responsive-carousel/lib/styles/carousel.min.css"; // requires a loader
 
 // const Gallery = React.lazy(() => import('./Gallery'));
 

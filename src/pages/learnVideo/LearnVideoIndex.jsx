@@ -18,7 +18,7 @@ function LearnVideoIndex() {
                     <div >آموزش رایگان</div>
                 </div>
             <div >
-                <Link to={`/video/learn`} state={{videos:data}}>مشاهده همه</Link>
+                <Link to={`/video/learn`}  state={{ videos: data, value: "2" }}>مشاهده همه</Link>
                 
             </div>
         </div>

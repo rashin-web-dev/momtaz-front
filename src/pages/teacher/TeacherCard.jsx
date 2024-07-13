@@ -41,7 +41,7 @@ const TeacherCard = ({ teacher }) => {
         className="card relative w-[16rem] h-[9rem] flex flex-col justify-between  shadow-lg   rounded-md bg-[white]"
       >
         <Link to={`/teacher/${teacher.slug}`}>
-          <div className=" card-name w-max font-vazir-Bold flex  hover:drop-shadow-xl justify-start gap-1 pt-2 mr-2 relative -top-8">
+          <div className=" text-secondary-900 card-name w-max font-vazir-Bold flex  hover:drop-shadow-xl justify-start gap-1 pt-2 mr-2 relative -top-8">
             <h4 class="text-md  font-bold  text-right">
               {teacher?.user?.name}
             </h4>
@@ -84,9 +84,7 @@ const TeacherCard = ({ teacher }) => {
             ))}
           </div>
           <div className="card-branch  font-vazir-Bold text-sm  text-center font-bold text-grey">
-            <h4 className="left-16 -top-20 relative " >
-              شعبه
-            </h4>
+            <h4 className="left-16 -top-20 relative ">شعبه</h4>
             <h4 class=" left-6 -top-20 relative">
               {branch(teacher?.user?.branch)}
             </h4>
@@ -97,7 +95,6 @@ const TeacherCard = ({ teacher }) => {
           <div class="details right-[6rem] w-12 ">
             {/* <h4 className=" relative flex flex-col justify-between top-16 right-[9rem] font-vazir-Bold text-grey">معرفی استاد</h4> */}
             <div class="group w-[15rem] transition-all group-hover:ml-10 relative top-[4.2rem] -right-[1rem] flex cursor-pointer items-center justify-center rounded-sm text-grey  hover:drop-shadow-lg px-6 sm:py-2  ">
-
               <div class="group flex w-full items-center font-vazir-Bold text-sm justify-center rounded-sm py-1 text-center font-bold">
                 معرفی استاد
               </div>
