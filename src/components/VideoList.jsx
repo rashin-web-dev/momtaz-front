@@ -9,6 +9,8 @@ import { useGetLearnVideosQuery } from '../redux/services/gallery/videoAPI';
 import { useGetSchoolVideosQuery } from '../redux/services/gallery/videoAPI';
 import { useGetStudentVideosQuery } from '../redux/services/gallery/videoAPI';
 import { makeStyles } from "@mui/styles";
+import { DefaultPlayer as Video } from "react-html5video";
+import "react-html5video/dist/styles.css";
 
 
 const useStyle = makeStyles({
@@ -44,7 +46,6 @@ function VideoList() {
     };
     
     // console.log(location)
-    const [filteredVideos, setFilteredVideos] = useState([]);
 
     function CustomTabPanel(props) {
         const { children, value, index, ...other } = props;
@@ -94,7 +95,6 @@ function VideoList() {
 
     useEffect(() => {
         console.log(type);
-        console.log('typetypetypetypetypetypetypetypetypetype');
         // paramType(type);
         // setVideos(location.state?.videos)
         if (location.state){
@@ -107,109 +107,205 @@ function VideoList() {
             paramType(type);
         }
         // setVideos(location.state?.videos || []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [location.state]);
 
     return (
-        <div dir='rtl' className='max-w-[80%] m-auto pt-[10rem]'>
-            <Box sx={{ width: '100%' }}>
-                <Box >
-                    <Tabs value={value} centered variant='fullWidth'
-                        classes={{
-                            indicator: classes.indicator,
-                            TabIndicatorProps: classes.TabIndicatorProps
-
-                        }}
-                        onChange={handleChange} aria-label="basic tabs example">
-                        <Tab
-                            className={`${value === 0
-                                ? " bg-grey rounded-lg"
-                                : "  bg-gold rounded-md"
-                                } px-6 py-0 h-10 ml-2 my-3`}
-                            label={
-                                <span
-                                    className={`${value === 0
-                                        ? " text-gold font-Yekan-Bakh text-[0.9rem] font-semibold"
-                                        : " text-grey font-Yekan-Bakh text-[0.9rem] font-semibold"
-                                        }   `}
-                                >
-                                    آموزش رایگان{" "}
-                                </span>
-                            }
-                        />
-                        <Tab
-                            className={`${value === 1
-                                ? "bg-gold  rounded-md"
-                                : "bg-gold  rounded-md"
-                                } px-3 mx-1 my-3`}
-                            label={
-                                <span
-                                    className={`${value === 1
-                                        ? " text-gold font-Yekan-Bakh text-[0.9rem] font-semibold"
-                                        : " text-grey font-Yekan-Bakh text-[0.9rem] font-semibold"
-                                        }   `}
-                                >
-                                   زبان آموزان{" "}
-                                </span>
-                            }
-                        />
-                        <Tab
-                            className={`${value === 2
-                                ? "bg-gold  rounded-md"
-                                : "bg-gold  rounded-md"
-                                } px-3 mx-1 my-3`}
-                            label={
-                                <span
-                                    className={`${value === 2
-                                        ? " text-gold font-Yekan-Bakh text-[0.9rem] font-semibold"
-                                        : " text-grey font-Yekan-Bakh text-[0.9rem] font-semibold"
-                                        }   `}
-                                >
-                                    آموزشگاه{" "}
-                                </span>
-                            }
-                        />
-                    </Tabs>
-                </Box>
-                <CustomTabPanel value={value} index={0}>
-                    <section className='flex gap-10 justify-between flex-wrap h-auto'>
-                        {videos?.map((video) => (
-                            <div key={video.id} className='m-auto rounded-lg bg-zinc-700 w-[16rem] h-[21rem] shadow-md transition duration-300 ease-in-out hover:bg-yellow-300 hover:rotate-[-4deg]'>
-                                <video width='200' height='300' className="h-full w-full rounded-lg object-fill shadow-md" controls>
-                                    <source src={video?.main_video} type="video/mp4" />
-                                    Your browser does not support the video tag.
-                                </video>
-                            </div>
-                        ))}
-                    </section>
-                </CustomTabPanel>
-                <CustomTabPanel value={value} index={1}>
-                    <section className='flex gap-10 justify-between flex-wrap h-auto'>
-                        {videos?.map((video) => (
-                            <div key={video.id} className='m-auto rounded-lg bg-zinc-700 w-[16rem] h-[21rem] shadow-md transition duration-300 ease-in-out hover:bg-yellow-300 hover:rotate-[-4deg]'>
-                                <video width='200' height='300' className="h-full w-full rounded-lg object-fill shadow-md" controls>
-                                    <source src={video?.main_video} type="video/mp4" />
-                                    Your browser does not support the video tag.
-                                </video>
-                            </div>
-                        ))}
-                    </section>
-                </CustomTabPanel>
-                <CustomTabPanel value={value} index={2}>
-                    <section className='flex gap-10 justify-between flex-wrap h-auto'>
-                        {videos?.map((video) => (
-                            <div key={video.id} className='m-auto rounded-lg bg-zinc-700 w-[16rem] h-[21rem] shadow-md transition duration-300 ease-in-out hover:bg-yellow-300 hover:rotate-[-4deg]'>
-                                <video width='200' height='300' className="h-full w-full rounded-lg object-fill shadow-md" controls>
-                                    <source src={video?.main_video} type="video/mp4" />
-                                    Your browser does not support the video tag.
-                                </video>
-                            </div>
-                        ))}
-                    </section>
-                </CustomTabPanel>
-
-
-            </Box>
-        </div>
+      <div dir="rtl" className="max-w-[80%] m-auto pt-[10rem]">
+        <Box sx={{ width: "100%" }}>
+          <Box>
+            <Tabs
+              value={value}
+              centered
+              variant="fullWidth"
+              classes={{
+                indicator: classes.indicator,
+                TabIndicatorProps: classes.TabIndicatorProps,
+              }}
+              onChange={handleChange}
+              aria-label="basic tabs example"
+            >
+              <Tab
+                className={`${
+                  value === 0 ? " bg-grey rounded-lg" : "  bg-gold rounded-md"
+                } px-6 py-0 h-10 ml-2 my-3`}
+                label={
+                  <span
+                    className={`${
+                      value === 0
+                        ? " text-gold font-Yekan-Bakh text-[0.9rem] font-semibold"
+                        : " text-grey font-Yekan-Bakh text-[0.9rem] font-semibold"
+                    }   `}
+                  >
+                    آموزش رایگان{" "}
+                  </span>
+                }
+              />
+              <Tab
+                className={`${
+                  value === 1 ? "bg-gold  rounded-md" : "bg-gold  rounded-md"
+                } px-3 mx-1 my-3`}
+                label={
+                  <span
+                    className={`${
+                      value === 1
+                        ? " text-gold font-Yekan-Bakh text-[0.9rem] font-semibold"
+                        : " text-grey font-Yekan-Bakh text-[0.9rem] font-semibold"
+                    }   `}
+                  >
+                    زبان آموزان{" "}
+                  </span>
+                }
+              />
+              <Tab
+                className={`${
+                  value === 2 ? "bg-gold  rounded-md" : "bg-gold  rounded-md"
+                } px-3 mx-1 my-3`}
+                label={
+                  <span
+                    className={`${
+                      value === 2
+                        ? " text-gold font-Yekan-Bakh text-[0.9rem] font-semibold"
+                        : " text-grey font-Yekan-Bakh text-[0.9rem] font-semibold"
+                    }   `}
+                  >
+                    آموزشگاه{" "}
+                  </span>
+                }
+              />
+            </Tabs>
+          </Box>
+          <CustomTabPanel value={value} index={0}>
+            <section className="flex gap-10 justify-between flex-wrap h-auto">
+              {videos?.map((video) => (
+                <div
+                  // style={{ opacity: isVideoLoaded ? 1 : 0 }}
+                  key={video.id}
+                  className=" m-auto rounded-lg bg-zinc-700 w-[16rem] h-[21rem] shadow-md transition duration-300 ease-in-out hover:bg-yellow-300 hover:rotate-[-4deg]"
+                >
+                  <Video
+                    width="100%"
+                    height="100%"
+                    className="!h-[21rem] w-full rounded-lg object-fill shadow-md"
+                    // autoPlay
+                    loop
+                    // muted
+                    controls={[
+                      "PlayPause",
+                      "Seek",
+                      "Time",
+                      "Volume",
+                      // "Fullscreen",
+                    ]}
+                    // poster="http://sourceposter.jpg"
+                    onCanPlayThrough={() => {
+                      // Do stuff
+                    }}
+                  >
+                    <source src={video.main_video} type="video/mp4" />
+                    <track
+                      width="100%"
+                      height="100%"
+                      className="!h-[21rem] w-full rounded-lg object-fill shadow-md"
+                      label="English"
+                      kind="subtitles"
+                      srcLang="en"
+                      src={video.main_video}
+                      default
+                    />
+                  </Video>
+                </div>
+              ))}
+            </section>
+          </CustomTabPanel>
+          <CustomTabPanel value={value} index={1}>
+            <section className="flex gap-10 justify-between flex-wrap h-auto">
+              {videos?.map((video) => (
+                <div
+                  // style={{ opacity: isVideoLoaded ? 1 : 0 }}
+                  key={video.id}
+                  className=" m-auto rounded-lg bg-zinc-700 w-[16rem] h-[21rem] shadow-md transition duration-300 ease-in-out hover:bg-yellow-300 hover:rotate-[-4deg]"
+                >
+                  <Video
+                    width="100%"
+                    height="100%"
+                    className="!h-[21rem] w-full rounded-lg object-fill shadow-md"
+                    // autoPlay
+                    loop
+                    // muted
+                    controls={[
+                      "PlayPause",
+                      "Seek",
+                      "Time",
+                      "Volume",
+                      // "Fullscreen",
+                    ]}
+                    // poster="http://sourceposter.jpg"
+                    onCanPlayThrough={() => {
+                      // Do stuff
+                    }}
+                  >
+                    <source src={video.main_video} type="video/mp4" />
+                    <track
+                      width="100%"
+                      height="100%"
+                      className="!h-[21rem] w-full rounded-lg object-fill shadow-md"
+                      label="English"
+                      kind="subtitles"
+                      srcLang="en"
+                      src={video.main_video}
+                      default
+                    />
+                  </Video>
+                </div>
+              ))}
+            </section>
+          </CustomTabPanel>
+          <CustomTabPanel value={value} index={2}>
+            <section className="flex gap-10 justify-between flex-wrap h-auto">
+              {videos?.map((video) => (
+                <div
+                  // style={{ opacity: isVideoLoaded ? 1 : 0 }}
+                  key={video.id}
+                  className=" m-auto rounded-lg bg-zinc-700 w-[16rem] h-[21rem] shadow-md transition duration-300 ease-in-out hover:bg-yellow-300 hover:rotate-[-4deg]"
+                >
+                  <Video
+                    width="100%"
+                    height="100%"
+                    className="!h-[21rem] w-full rounded-lg object-fill shadow-md"
+                    // autoPlay
+                    loop
+                    // muted
+                    controls={[
+                      "PlayPause",
+                      "Seek",
+                      "Time",
+                      "Volume",
+                      // "Fullscreen",
+                    ]}
+                    // poster="http://sourceposter.jpg"
+                    onCanPlayThrough={() => {
+                      // Do stuff
+                    }}
+                  >
+                    <source src={video.main_video} type="video/mp4" />
+                    <track
+                      width="100%"
+                      height="100%"
+                      className="!h-[21rem] w-full rounded-lg object-fill shadow-md"
+                      label="English"
+                      kind="subtitles"
+                      srcLang="en"
+                      src={video.main_video}
+                      default
+                    />
+                  </Video>
+                </div>
+              ))}
+            </section>
+          </CustomTabPanel>
+        </Box>
+      </div>
     );
 }
 

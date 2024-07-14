@@ -43,7 +43,7 @@ function CourseDetail() {
         <div>
           <Bounce top>
             <div className=" flex gap-1 mb-8 md:mt-10 items-baseline">
-              <h4 class="text-2xl font-bold  ">{course?.course_name}</h4>
+              <h4 className="text-2xl font-bold  ">{course?.course_name}</h4>
               <BiSolidLeftArrow />
             </div>
           </Bounce>
@@ -54,7 +54,7 @@ function CourseDetail() {
                   <MdLanguage />
                   <h3>زبان</h3>
                 </div>
-                <h4 class="text-gold ">{course?.language?.language_name}</h4>
+                <h4 className="text-gold ">{course?.language?.language_name}</h4>
               </div>
               <div>
                 <div className=" flex gap-1  items-start ">
@@ -62,7 +62,7 @@ function CourseDetail() {
                   <h3>تعداد زبان آموران</h3>
                 </div>
 
-                <h4 class=" text-gold">{course?.students}</h4>
+                <h4 className=" text-gold">{course?.students}</h4>
               </div>
               <div>
                 <div className=" flex gap-1  items-start ">
@@ -70,13 +70,13 @@ function CourseDetail() {
                   <h3>رده سنی</h3>
                 </div>
 
-                <h4 class="text-gold ">
+                <h4 className="text-gold ">
                   {course?.level === "child" ? (
-                    <div class=" inline">کودک</div>
+                    <div className=" inline">کودک</div>
                   ) : course?.level === "adult" ? (
-                    <div class=" inline ">بزرگسال</div>
+                    <div className=" inline ">بزرگسال</div>
                   ) : (
-                    <div class="  inline ">نوجوان</div>
+                    <div className="  inline ">نوجوان</div>
                   )}
                 </h4>
               </div>
@@ -105,8 +105,8 @@ function CourseDetail() {
           </div>
         </div>
       </div>
-      <div class="w-full ">
-        <div class="">
+      <div className="w-full ">
+        <div className="">
          
           <div className="mt-5 text-justify text-md leading-8 text-text_grey">
           

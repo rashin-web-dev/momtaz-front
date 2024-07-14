@@ -23,7 +23,7 @@ function SchoolVideoIndex() {
             </Link>
           </div>
         </div>
-        <hr class="w-full h-1  bg-gray-200 rounded  border-4 mb-3 " />
+        <hr className="w-full h-1  bg-gray-200 rounded  border-4 mb-3 " />
         <IndexVideo data={data} />
       </div>
     );

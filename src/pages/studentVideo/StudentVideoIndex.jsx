@@ -19,7 +19,7 @@ function StudentVideoIndex() {
                     <Link to={`/video/student`}  state={{ videos: data, value: "1" }}>مشاهده همه</Link>
                 </div>
             </div>
-            <hr class="w-full h-1  bg-gray-200 rounded  border-4 mb-3 " />
+            <hr className="w-full h-1  bg-gray-200 rounded  border-4 mb-3 " />
             <IndexVideo data={data}/>
         </div>
     );

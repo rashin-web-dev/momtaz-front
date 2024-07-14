@@ -1,14 +1,13 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { useParams } from "react-router-dom";
 import { useGetTeacherQuery } from "../../redux/services/teacher/teacherAPI";
-import { Flip } from "react-reveal";
 import { BiSolidLeftArrow } from "react-icons/bi";
 import { MdLanguage } from "react-icons/md";
 import { Bounce } from "react-reveal";
 import { FaMapSigns } from "react-icons/fa";
 
 import { BsPersonLinesFill } from "react-icons/bs";
-import { GiGraduateCap } from "react-icons/gi";
+// import { GiGraduateCap } from "react-icons/gi";
 function TeacherDetail() {
   const levelType = (type) => {
     switch (type) {
@@ -33,7 +32,7 @@ function TeacherDetail() {
     }
   };
 
-  const [currentTime, setCurrentTime] = useState(new Date().getTime());
+  // const [currentTime, setCurrentTime] = useState(new Date().getTime());
 
   // const [teacher, setTeacher] = useState(null);
   const { data } = useGetTeacherQuery();
@@ -72,14 +71,9 @@ function TeacherDetail() {
           </div>
           <Bounce top>
             <div className=" flex mb-8 justify-start gap-1 md:mt-10 text-lg  items-baseline">
-              {/* <div className=" card-name w-max font-vazir-Bold flex  hover:drop-shadow-xl justify-start gap-1 pt-2 mr-2 relative -top-8"> */}
-              <h4 class="text-md  font-bold  text-right mb-1">
-                {teacher?.user?.name}
-              </h4>
-              <h4 class="text-md  font-bold  text-right mb-1">
-                {teacher?.user?.family}
-              </h4>
-              <BiSolidLeftArrow style={{marginTop:'0.5rem'}} />
+              <h4 className="text-2xl font-bold ">{teacher?.user?.name}</h4>
+              <h4 className="text-2xl font-bold ">{teacher?.user?.family}</h4>
+              <BiSolidLeftArrow />
             </div>
           </Bounce>
           <div className=" mb-5 text-lg  flex gap-5 flex-wrap md:gap-16 font-bold child:mb-2 child:flex child:flex-col child:items-center ">
@@ -89,9 +83,9 @@ function TeacherDetail() {
                   <MdLanguage />
                   <h3>زبان</h3>
                 </div>
-                <h4 class="text-gold ">
+                <h4 className="text-gold ">
                   {teacher?.language.map((lang) => (
-                    <div class=" inline mr-1">{lang.language_name}</div>
+                    <div className=" inline mr-1">{lang.language_name}</div>
                   ))}
                 </h4>
               </div>
@@ -101,7 +95,7 @@ function TeacherDetail() {
                   <h3>شعبه</h3>
                 </div>
 
-                <h4 class=" text-gold">{branch(teacher?.user?.branch)}</h4>
+                <h4 className=" text-gold">{branch(teacher?.user?.branch)}</h4>
               </div>
               <div>
                 <div className=" flex gap-1  items-start ">
@@ -109,9 +103,9 @@ function TeacherDetail() {
                   <h3>رده سنی</h3>
                 </div>
 
-                <h4 class="text-gold ">
+                <h4 className="text-gold ">
                   {teacher?.level.map((type) => (
-                    <div class=" inline mr-1 ">{levelType(type)}</div>
+                    <div className=" inline mr-1 ">{levelType(type)}</div>
                   ))}
                 </h4>
               </div>
@@ -127,8 +121,8 @@ function TeacherDetail() {
           />
         )}
       </div>
-      <div class="w-full ">
-        <div class=" mt-5 md:mt-0">
+      <div className="w-full ">
+        <div className=" mt-5 md:mt-0">
           {teacher?.Skills && (
             <div>
               <he3 className="text-secondary-900">مهارت ها:</he3>

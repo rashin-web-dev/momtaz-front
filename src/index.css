@@ -621,3 +621,12 @@ button.MuiButtonBase-root.MuiTab-root.MuiTab-textColorPrimary.MuiTab-fullWidth.M
     display: flex !important;
     flex-wrap: wrap !important;
 }
+video {
+    object-fit: fill !important;
+    border-radius: 0.5rem;
+}
+span.rh5v-Overlay_inner {
+    background-color: rgba(0, 0, 0, 0.2);
+    box-shadow: #000 !important;
+
+}

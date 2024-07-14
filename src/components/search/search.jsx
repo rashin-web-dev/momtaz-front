@@ -62,11 +62,11 @@ function Search() {
     const targetRef = useRef('');
     const [isHovered, setIsHovered] = useState(false);
     const [isFocused, setIsFocused] = useState(false);
-    const showSearchInput = isHovered || isFocused;
+    const showsearchinput = isHovered || isFocused;
 
     useEffect(() => {
         targetRef.current.value = "";
-    }, [showSearchInput]);
+    }, [showsearchinput]);
 
     return (
         <div className="md:border-solid md:border-l-2 md:border-[#264247] w-64 md:pl-4    border-black">
@@ -75,14 +75,14 @@ function Search() {
                 onMouseLeave={() => setIsHovered(false)}
                 onFocus={() => setIsFocused(true)}
                 onBlur={() => setIsFocused(false)}
-                hover={showSearchInput}
+                hover={showsearchinput}
             >
                 <SearchInput onKeyDown={(e) => {
                     if (e.key === "Enter") {
                         handleSearch()
                     }
-                }} onMouseEnter={handleSearch} onPointerEnter={handleSearch} ref={targetRef} showSearchInput={showSearchInput} />
-                {showSearchInput ? <IconRightArrow onClick={handleSearch} /> : <IconMagnifyingGlass />}
+                }} onMouseEnter={handleSearch} onPointerEnter={handleSearch} ref={targetRef} showsearchinput={showsearchinput} />
+                {showsearchinput ? <IconRightArrow onClick={handleSearch} /> : <IconMagnifyingGlass />}
             </Container>
         </div>
     );

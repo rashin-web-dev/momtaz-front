@@ -22,7 +22,7 @@ function LearnVideoIndex() {
                 
             </div>
         </div>
-        <hr class="w-full h-1  bg-[white] rounded  border-4 mb-3" />
+        <hr className="w-full h-1  bg-[white] rounded  border-4 mb-3" />
         <IndexVideo data={data}/>
 
 

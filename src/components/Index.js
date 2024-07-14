@@ -32,7 +32,7 @@ function Index() {
                     </div>
 
                 </div>
-                <hr class="w-full h-1  bg-gray-200 rounded  border-4 mb-3" />
+                <hr className="w-full h-1  bg-gray-200 rounded  border-4 mb-3" />
             </div>
 
             <CourseListIndex />
@@ -43,7 +43,7 @@ function Index() {
                     </div>
 
                 </div>
-                <hr class="w-full h-1  bg-gray-200 rounded  border-4 mb-3" />
+                <hr className="w-full h-1  bg-gray-200 rounded  border-4 mb-3" />
             </div>
             <TeacherListIndex />
 

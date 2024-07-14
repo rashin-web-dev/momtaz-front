@@ -29,18 +29,18 @@ const CourseCard = ({ course }) => {
         <div className=" child:pt-1 child:pb-3 child:text-center text-white">
           <div className=" child:pt-1 child:pb-4 font-vazir-Light text-sm child:text-center child:font-semibold child:ribbon text-white">
             {course?.level === "child" ? (
-              <div class=" w-20 ribbon  font-semibold ">کودک</div>
+              <div className=" w-20 ribbon  font-semibold ">کودک</div>
             ) : course?.level === "adult" ? (
-              <div class=" w-28 ribbon font-semibold ">بزرگسال</div>
+              <div className=" w-28 ribbon font-semibold ">بزرگسال</div>
             ) : (
-              <div class=" w-24 ribbon font-semibold ">نوجوان</div>
+              <div className=" w-24 ribbon font-semibold ">نوجوان</div>
             )}
           </div>
         </div>
 
         <div className="">
           <div className="flex justify-between">
-            <h4 class="text-[1.2rem]  font-bold  text-right">
+            <h4 className="text-[1.2rem]  font-bold  text-right">
               {course.course_name}
             </h4>
             <div className="image-container w-[6.5rem] h-[9.1rem] rounded-sm flex">
@@ -64,8 +64,8 @@ const CourseCard = ({ course }) => {
           </div>
 
           <div>
-            <div class="w-full">
-              <div class="">
+            <div className="w-full">
+              <div className="">
                 <div className=" text-grey overflow-ellipsis text-justify overflow-hidden text-sm  h-24">
                   {course.more_information}
                 </div>
@@ -73,9 +73,9 @@ const CourseCard = ({ course }) => {
               </div>
             </div>
             {/* <Link  to={`/course/${course.id}`}>
-            <div class="group flex w-full cursor-pointer items-center justify-center rounded-sm bg-[#BF953F] px-6 sm:py-2 text-white transition">
+            <div className="group flex w-full cursor-pointer items-center justify-center rounded-sm bg-[#BF953F] px-6 sm:py-2 text-white transition">
               <svg
-                class="flex-0 ml-2 h-6 w-12 transition-all group-hover:ml-10"
+                className="flex-0 ml-2 h-6 w-12 transition-all group-hover:ml-10"
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
                 height="24"
@@ -86,7 +86,7 @@ const CourseCard = ({ course }) => {
                   d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z"
                 />
               </svg>
-              <div class="group flex w-full items-center font-vazir-Light text-sm justify-center rounded-sm py-1 text-center font-bold">
+              <div className="group flex w-full items-center font-vazir-Light text-sm justify-center rounded-sm py-1 text-center font-bold">
                 ادامه مطلب 
               </div>
             </div>

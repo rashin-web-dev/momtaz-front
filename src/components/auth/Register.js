@@ -283,27 +283,27 @@ export default function Register({ setExpanded, setRegister, setLogin, setVerify
                                                         <h3 className=" inline-block cursor-pointer" onClick={() => { setRegister(false); setLogin(true); }}>ورود</h3>
                                                     </p>
                                                     <div className="mb-[0.125rem] block min-h-[1.5rem] ">
-                                                        <div class="form-control ">
-                                                            <label class="cursor-pointer label">
+                                                        <div className="form-control ">
+                                                            <label className="cursor-pointer label">
                                                                 <h3  >مرا بخاطر بسپار</h3>
                                                                 <input
                                                                     type="checkbox"
                                                                     name="checkboxField"
                                                                     checked={form.values.checkboxField}
                                                                     onChange={form.handleChange}
-                                                                    class="checkbox [--chkfg:#737578]  [--chkbg:#F9F7F7] mr-2 checkbox-sm checked:border-[#737578]" />
+                                                                    className="checkbox [--chkfg:#737578]  [--chkbg:#F9F7F7] mr-2 checkbox-sm checked:border-[#737578]" />
                                                             </label>
                                                         </div>
                                                     </div>
                                                 </div>
 
 
-                                                <div class=" bg-[#e6e4e4ee] backdrop-blur-[2px]   mt-2 relative mx-auto max-w-md rounded-lg  from-pink-300 to-blue-300  flex   bg-gradient-to-tr from-pink-300 to-blue-300 p-0.5 shadow-lg">
+                                                <div className=" bg-[#e6e4e4ee] backdrop-blur-[2px]   mt-2 relative mx-auto max-w-md rounded-lg  from-pink-300 to-blue-300  flex   bg-gradient-to-tr from-pink-300 to-blue-300 p-0.5 shadow-lg">
                                                     <button
                                                         type="submit"
                                                         onClick={form.submitForm}
                                                         disabled={form.isSubmitting}
-                                                        class=" w-full  m-[0.1rem] text-lg font-bold inline-block rounded bg-neutral-50 px-6 pb-2   uppercase leading-normal 
+                                                        className=" w-full  m-[0.1rem] text-lg font-bold inline-block rounded bg-neutral-50 px-6 pb-2   uppercase leading-normal 
                                                     text-grey hover:text-secondary-900 flex-1  backdrop-brightness-150 shadow-2xl   py-3 focus:bg-neutral-100 focus:shadow-[0_8px_9px_-4px_rgba(203,203,203,0.3),0_4px_18px_0_rgba(203,203,203,0.2)] focus:outline-none focus:ring-0 active:bg-neutral-200 active:shadow-[0_8px_9px_-4px_rgba(203,203,203,0.3),0_4px_18px_0_rgba(203,203,203,0.2)]  ">
                                                         {form.isSubmitting ? <span>درحال بارگذاری...</span> : <span>ثبت نام</span>}
                                                     </button>
