@@ -43,31 +43,6 @@ const Gallery = () => {
               <Skeleton variant="rectangular" width={210} height={118} />
             </Box>
           ) : (
-            // <Carousel
-            //   showArrows={false}
-            //   showStatus={false}
-            //   showThumbs={false}
-            //   autoPlay={true}
-            //   infiniteLoop={true}
-            //   stopOnHover={false}
-            //   axis="vertical"
-            //   animationHandler="fade"
-            // >
-            //   {DesktopGallery?.map(
-            //     (src, index) => (
-            //       <div key={src.id}>
-            //         <LazyLoadImage
-            //           ref={container}
-            //           key={index}
-            //           className=" h-[70vh] sm:h-screen   w-full"
-            //           src={`${src.main_img}`}
-            //           alt={`Gallery ${index}`}
-            //           // placeholderSrc={preloadedImages[index] || "placeholder.png"}
-            //         />
-            //       </div>
-            //     )
-            //   )}
-            // </Carousel>
             <Swiper
               spaceBetween={0}
               centeredSlides={true}

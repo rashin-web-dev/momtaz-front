@@ -20,6 +20,7 @@ import TeacherList from './components/TeacherList';
 import About from './pages/about/About';
 // import Update from './pages/Profile/Update';
 import Loading from './components/Loading';
+import Branch from './components/Branch';
 
 // const Index = React.lazy(() => import('./components/Index'));
 
@@ -33,13 +34,20 @@ const Index = React.lazy(() => {
 function App() {
   return (
 
-    <div className=' font-Yekan-Bakh bg-[#ebebec83]'>
+    <div className=' font-Yekan-Bakh !bg-[#f8fafc]'>
       <SearchProvider>
         <Provider store={store}>
           <BrowserRouter>
             <ScrollToTop />
             <Routes>
-              {/* <Route path="/*" element={<AuthRoutes />} /> */}
+              <Route path="/branch-info" element={
+                <>
+                  <TopHeader />
+                  <BaseHeader />
+                    <Branch />
+                    {/* <Footer /> */}
+                </>
+              } />
               <Route path="/" element={
                 <>
 
@@ -54,10 +62,8 @@ function App() {
               } />
               <Route path="/contact" element={
                 <>
-
                   <TopHeader />
                   <BaseHeader />
-                  {/* <Contct /> */}
                 </>
               } />
               <Route path="/video/:type" element={

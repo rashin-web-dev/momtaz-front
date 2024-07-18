@@ -628,5 +628,11 @@ video {
 span.rh5v-Overlay_inner {
     background-color: rgba(0, 0, 0, 0.2);
     box-shadow: #000 !important;
-
+   
 }
+ @media screen  and (max-width: 760px)  {
+    span.rh5v-Overlay_inner{
+        width: 2.8rem !important;
+    }
+        
+    }

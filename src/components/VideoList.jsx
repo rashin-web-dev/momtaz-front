@@ -11,6 +11,7 @@ import { useGetStudentVideosQuery } from '../redux/services/gallery/videoAPI';
 import { makeStyles } from "@mui/styles";
 import { DefaultPlayer as Video } from "react-html5video";
 import "react-html5video/dist/styles.css";
+import { Helmet } from "react-helmet";
 
 
 const useStyle = makeStyles({
@@ -112,6 +113,9 @@ function VideoList() {
 
     return (
       <div dir="rtl" className="max-w-[80%] m-auto pt-[10rem]">
+        <Helmet>
+          <title>آموزشگاه زبان ممتاز | گالری </title>
+        </Helmet>
         <Box sx={{ width: "100%" }}>
           <Box>
             <Tabs
@@ -267,7 +271,7 @@ function VideoList() {
                 <div
                   // style={{ opacity: isVideoLoaded ? 1 : 0 }}
                   key={video.id}
-                  className=" m-auto rounded-lg bg-zinc-700 w-[16rem] h-[21rem] shadow-md transition duration-300 ease-in-out hover:bg-yellow-300 hover:rotate-[-4deg]"
+                  className=" m-auto rounded-lg bg-[#f8fafc] w-[16rem] h-[21rem] shadow-md transition duration-300 ease-in-out hover:bg-yellow-300 hover:rotate-[-4deg]"
                 >
                   <Video
                     width="100%"

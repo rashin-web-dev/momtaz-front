@@ -28,67 +28,113 @@ function TeacherListIndex() {
     };
 
     return (
-    <div className="flex justify-between flex-wrap mb-2 !bg-none py-3">
-        <div className="w-full   ">
-        <Swiper
-        spaceBetween={30}
-        centeredSlides={true}
-        autoplay={{
-            delay: 2500,
-            disableOnInteraction: false,
-        }}
-        onSwiper={(swiper) => {
-            swiperRef.current = swiper;
-            swiper.autoplay.start();
-            }}
-            onSlideChange={() => {
-            const swiper = swiperRef.current;
-            if (swiper) {
-                if (autoplayPaused) {
+      <>
+        <div className=" hidden md:flex justify-between flex-wrap mb-2 !bg-none py-3">
+          <div className="w-full   ">
+            <Swiper
+              spaceBetween={30}
+              centeredSlides={true}
+              autoplay={{
+                delay: 2500,
+                disableOnInteraction: false,
+              }}
+              onSwiper={(swiper) => {
+                swiperRef.current = swiper;
+                swiper.autoplay.start();
+              }}
+              onSlideChange={() => {
+                const swiper = swiperRef.current;
+                if (swiper) {
+                  if (autoplayPaused) {
                     swiper.autoplay.stop();
-                } else {
+                  } else {
                     swiper.autoplay.start();
+                  }
                 }
-            }
-        }}
-        pagination={{
-            clickable: true,
-        }}
-        navigation={true}
-        modules={[Autoplay, Pagination, Navigation]}
-        className="mySwiper"
-        breakpoints={{
-        640: {
-            slidesPerView: 2,
-        },
-        768: {
-            slidesPerView: 3,
-        },
-        1024: {
-            slidesPerView: 4,
-        },
-    }}
-    >
-        <div dir="rtl" className=" m-auto w-full overflow-hidden flex flex-wrap ">
-
-        {teachersData && teachersData?.map((teacher) => ( 
-            teacher?.user?.main_img && 
-                <SwiperSlide key={teacher.id}> 
-                    <div 
-                        className="flex flex-wrap justify-between min-w-[10rem] gap-2 pt-[6.5rem]" 
-                        onMouseEnter={handleMouseEnter} 
-                        onMouseLeave={handleMouseLeave} 
-                    > 
-                        <TeacherCard teacher={teacher} /> {/* Make sure to pass the teacher object as a prop */} 
-                    </div> 
-                </SwiperSlide> 
-        ))} 
+              }}
+              pagination={{
+                clickable: true,
+              }}
+              navigation={true}
+              modules={[Autoplay, Pagination, Navigation]}
+              className="mySwiper"
+              breakpoints={{
+                640: {
+                  slidesPerView: 1,
+                },
+                768: {
+                  slidesPerView: 3,
+                },
+                1024: {
+                  slidesPerView: 4,
+                },
+              }}
+            >
+              <div
+                dir="rtl"
+                className="  w-full overflow-hidden flex flex-wrap justify-center "
+              >
+                {teachersData &&
+                  teachersData?.map(
+                    (teacher) =>
+                      teacher?.user?.main_img && (
+                        <SwiperSlide key={teacher.id}>
+                          <div
+                            // className="flex flex-wrap justify-between min-w-[10rem] gap-2 pt-[6.5rem]"
+                            className=" pt-[6.5rem]"
+                            onMouseEnter={handleMouseEnter}
+                            onMouseLeave={handleMouseLeave}
+                          >
+                            <TeacherCard teacher={teacher} />{" "}
+                            {/* Make sure to pass the teacher object as a prop */}
+                          </div>
+                        </SwiperSlide>
+                      )
+                  )}
+              </div>
+            </Swiper>
+          </div>
         </div>
-
-        </Swiper>
-
+        <div className=" md:hidden">
+          <Swiper
+            spaceBetween={0}
+            centeredSlides={true}
+            autoplay={{
+              delay: 4000,
+              disableOnInteraction: false,
+            }}
+            pagination={{
+              clickable: true,
+            }}
+            navigation={true}
+            modules={[Autoplay, Pagination, Navigation]}
+            className="mySwiper"
+          >
+            <div
+              dir="rtl"
+              className="  w-full overflow-hidden flex flex-wrap justify-center items-center "
+            >
+              {teachersData &&
+                teachersData?.map(
+                  (teacher) =>
+                    teacher?.user?.main_img && (
+                      <SwiperSlide key={teacher.id}>
+                        <div
+                          // className="flex flex-wrap justify-between min-w-[10rem] gap-2 pt-[6.5rem]"
+                          className=" pt-[6.5rem] mx-auto w-[-webkit-fill-available] mr-5 flex justify-center"
+                          onMouseEnter={handleMouseEnter}
+                          onMouseLeave={handleMouseLeave}
+                        >
+                          <TeacherCard teacher={teacher} />{" "}
+                          {/* Make sure to pass the teacher object as a prop */}
+                        </div>
+                      </SwiperSlide>
+                    )
+                )}
+            </div>
+          </Swiper>
         </div>
-    </div>
+      </>
     );
 }
 

@@ -259,12 +259,12 @@ const BaseHeader = () => {
                                                     }`}
                                             >
 
-                                                <NavLink exact='true' to='https://www.momtaz-academy.ir/#footer'>
+                                                {/* <NavLink exact='true' to={`/branch-info`}>
                                                     <div className=' flex justify-center gap-1 items-baseline'>
                                                         <h3 className='h-[3.9rem] mt-6 text-[1rem] font-semibold nav_items'>اطلاعات شعب</h3>
                                                         <span><FaMapSigns /></span>
                                                     </div>
-                                                </NavLink>
+                                                </NavLink> */}
 
                                                 <li className="relative group list-none">
                                                     <Link exact='true' className="text-[1rem] font-semibold mb-[69px] " >
@@ -360,7 +360,7 @@ const BaseHeader = () => {
                                                         </Reveal>
                                                     </ul>
                                                 </li>
-                                                <NavLink to='https://www.momtaz-academy.ir/#info'>
+                                                <NavLink to={`/branch-info`}>
                                                     <div className=' flex justify-center gap-1 items-baseline'>
                                                         <h3 className='h-[3.9rem] mt-6 text-[1rem] font-semibold nav_items'>معرفی آموزشگاه</h3>
                                                         <span><FaLandmark /></span>

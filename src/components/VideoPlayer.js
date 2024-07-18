@@ -1,24 +1,26 @@
 import { DefaultPlayer as Video } from "react-html5video";
 import "react-html5video/dist/styles.css";
 const VideoPlayer = () => {
-    const videoLink = 'http://media.momtaz-academy.ir/gallery/advertising/add2.mp4';
+    const videoLink = 'https://media.momtaz-academy.ir/gallery/advertising/add2.mp4';
 
 
     return (
         // <div className="video-player-wrapper object-fill">
-        //     <video  crossOrigin="true"width='400' height='400' className="h-full w-full rounded-lg object-fill shadow-md" controls>
+        //     <video    width='400' height='400' className="h-full w-full rounded-lg object-fill shadow-md" controls>
         //             <source src={videoLink} type="video/mp4" />
         //             Your browser does not support the video tag.
         //     </video>
         // </div>
          <div
-          className="video-player-wrapper object-fill"
+          className="video-player-wrapper object-fill shadow-md"
               >
                
                 <Video
+                // 
                  width='400' height='400' className="h-full w-full rounded-lg object-fill shadow-md"
                   // autoPlay
                   loop
+                  
                   // muted
                   controls={[
                     "PlayPause",
