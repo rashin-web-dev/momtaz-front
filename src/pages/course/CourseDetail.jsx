@@ -54,7 +54,9 @@ function CourseDetail() {
                   <MdLanguage />
                   <h3>زبان</h3>
                 </div>
-                <h4 className="text-gold ">{course?.language?.language_name}</h4>
+                <h4 className="text-gold ">
+                  {course?.language?.language_name}
+                </h4>
               </div>
               <div>
                 <div className=" flex gap-1  items-start ">
@@ -106,12 +108,13 @@ function CourseDetail() {
         </div>
       </div>
       <div className="w-full ">
-        <div className="">
-         
+        <div dir="rtl" className="">
           <div className="mt-5 text-justify text-md leading-8 text-text_grey">
-          
             {informationParts?.map((part, index) => (
-              <span key={index} className={` w-full block`}>
+              <span
+                key={index}
+                className={` w-full block !font-Yekan-Bakh-bold text-[1rem] `}
+              >
                 {part}
               </span>
             ))}

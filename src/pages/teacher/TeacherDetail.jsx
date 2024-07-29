@@ -5,6 +5,8 @@ import { BiSolidLeftArrow } from "react-icons/bi";
 import { MdLanguage } from "react-icons/md";
 import { Bounce } from "react-reveal";
 import { FaMapSigns } from "react-icons/fa";
+import { DefaultPlayer as Video } from "react-html5video";
+import "react-html5video/dist/styles.css";
 
 import { BsPersonLinesFill } from "react-icons/bs";
 // import { GiGraduateCap } from "react-icons/gi";
@@ -113,20 +115,51 @@ function TeacherDetail() {
           </div>
         </div>
         {teacher?.main_video && (
-          <video
-            className="w-[16rem] h-[21rem] rounded-lg object-fill shadow-md p-1  bg-gold"
-            controls
-            src={teacher?.main_video}
-            alt="teacher"
-          />
+          // <video
+          //   className="w-[16rem] h-[21rem] rounded-lg object-fill shadow-md p-1  bg-gold"
+          //   controls
+          //   src={teacher?.main_video}
+          //   alt="teacher"
+          // />
+          <Video
+            width="100%"
+            height="100%"
+            className="!h-[21rem] !w-[15rem]  rounded-lg object-fill shadow-md"
+            // autoPlay
+            loop
+            // muted
+            controls={[
+              "PlayPause",
+              "Seek",
+              "Time",
+              "Volume",
+              // "Fullscreen",
+            ]}
+            // poster="http://sourceposter.jpg"
+            onCanPlayThrough={() => {
+              // Do stuff
+            }}
+          >
+            <source src={teacher?.main_video} type="video/mp4" />
+            <track
+              width="100%"
+              height="100%"
+              className="!h-[21rem] !w-[15rem] rounded-lg object-fill shadow-md"
+              label="English"
+              kind="subtitles"
+              srcLang="en"
+              src={teacher?.main_video}
+              default
+            />
+          </Video>
         )}
       </div>
-      <div className="w-full ">
+      <div className="w-full !font-Yekan-Bakh-bold ">
         <div className=" mt-5 md:mt-0">
           {teacher?.Skills && (
             <div>
-              <he3 className="text-secondary-900">مهارت ها:</he3>
-              <div className=" mb-5 text-justify  text-lg leading-5 text-text_grey ">
+              <he3 className="text-secondary-900 text-sm">مهارت ها:</he3>
+              <div className=" mb-5 text-justify leading-5 text-text_grey text-[1rem] ">
                 {teacher?.Skills}
               </div>
             </div>
@@ -134,7 +167,7 @@ function TeacherDetail() {
           {teacher?.work_experience && (
             <div>
               <he3 className="text-secondary-900">سوابق:</he3>
-              <div className=" mb-5 text-justify  text-lg leading-5 text-text_grey ">
+              <div className=" mb-5 text-justify  text-[1rem] leading-5 text-text_grey ">
                 {teacher?.work_experience}
               </div>
             </div>
@@ -143,16 +176,16 @@ function TeacherDetail() {
           {teacher?.education && (
             <div>
               <he3 className="text-secondary-900">تحصیلات:</he3>
-              <div className=" mb-5 text-justify  text-lg leading-5 text-text_grey ">
+              <div className=" mb-5 text-justify  text-[1rem] leading-5 text-text_grey ">
                 {teacher?.education}
               </div>
             </div>
           )}
-          {teacher?.work_experience && (
+          {teacher?.more_information && (
             <div>
               <he3 className="text-secondary-900">اطلاعات بیش تر:</he3>
-              <div className=" mb-5 text-justify  text-lg leading-5 text-text_grey ">
-                {teacher?.work_experience}
+              <div className=" mb-5 text-justify  text-[1rem] leading-5 text-text_grey ">
+                {teacher?.more_information}
               </div>
             </div>
           )}
