@@ -8,6 +8,7 @@ import { useParams } from 'react-router-dom';
 import { useGetLearnVideosQuery } from '../redux/services/gallery/videoAPI';
 import { useGetSchoolVideosQuery } from '../redux/services/gallery/videoAPI';
 import { useGetStudentVideosQuery } from '../redux/services/gallery/videoAPI';
+import { useGetSchoolPictureQuery } from "../redux/services/gallery/galleryAPI";
 import { makeStyles } from "@mui/styles";
 import { DefaultPlayer as Video } from "react-html5video";
 import "react-html5video/dist/styles.css";
@@ -18,7 +19,6 @@ const useStyle = makeStyles({
     TabIndicatorProps: {
         backgroundColor: "gold"
     },
-
 });
 function VideoList() {
     const classes = useStyle();
@@ -26,24 +26,25 @@ function VideoList() {
     const { data: learn_vid } = useGetLearnVideosQuery()
     const { data: school_vid } = useGetSchoolVideosQuery()
     const { data: student_vid } = useGetStudentVideosQuery()
-    // const [videos, setVideos] = useState(paramType(type) || []);
+    const { data: school_img } = useGetSchoolPictureQuery();
     const [videos, setVideos] = useState(location.state?.videos);
+    const [images, setImages] = useState(location.state?.videos);
 
 
     const { type } = useParams();
-    const [value, setValue] = useState(Number(location?.state?.value) || 0);
+    const [value, setValue] = useState(Number(location?.state?.videos) || 0);
     // const { state: { 0 } = {} } = useLocation();
     const paramType = (type) => {
-        switch (type) {
-            case "learn":
-                return setVideos(learn_vid);
-            case "student":
-                return setVideos(student_vid);
-            case "school":
-                return setVideos(school_vid);
-            default:
-                break;
-        }
+         switch (type) {
+           case "learn":
+             return setVideos(learn_vid), setImages(school_img); // Correctly set images
+           case "student":
+             return setVideos(student_vid);
+           case "school":
+             return setVideos(school_vid);
+           default:
+             break;
+         } 
     };
     
     // console.log(location)

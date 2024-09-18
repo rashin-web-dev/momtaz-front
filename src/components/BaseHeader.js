@@ -19,7 +19,6 @@ import { FaLandmark } from "react-icons/fa6";
 import { GiProgression } from "react-icons/gi";
 import { FaBookOpenReader } from "react-icons/fa6";
 import { BiSolidMoviePlay } from "react-icons/bi";
-import { FaMapSigns } from "react-icons/fa";
 import { useGetLearnVideosQuery } from '../redux/services/gallery/videoAPI';
 import { useGetSchoolVideosQuery } from '../redux/services/gallery/videoAPI';
 import { useGetStudentVideosQuery } from '../redux/services/gallery/videoAPI';
