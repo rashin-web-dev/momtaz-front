@@ -26,7 +26,7 @@ function IndexVideo({data}) {
                     "Seek",
                     "Time",
                     "Volume",
-                    // "Fullscreen",
+                    "Fullscreen",
                   ]}
                   // poster="http://sourceposter.jpg"
                   onCanPlayThrough={() => {

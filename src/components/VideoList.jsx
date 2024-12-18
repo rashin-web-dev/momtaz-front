@@ -200,7 +200,7 @@ function VideoList() {
                       "Seek",
                       "Time",
                       "Volume",
-                      // "Fullscreen",
+                      "Fullscreen",
                     ]}
                     // poster="http://sourceposter.jpg"
                     onCanPlayThrough={() => {
@@ -243,7 +243,7 @@ function VideoList() {
                       "Seek",
                       "Time",
                       "Volume",
-                      // "Fullscreen",
+                      "Fullscreen",
                     ]}
                     // poster="http://sourceposter.jpg"
                     onCanPlayThrough={() => {
@@ -277,7 +277,11 @@ function VideoList() {
                   <Video
                     width="100%"
                     height="100%"
-                    className="!h-[21rem] w-full rounded-lg object-fill shadow-md"
+                    className={`fullscreen-video-wrap !h-[21rem] w-full rounded-lg object-fill shadow-md ${
+                      window.innerWidth <= 768
+                        ? "object-contain "
+                        : "object-cover h-[390px]"
+                    }`}
                     // autoPlay
                     loop
                     // muted
@@ -286,7 +290,7 @@ function VideoList() {
                       "Seek",
                       "Time",
                       "Volume",
-                      // "Fullscreen",
+                      "Fullscreen",
                     ]}
                     // poster="http://sourceposter.jpg"
                     onCanPlayThrough={() => {

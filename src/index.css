@@ -284,6 +284,22 @@ div{
         line-height: 0.25rem !important;
     }
 }
+video.rh5v-DefaultPlayer_video{
+  max-width: 35rem !important;
+  margin: auto !important;
+
+}
+
+.rh5v-DefaultPlayer_component.\!h-\[21rem\].w-full.rounded-lg.object-fill.shadow-md{
+        max-width: -webkit-fill-available !important;
+}
+
+.rh5v-Volume_icon{
+    padding: 0 !important;
+}
+.rh5v-PlayPause_icon {
+    padding: 2px !important;
+}
 
 
 /* @layer components {
