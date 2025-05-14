@@ -1,107 +1,250 @@
 import React from 'react';
-import { useGetBranchQuery } from '../redux/services/education/educationAPI';
-import { FaMapSigns } from "react-icons/fa";
-import { Fade, Zoom, Slide } from "react-awesome-reveal";
+import {  FaPhone, FaInstagram, FaEnvelope } from "react-icons/fa";
 import { Helmet } from "react-helmet";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, Pagination, Navigation } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/pagination";
+import "swiper/css/navigation";
+import SEO from './SEO';
 
-import VideoPlayer from './VideoPlayer';
+
 
 function Branch() {
-     const { data } = useGetBranchQuery();
-     return (
-       <>
-         <div
-           dir="rtl"
-           className=" text-center flex pt-[11rem] mx-auto items-start justify-between max-w-[87%] flex-wrap"
-         >
-           <Helmet>
-             <title>آموزشگاه زبان ممتاز | معرفی </title>
-           </Helmet>
-           <div className="max-w-[24rem] mt-4">
-             <VideoPlayer />
+
+     // Modal state for license images
+     const [modalOpen, setModalOpen] = React.useState(false);
+     const [modalImage, setModalImage] = React.useState(null);
+
+     // Founder information for SEO
+     const founderInfo = {
+       name: "صادق حسین‌پور",
+       title: "مدیرعامل و مؤسس مؤسسه آموزشی سرای هفت سخن ممتازان",
+       description: "متولد ۱۳۶۸، فارغ‌التحصیل کارشناسی مهندسی بهره‌برداری نفت از دانشگاه امیدیه و کارشناسی ارشد آموزش زبان از دانشگاه اصفهان",
+       email: "Sadegh.jasem@gmail.com",
+       phone: "٠٩١٦٠٠١٢٠٠٦",
+       instagram: "Sadegh.hoseinpour68"
+     };
+
+     // Schema.org markup for the page
+     const pageSchema = {
+       "@context": "https://schema.org",
+       "@type": "WebPage",
+       "name": "شعبه‌های آموزشگاه زبان ممتاز",
+       "description": "اطلاعات تماس و آدرس شعبه‌های آموزشگاه زبان ممتاز در اهواز",
+       "publisher": {
+         "@type": "Organization",
+         "name": "مؤسسه آموزشی سرای هفت سخن ممتازان",
+         "description": "مرکز تخصصی آموزش زبان‌های خارجی در اهواز"
+       },
+       "mainEntity": {
+         "@type": "Person",
+         "name": founderInfo.name,
+         "jobTitle": founderInfo.title,
+         "description": founderInfo.description,
+         "email": founderInfo.email,
+         "telephone": founderInfo.phone,
+         "sameAs": [
+           `https://instagram.com/${founderInfo.instagram}`
+         ],
+         "worksFor": {
+           "@type": "Organization",
+           "name": "مؤسسه آموزشی سرای هفت سخن ممتازان",
+           "description": "مرکز تخصصی آموزش زبان‌های خارجی در اهواز"
+         }
+       }
+     };
+
+     const renderLicenses = () => {
+       const licenses = [
+         {
+           id: 1,
+           image: "../../media/licenses/one.jpg",
+           title: "گواهینامه آموزش زبان",
+         },
+         {
+           id: 2,
+           image: "../../media/licenses/two.jpg",
+           title: "مجوز تأسیس آموزشگاه",
+         },
+         {
+           id: 3,
+           image: "../../media/licenses/three.jpg",
+           title: "گواهینامه کیفیت آموزشی",
+         },
+         {
+           id: 4,
+           image: "../../media/licenses/four.jpg",
+           title: "مجوز فعالیت فرهنگی",
+         },
+       ];
+
+       return licenses.map((license) => (
+         <SwiperSlide key={license.id}>
+           <div className="px-2 sm:px-4">
+             <div className="bg-white rounded-xl p-4 sm:p-6 transform hover:scale-105 transition-all duration-300 hover:shadow-xl">
+               <div className="relative overflow-hidden rounded-lg ">
+                 <img 
+                   src={license.image} 
+                   alt={license.title} 
+                   className="w-full  h-auto m-auto object-fill drop-shadow-lg cursor-pointer transition-transform duration-300 hover:scale-110" 
+                   onClick={() => {
+                     setModalImage(license.image);
+                     setModalOpen(true);
+                   }}
+                 />
+               </div>
+             </div>
            </div>
-           <div className="lg:w-[40%] mx-auto justify-center">
-             <div className=" mt-10 sm:mt-0  !text-secondary-900">
-               <Zoom cascade damping={0.1}>
-                 <h2 className=" mb-2 text-2xl mt-4 lg:mt-0">هدف ما</h2>
-               </Zoom>
-               <Zoom cascade damping={0.1}>
-                 <h2 className=" mb-2 text-2xl">پیشرفت شما</h2>
-               </Zoom>
-               <div className=" m-auto w-[16rem] sm:w-full">
-                 <Fade>
-                   آموزشگاه زبان ممتاز دارای مجوز رسمی زیرنظر آموزش وپرورش با
-                   بهره گیری از اساتید مجرب و روش های نوین و کاربردی همراه با
-                   ارائه کارنامه معتبر درپایان هر دوره در دو شعبه کیانشهر وکمپلو
-                   اهواز مشغول به کار است.
-                 </Fade>
-                 <div className=" mt-2 text-lg flex gap-6 justify-center items-start">
-                   <Zoom>موفقیت را با ما تجربه کنیدو لذت ببرید.</Zoom>
+         </SwiperSlide>
+       ));
+     };
+
+     return (
+       <div
+         dir="rtl"
+         className="flex flex-col items-center pt-[10rem] bg-[#f8fafc] min-h-screen"
+       >
+         <SEO
+           title="شعبه‌ها"
+           description="آموزشگاه زبان ممتاز با مدیریت صادق حسین‌پور، ارائه دهنده خدمات آموزشی و فرهنگی در اهواز. مرکز تخصصی آموزش زبان‌های خارجی با بیش از یک دهه تجربه."
+           keywords="آموزشگاه زبان ممتاز, صادق حسین‌پور, آموزش زبان اهواز, زبانکده ممتاز, مؤسسه آموزشی سرای هفت سخن"
+           ogImage="../../media/images/founder.jpg"
+           schema={pageSchema}
+         />
+         <Helmet>
+           <script type="application/ld+json">
+             {JSON.stringify(pageSchema)}
+           </script>
+         </Helmet>
+         {/* Founder Section */}
+         <div className="flex justify-center bg-[#f8fafc] w-full px-4 sm:px-6">
+           <div className="bg-white rounded-xl shadow-lg flex flex-col md:flex-row w-full max-w-[95%] md:max-w-[87%] overflow-hidden">
+             {/* Profile Image */}
+             <div className="md:w-1/3 flex justify-center md:justify-start bg-gray-100 p-4 sm:p-8">
+               <img
+                 src="../../media/images/founder.jpg"
+                 alt="صادق حسین‌پور"
+                 className="w-full mx-auto h-auto rounded-lg border-4 border-gold object-fill"
+               />
+             </div>
+             {/* Info Section */}
+             <div className="md:w-2/3 flex flex-col p-4 sm:p-8">
+               <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">
+                 صادق حسین‌پور
+               </h1>
+               <h2 className="text-base sm:text-lg text-gold font-semibold mb-4">
+                 مدیرعامل و مؤسس مؤسسه آموزشی سرای هفت سخن ممتازان
+               </h2>
+               {/* Contact Bar */}
+               <div className="bg-gold/20 rounded-lg flex flex-col md:flex-row items-start md:items-center gap-4 md:gap-8 p-3 sm:p-4 mb-6">
+                 <div className="flex items-center gap-2 text-gray-700 text-sm sm:text-base">
+                   <FaPhone className="h-4 w-4 sm:h-5 sm:w-5 text-emerald-600" />
+                   <span className="ltr:font-mono">٠٩١٦٠٠١٢٠٠٦</span>
                  </div>
-                 <div className="">
-                   <img
-                     className=" m-auto h-[10rem] w-[10rem] sm:h-[15.5rem] sm:w-[15.5rem] rotate-45  "
-                     src={`../../media/logo/one.gif`}
-                     alt="start"
-                   />
+                 <div className="flex items-start gap-2 text-gray-700 text-sm sm:text-base">
+                   <FaEnvelope className="h-4 w-4 sm:h-5 sm:w-5 text-red-500" />
+                   <span className="ltr:font-mono">Sadegh.jasem@gmail.com</span>
                  </div>
-                 <div>
-                   <div>
-                     <div className=" text-[#ff6c00] drop-shadow-lg m-auto  lg:text-lg xl:text-xl">
-                       <h3 className=" m-auto pt-[0.7rem] text-pretty">
-                         <Fade delay={1e2} cascade damping={1e-1}>
-                           بیا این سفر هیجان انگیز یادگیری زبان را با هم شروع
-                           کنیم
-                         </Fade>
-                       </h3>
-                     </div>
-                   </div>
+                 <div className="flex items-start gap-2 text-gray-700 text-sm sm:text-base">
+                   <FaInstagram className="h-4 w-4 sm:h-5 sm:w-5 text-[#E4405F]" />
+                   <a
+                     href="https://instagram.com/Sadegh.hoseinpour68"
+                     target="_blank"
+                     rel="noopener noreferrer"
+                     className="hover:underline ltr:font-mono"
+                   >
+                     Sadegh.hoseinpour68
+                   </a>
                  </div>
+               </div>
+               {/* Bio */}
+               <p className="text-sm sm:text-base text-gray-700 mb-2">
+                 متولد ۱۳۶۸، فارغ‌التحصیل کارشناسی مهندسی بهره‌برداری نفت از
+                 دانشگاه امیدیه و کارشناسی ارشد آموزش زبان از دانشگاه اصفهان،
+                 فعالیت حرفه‌ای خود را از سال ۱۳۹۳ در حوزه تدریس زبان آغاز
+                 نمودم. با بیش از یک دهه تجربه در آموزش زبان‌های خارجی و همکاری
+                 با مدارس و زبانکده‌های معتبر اهواز، هم‌اکنون به عنوان مدرس و
+                 مترجم فعال در این حوزه مشغول به کار هستم.
+               </p>
+               <p className="text-sm sm:text-base text-gray-700 mb-2">
+                 در سال ۱۳۹۹ مؤسسه حقوقی «سرای هفت سخن ممتازان» را پایه‌گذاری کردم. این مؤسسه با هدف ارائه خدمات آموزشی و فرهنگی، فعالیت خود را آغاز کرد و امروز با توسعه زیرمجموعه‌های تخصصی خود شامل:
+               </p>
+               <p className="text-sm sm:text-base text-gray-700 mb-2">
+                 زبانکده ممتاز (پسرانه) و ممتازان ۲ (دخترانه) واقع در کیانشهر، خیابان سپاه ۱
+               </p>
+               <p className="text-sm sm:text-base text-gray-700 mb-2">
+                 ممتازان ۱ (دخترانه) و سخن ممتاز (پسرانه) واقع در کمپلو، خیابان امیرکبیر شمالی، نبش خیابان نامی
+               </p>
+               <p className="text-sm sm:text-base text-gray-700 mb-2">
+                 توانسته جایگاه قابل توجهی در سطح آموزش زبان و خدمات آموزشی شهر اهواز به دست آورد.
+               </p>
+               <p className="text-sm sm:text-base text-gray-700">
+                 رسالت من، ارتقاء سطح آموزش و پرورش نسلی توانمند، خلاق و
+                 چندزبانه است که بتوانند در عرصه‌های بین‌المللی بدرخشند.
+               </p>
+               <div className="p-4 sm:p-8">
+                 <Swiper
+                   modules={[Autoplay, Pagination, Navigation]}
+                   spaceBetween={20}
+                   slidesPerView={1}
+                   pagination={{ clickable: true }}
+                   navigation={true}
+                   autoplay={{
+                     delay: 3000,
+                     disableOnInteraction: false,
+                   }}
+                   breakpoints={{
+                     320: {
+                       slidesPerView: 1,
+                       spaceBetween: 10,
+                     },
+                     480: {
+                       slidesPerView: 2,
+                       spaceBetween: 20,
+                     },
+                     768: {
+                       slidesPerView: 3,
+                       spaceBetween: 30,
+                     },
+                     1024: {
+                       slidesPerView: 4,
+                       spaceBetween: 30,
+                     },
+                   }}
+                   className="license-swiper"
+                 >
+                   {renderLicenses()}
+                 </Swiper>
                </div>
              </div>
            </div>
          </div>
-         <div
-           dir="rtl"
-           className=" !text-secondary-900 h-auto  static mt-8 py-8  "
-         >
-           <div className="max-w-[87%] m-auto  ">
-             {/* <h3 className=' text-xl my-2 text-gold drop-shadow-xl'>شعبه های اکادمی ممتاز</h3> */}
-             <div className=" m-auto flex justify-between text-justify flex-wrap">
-               {/* <Slide cascade left className="max-w-[95%] m-auto "> */}
-               {data &&
-                 data.map((branch) => (
-                   <>
-                     <div className=" flex justify-center gap-5 flex-wrap items-end mt-16 sm:mt-0">
-                       <img
-                         className=" w-[14rem] mb-3 h-[10.5rem] rounded-sm"
-                         src={branch.branch_img}
-                         alt="product"
-                       />
-                       <div className=" max-w-[13rem]">
-                         <div className="  flex justify-start items-start">
-                           <FaMapSigns />
-                           <h4 className=" mr-1 mb-2">
-                             {" "}
-                             {branch.branch_name}:{" "}
-                           </h4>
-                           <span className=" mr-1">
-                             {branch.manager_mobile}
-                           </span>
-                         </div>
-                         <div className=" flex justify-start items-center mb-3">
-                           <h4 className=" mr-1">{branch.branch_address}</h4>
-                         </div>
-                       </div>
-                     </div>
-                   </>
-                 ))}
 
-               {/* </Slide> */}
+         {modalOpen && (
+           <div
+             className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70 p-4"
+             onClick={() => setModalOpen(false)}
+           >
+             <div className="relative">
+               <img
+                 src={modalImage}
+                 alt="license large"
+                 className="max-w-[90vw] max-h-[80vh] rounded-lg shadow-2xl"
+               />
+               <button
+                 className="absolute top-2 left-2 bg-white rounded-full p-2 shadow text-xl"
+                 onClick={(e) => {
+                   e.stopPropagation();
+                   setModalOpen(false);
+                 }}
+               >
+                 ×
+               </button>
              </div>
            </div>
-         </div>
-       </>
+         )}
+       </div>
      );
 }
 

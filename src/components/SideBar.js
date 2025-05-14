@@ -82,7 +82,7 @@ const SideBar = ({ navbar, handleSidebarClose, setOpenSidebar, openSidebar, open
                             < Link to='/'>
                                 <img className=' m-auto mb-6 cursor-pointer h-[3.5rem] md:h-[4.5rem]' src='../../media/logo/light_logo.png' alt='logo' />
                             </Link>
-                            <NavLink to={`/branch-info`}>
+                            <NavLink to={`/about-us`}>
                                 <div className=' flex justify-center gap-1 items-start mr-4 mb-[-0.5rem]'>
                                     <span><FaLandmark /></span>
                                     <h3 className='  text-[1rem] font-semibold nav_items single mb-2'>معرفی آموزشگاه</h3>

@@ -5,9 +5,10 @@ import { Flip } from "react-reveal";
 import { BiSolidLeftArrow } from "react-icons/bi";
 import { MdLanguage } from "react-icons/md";
 import { Bounce } from "react-reveal";
-
 import { BsPersonLinesFill } from "react-icons/bs";
 import { GiGraduateCap } from "react-icons/gi";
+import SEO from '../../components/SEO';
+
 function CourseDetail() {
   const [currentTime, setCurrentTime] = useState(new Date().getTime());
   const [text, setText] = React.useState([]);
@@ -33,91 +34,123 @@ function CourseDetail() {
 
   const informationParts = course?.more_information.split("-");
 
+  const courseSchema = course ? {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": course.title,
+    "description": course.description,
+    "provider": {
+      "@type": "Organization",
+      "name": "مؤسسه آموزشی سرای هفت سخن ممتازان",
+      "sameAs": "https://momtaz.ir"
+    },
+    "educationalLevel": course.level,
+    "timeToComplete": course.duration,
+    "courseCode": course.code,
+    "hasCourseInstance": {
+      "@type": "CourseInstance",
+      "courseMode": course.mode,
+      "instructor": {
+        "@type": "Person",
+        "name": course.instructor
+      }
+    }
+  } : null;
+
   return (
-    <div
-      dir="rtl"
-      className="max-w-[80%] m-auto relative top-[6.7rem] h-auto  pt-8 mb-32"
-    >
-      {console.log(course)}
-      <div className="flex justify-between flex-wrap">
-        <div>
-          <Bounce top>
-            <div className=" flex gap-1 mb-8 md:mt-10 items-baseline">
-              <h4 className="text-2xl font-bold  ">{course?.course_name}</h4>
-              <BiSolidLeftArrow />
-            </div>
-          </Bounce>
-          <div className=" mb-5 text-lg  flex gap-5 flex-wrap md:gap-16 font-bold child:mb-2 child:flex child:flex-col child:items-center ">
-            <Bounce right cascade>
-              <div>
-                <div className=" flex  gap-1  items-start ">
-                  <MdLanguage />
-                  <h3>زبان</h3>
-                </div>
-                <h4 className="text-gold ">
-                  {course?.language?.language_name}
-                </h4>
-              </div>
-              <div>
-                <div className=" flex gap-1  items-start ">
-                  <GiGraduateCap size={20} />
-                  <h3>تعداد زبان آموران</h3>
-                </div>
-
-                <h4 className=" text-gold">{course?.students}</h4>
-              </div>
-              <div>
-                <div className=" flex gap-1  items-start ">
-                  <BsPersonLinesFill />
-                  <h3>رده سنی</h3>
-                </div>
-
-                <h4 className="text-gold ">
-                  {course?.level === "child" ? (
-                    <div className=" inline">کودک</div>
-                  ) : course?.level === "adult" ? (
-                    <div className=" inline ">بزرگسال</div>
-                  ) : (
-                    <div className="  inline ">نوجوان</div>
-                  )}
-                </h4>
+    <div dir="rtl" className="min-h-screen bg-[#f8fafc] pt-[6rem] sm:pt-[8rem] md:pt-[11rem]">
+      <SEO
+        title={course?.title || "دوره آموزشی"}
+        description={course?.description || "اطلاعات دوره آموزشی در آموزشگاه زبان ممتاز"}
+        keywords={`${course?.title}, دوره آموزشی زبان, ${course?.level}, آموزشگاه زبان ممتاز`}
+        ogImage={course?.image || "../../media/images/course-default.jpg"}
+        schema={courseSchema}
+      />
+      <div
+        dir="rtl"
+        className="max-w-[80%] m-auto relative top-[6.7rem] h-auto  pt-8 mb-32"
+      >
+        {console.log(course)}
+        <div className="flex justify-between flex-wrap">
+          <div>
+            <Bounce top>
+              <div className=" flex gap-1 mb-8 md:mt-10 items-baseline">
+                <h4 className="text-2xl font-bold  ">{course?.course_name}</h4>
+                <BiSolidLeftArrow />
               </div>
             </Bounce>
-          </div>
-        </div>
+            <div className=" mb-5 text-lg  flex gap-5 flex-wrap md:gap-16 font-bold child:mb-2 child:flex child:flex-col child:items-center ">
+              <Bounce right cascade>
+                <div>
+                  <div className=" flex  gap-1  items-start ">
+                    <MdLanguage />
+                    <h3>زبان</h3>
+                  </div>
+                  <h4 className="text-gold ">
+                    {course?.language?.language_name}
+                  </h4>
+                </div>
+                <div>
+                  <div className=" flex gap-1  items-start ">
+                    <GiGraduateCap size={20} />
+                    <h3>تعداد زبان آموران</h3>
+                  </div>
 
-        <div>
-          <div className="image-container  w-[15rem] h-[18.2rem]  rounded-sm m-auto sm:m-0  flex">
-            {course?.book?.map((book, index) => (
-              <div
-                key={book.id}
-                className={`image-wrapper shadow-md  ${
-                  index === activeIndex ? "active" : ""
-                }`}
-              >
-                <Flip right when={index === activeIndex}>
-                  <img
-                    className=" m-auto sm:m-0 w-[15rem] h-[18.2rem] rounded-sm "
-                    src={book.book_img}
-                    alt="book"
-                  />
-                </Flip>
-              </div>
-            ))}
+                  <h4 className=" text-gold">{course?.students}</h4>
+                </div>
+                <div>
+                  <div className=" flex gap-1  items-start ">
+                    <BsPersonLinesFill />
+                    <h3>رده سنی</h3>
+                  </div>
+
+                  <h4 className="text-gold ">
+                    {course?.level === "child" ? (
+                      <div className=" inline">کودک</div>
+                    ) : course?.level === "adult" ? (
+                      <div className=" inline ">بزرگسال</div>
+                    ) : (
+                      <div className="  inline ">نوجوان</div>
+                    )}
+                  </h4>
+                </div>
+              </Bounce>
+            </div>
+          </div>
+
+          <div>
+            <div className="image-container  w-[15rem] h-[18.2rem]  rounded-sm m-auto sm:m-0  flex">
+              {course?.book?.map((book, index) => (
+                <div
+                  key={book.id}
+                  className={`image-wrapper shadow-md  ${
+                    index === activeIndex ? "active" : ""
+                  }`}
+                >
+                  <Flip right when={index === activeIndex}>
+                    <img
+                      className=" m-auto sm:m-0 w-[15rem] h-[18.2rem] rounded-sm "
+                      src={book.book_img}
+                      alt="book"
+                    />
+                  </Flip>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
-      <div className="w-full ">
-        <div dir="rtl" className="">
-          <div className="mt-5 text-justify text-md leading-8 text-text_grey">
-            {informationParts?.map((part, index) => (
-              <span
-                key={index}
-                className={` w-full block !font-Yekan-Bakh-bold text-[1rem] `}
-              >
-                {part}
-              </span>
-            ))}
+        <div className="w-full ">
+          <div dir="rtl" className="">
+            <div className="mt-5 text-justify text-md leading-8 text-text_grey">
+              {informationParts?.map((part, index) => (
+                <span
+                  key={index}
+                  className={` w-full block !font-Yekan-Bakh-bold text-[1rem] `}
+                >
+                  {part}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
       </div>

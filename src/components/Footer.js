@@ -10,7 +10,7 @@ const Footer = memo(() => {
     const { data } = useGetBranchQuery();
 
     return (
-        <div dir='rtl' className='text-white h-auto bg-secondary-900 static mt-8 py-8  '>
+        <div dir='rtl' className='text-white h-auto bg-[#0a192f] static mt-8 py-8  '>
             <div className='max-w-[95%] m-auto  '>
 
                 {/* <h3 className=' text-xl my-2 text-gold drop-shadow-xl'>شعبه های اکادمی ممتاز</h3> */}

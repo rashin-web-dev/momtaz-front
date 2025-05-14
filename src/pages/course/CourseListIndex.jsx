@@ -2,6 +2,7 @@
 import React, {useState, useRef} from "react";
 import { useGetCourseQuery } from "../../redux/services/course/courseAPI";
 import CourseCard from "./CourseCard";
+import SEO from '../../components/SEO';
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
@@ -24,9 +25,34 @@ function CourseListIndex() {
         setAutoplayPaused(false);
     };
 
+    const courseListSchema = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "itemListElement": coursesData?.map((course, index) => ({
+            "@type": "ListItem",
+            "position": index + 1,
+            "item": {
+                "@type": "Course",
+                "name": course.title,
+                "description": course.description,
+                "provider": {
+                    "@type": "Organization",
+                    "name": "مؤسسه آموزشی سرای هفت سخن ممتازان",
+                    "sameAs": "https://momtaz.ir"
+                }
+            }
+        })) || []
+    };
+
     return (
       <>
-      
+        <SEO
+          title="دوره‌های آموزشی"
+          description="دوره‌های آموزشی زبان‌های خارجی در آموزشگاه زبان ممتاز. دوره‌های تخصصی برای کودکان، نوجوانان و بزرگسالان با متدهای نوین آموزشی."
+          keywords="دوره‌های آموزشی زبان, آموزش زبان انگلیسی, دوره‌های تخصصی زبان, آموزشگاه زبان ممتاز"
+          ogImage="../../media/images/courses-banner.jpg"
+          schema={courseListSchema}
+        />
         <div className=" hidden md:flex justify-between flex-wrap mb-2 !bg-none py-3">
           <div className="w-full   ">
             <Swiper

@@ -40,12 +40,12 @@ function App() {
           <BrowserRouter>
             <ScrollToTop />
             <Routes>
-              <Route path="/branch-info" element={
+              <Route path="/about-us" element={
                 <>
                   <TopHeader />
                   <BaseHeader />
                     <Branch />
-                    {/* <Footer /> */}
+                    <Footer />
                 </>
               } />
               <Route path="/" element={

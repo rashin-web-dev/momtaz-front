@@ -359,7 +359,7 @@ const BaseHeader = () => {
                                                         </Reveal>
                                                     </ul>
                                                 </li>
-                                                <NavLink to={`/branch-info`}>
+                                                <NavLink to={`/about-us`}>
                                                     <div className=' flex justify-center gap-1 items-baseline'>
                                                         <h3 className='h-[3.9rem] mt-6 text-[1rem] font-semibold nav_items'>معرفی آموزشگاه</h3>
                                                         <span><FaLandmark /></span>

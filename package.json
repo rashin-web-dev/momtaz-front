@@ -23,6 +23,7 @@
     "animate.css": "^4.1.1",
     "autoprefixer": "^10.4.19",
     "axios": "^1.5.1",
+    "caniuse-lite": "^1.0.30001689",
     "clip-path": "^1.2.0",
     "formik": "^2.4.5",
     "heroicons": "^2.0.18",
