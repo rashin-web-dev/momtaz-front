@@ -42,7 +42,8 @@ function CourseDetail() {
     "provider": {
       "@type": "Organization",
       "name": "مؤسسه آموزشی سرای هفت سخن ممتازان",
-      "sameAs": "https://momtaz.ir"
+      "sameAs": "https://www.momtaz-academy.ir",
+      "logo": "https://www.momtaz-academy.ir/media/logo/light_logo.png"
     },
     "educationalLevel": course.level,
     "timeToComplete": course.duration,
@@ -54,6 +55,20 @@ function CourseDetail() {
         "@type": "Person",
         "name": course.instructor
       }
+    },
+    "location": {
+      "@type": "Place",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "اهواز",
+        "addressRegion": "خوزستان",
+        "addressCountry": "IR"
+      }
+    },
+    "offers": {
+      "@type": "Offer",
+      "category": "Language Education",
+      "availability": "https://schema.org/InStock"
     }
   } : null;
 
@@ -61,10 +76,11 @@ function CourseDetail() {
     <div dir="rtl" className="min-h-screen bg-[#f8fafc] pt-[6rem] sm:pt-[8rem] md:pt-[11rem]">
       <SEO
         title={course?.title || "دوره آموزشی"}
-        description={course?.description || "اطلاعات دوره آموزشی در آموزشگاه زبان ممتاز"}
-        keywords={`${course?.title}, دوره آموزشی زبان, ${course?.level}, آموزشگاه زبان ممتاز`}
-        ogImage={course?.image || "../../media/images/course-default.jpg"}
+        description={course?.description || "دوره‌های تخصصی زبان انگلیسی در آموزشگاه زبان ممتاز اهواز با مدیریت صادق حسین‌پور"}
+        keywords={`${course?.title}, دوره آموزشی زبان, ${course?.level}, آموزشگاه زبان ممتاز اهواز, آموزش زبان انگلیسی اهواز`}
+        ogImage={course?.image || "https://www.momtaz-academy.ir/media/logo/light_logo.png"}
         schema={courseSchema}
+        canonicalUrl={`https://www.momtaz-academy.ir/course/${course?.id}`}
       />
       <div
         dir="rtl"

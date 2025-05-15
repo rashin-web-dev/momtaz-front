@@ -38,7 +38,17 @@ function CourseListIndex() {
                 "provider": {
                     "@type": "Organization",
                     "name": "مؤسسه آموزشی سرای هفت سخن ممتازان",
-                    "sameAs": "https://momtaz.ir"
+                    "sameAs": "https://www.momtaz-academy.ir",
+                    "logo": "https://www.momtaz-academy.ir/media/logo/light_logo.png"
+                },
+                "location": {
+                    "@type": "Place",
+                    "address": {
+                        "@type": "PostalAddress",
+                        "addressLocality": "اهواز",
+                        "addressRegion": "خوزستان",
+                        "addressCountry": "IR"
+                    }
                 }
             }
         })) || []
@@ -47,11 +57,12 @@ function CourseListIndex() {
     return (
       <>
         <SEO
-          title="دوره‌های آموزشی"
-          description="دوره‌های آموزشی زبان‌های خارجی در آموزشگاه زبان ممتاز. دوره‌های تخصصی برای کودکان، نوجوانان و بزرگسالان با متدهای نوین آموزشی."
-          keywords="دوره‌های آموزشی زبان, آموزش زبان انگلیسی, دوره‌های تخصصی زبان, آموزشگاه زبان ممتاز"
-          ogImage="../../media/images/courses-banner.jpg"
+          title="دوره‌های آموزشی زبان انگلیسی"
+          description="دوره‌های تخصصی زبان انگلیسی در آموزشگاه زبان ممتاز اهواز با مدیریت صادق حسین‌پور. دوره‌های ویژه کودکان، نوجوانان و بزرگسالان با متدهای نوین آموزشی."
+          keywords="دوره‌های آموزشی زبان, آموزش زبان انگلیسی اهواز, دوره‌های تخصصی زبان, آموزشگاه زبان ممتاز اهواز, صادق حسین‌پور"
+          ogImage="https://www.momtaz-academy.ir/media/images/courses-banner.jpg"
           schema={courseListSchema}
+          canonicalUrl="https://www.momtaz-academy.ir/courses"
         />
         <div className=" hidden md:flex justify-between flex-wrap mb-2 !bg-none py-3">
           <div className="w-full   ">

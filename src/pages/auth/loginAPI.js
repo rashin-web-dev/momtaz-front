@@ -6,43 +6,19 @@ export const loginAPI = createApi({
     endpoints: (builder) => ({
         loginUser: builder.mutation({
             query: (newUser) => {
-                console.log(newUser); // Log the newUser parameter
-    
                 // Get CSRF Token from cookie
-                const csrfToken = document.cookie.replace(/(?:(?:^|.*;\s*)csrftoken\s*\=\s*([^;]*).*$)|^.*$/, "$1");
-                // function getCookieValue(cookieName) {
-                //     const cookieString = document.cookie;
-                //     const cookies = cookieString.split('; ');
-                
-                //     for (let i = 0; i < cookies.length; i++) {
-                //         const cookie = cookies[i].split('=');
-                //         if (cookie[0] === cookieName) {
-                //             // console.log(cookieName)
-                //             return cookie[1];
-                //         }
-                //     }
-                
-                //     return null;
-                // }
-                
-                // Retrieve the CSRF token from the 'csrftoken' cookie
-                // const csrfToken = getCookieValue('csrftoken');
-                
-                // Check if CSRF token is retrieved successfully
-                if (csrfToken) {
-                    console.log('CSRF Token:', csrfToken);
-                } else {
+                const csrfToken = document.cookie.replace(/(?:(?:^|.*;\s*)csrftoken\s*=\s*([^;]*).*$)|^.*$/, "$1");
+                if (!csrfToken) {
                     console.error('CSRF Token not found in cookie');
                 }
                 return {
-                    url: 'api/token/',
+                    url: 'accounts/login/',
                     method: 'POST',
                     headers: {
-                        'Accept': 'application/json',
                         'Content-Type': 'application/x-www-form-urlencoded',
-                        'X-CSRFToken': csrfToken, // Include CSRF Token in headers
+                        'X-CSRFToken': csrfToken,
                     },
-                    body: new URLSearchParams(newUser).toString(), // Encode newUser object as form data
+                    body: newUser,
                 };
             },
             invalidatesTags: ['users'],

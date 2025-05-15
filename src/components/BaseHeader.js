@@ -1,19 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import Reveal from 'react-reveal/Reveal';
-// import Swal from 'sweetalert2';
-// import { useNavigate } from "react-router-dom";
-// import { UserContext } from '../UserContext';
 import Search from './search/search';
-// import Login from './auth/Login';
-// import Register from './auth/Register';
-// import CheckMobile from './auth/CheckMobile';
-// import Verify from './auth/Verify';
-// import ChangePassword from './auth/ChangePassword';
 import { useLocation } from 'react-router-dom';
 import { Bounce } from "react-reveal";
 import { FaLongArrowAltRight } from "react-icons/fa";
-// import { useGetPanelQuery } from '../redux/services/auth/Panel';
 import SideBar from './SideBar';
 import { FaLandmark } from "react-icons/fa6";
 import { GiProgression } from "react-icons/gi";
@@ -29,10 +20,6 @@ const BaseHeader = () => {
     const isMobile = window.innerWidth < 950;
     const [navbar, setNavbar] = useState(false);
     const [openSidebar, setOpenSidebar] = useState(false);
-    // const [mobile_number, setMobileNumber] = useState('');
-    // const [password, setPassword] = useState('');
-    // const [user_id, setUser] = useState(null);
-    // const [check_mobile, setCheckMobile] = useState(false);
     const { data:learn_vid} = useGetLearnVideosQuery()
     const { data:school_vid} = useGetSchoolVideosQuery()
     const { data:student_vid } = useGetStudentVideosQuery()
@@ -62,47 +49,10 @@ const BaseHeader = () => {
     const open = isMobile && openSidebar;
 
     const navbarRef = useRef(null);
-    // const { user, LogoutUser } = useContext(UserContext);
-    // const { data: c_user } = useGetPanelQuery(user?.id);
-
-    // const navigate = useNavigate();
+ 
 
     const [expanded, setExpanded] = useState(false);
-    // const [login, setLogin] = useState(false);
-    // const [register, setRegister] = useState(false);
-    // const [rememberPass, setRememberPass] = useState(false);
-    // const [verify, setVerify] = useState(false);
-    // const [changePass, setChangePass] = useState(false);
-
-    // const loginHandle = () => {
-    //     setExpanded(!expanded);
-    //     setLogin(true);
-    // };
-    // const registerHandle = () => {
-    //     setExpanded(!expanded);
-    //     setRegister(true);
-    // };
-
-    // const logoutHandle = async () => {
-    //     LogoutUser();
-
-    //     const Toast = Swal.mixin({
-    //         toast: true,
-    //         position: 'top-end',
-    //         showConfirmButton: false,
-    //         timer: 3000,
-    //         timerProgressBar: true,
-    //         didOpen: (toast) => {
-    //             toast.addEventListener('mouseenter', Swal.stopTimer)
-    //             toast.addEventListener('mouseleave', Swal.resumeTimer)
-    //         }
-    //     })
-    //     Toast.fire({
-    //         icon: 'success',
-    //         title: 'با موفقیت خارج شدید'
-    //     })
-    //     navigate('/');
-    // }
+   
 
     useEffect(() => {
         let timeoutId;
@@ -140,41 +90,8 @@ const BaseHeader = () => {
             
         } */}
             
-                <div className={`text-md w-full bg-[#ffffff71] backdrop-blur-[9px] shadow-2xl absolute z-[90] top-8  ${expanded ? 'h-screen ' : 'h-[3.8rem] md:h-[4.7rem] transition duration-[900ms] ease-in-out'}`}>
-                    {/* {expanded && login ? (
-                        <Bounce right>
-                            <div className="absolute w-full h-full">
-                                <Login expanded={expanded} setExpanded={setExpanded} setLogin={setLogin} setRegister={setRegister} setRememberPass={setRememberPass} />
-                            </div>
-                        </Bounce>
-                    ) : (register ? (
-                        <Bounce left>
-                            <div className="absolute w-full h-full">
-                                <Register setPassword={setPassword} setMobileNumber={setMobileNumber} expanded={expanded} setExpanded={setExpanded} setLogin={setLogin} setRegister={setRegister} setRememberPass={setRememberPass} setVerify={setVerify} />
-                            </div>
-                        </Bounce>
-                    ) : (rememberPass ? (
-                        <Bounce top>
-                            <div className="absolute w-full h-full">
-                                <CheckMobile setCheckMobile={setCheckMobile} setUser={setUser} expanded={expanded} setExpanded={setExpanded} setLogin={setLogin} setRegister={setRegister} setRememberPass={setRememberPass} setVerify={setVerify} />
-                            </div>
-                        </Bounce >
-                    ) : (verify ? (
-                        <Bounce bottom>
-                            <div className="absolute w-full h-full">
-                                <Verify setUser={setUser} user_id={user_id} check_mobile={check_mobile} password={password} mobile_number={mobile_number} expanded={expanded} setChangePass={setChangePass} setExpanded={setExpanded} setLogin={setLogin} setRegister={setRegister} rememberPass={rememberPass} setVerify={setVerify} />
-                            </div>
-                        </Bounce>
-                    ) : (changePass ? (
-                        <Bounce right>
-                            <div className="absolute w-full h-full">
-                                <ChangePassword  setLogin={setLogin} user_id={user_id} data={data} setChangePass={setChangePass} expanded={expanded} setExpanded={setExpanded} setRegister={setRegister} setRememberPass={setRememberPass} setVerify={setVerify} />
-                            </div>
-                        </Bounce >
-                    ) : null))))} */}
-
-
-                    {/* <div className='  text-sm h-[4.7rem]  w-full bg-[#ffffff71] backdrop-blur-[9px]  shadow-2xl absolute  z-[90] '> */}
+                <div dir="ltr" className={`text-md w-full bg-[#ffffff71] backdrop-blur-[9px] shadow-2xl absolute z-[90] top-8  ${expanded ? 'h-screen ' : 'h-[3.8rem] md:h-[4.7rem] transition duration-[900ms] ease-in-out'}`}>
+                  
                     <div className=' pt-1  text-black  max-w-[87%] m-auto align-baseline '>
                         <nav >
                             <div className="justify-between mx-auto  md:items-center md:flex ">
@@ -253,18 +170,9 @@ const BaseHeader = () => {
                                         : (
 
                                             <div
-                                                // ref={navbarRef}
                                                 className={` flex-col text-[#264247] sm:flex  items-center rounded-sm justify-self-center  md:flex  sm:gap-2 md:gap-2 lg:gap-6  md:flex-row  md:pb-0 md:mt-0 ${navbar ? "block opacity-100" : "hidden"
                                                     }`}
                                             >
-
-                                                {/* <NavLink exact='true' to={`/branch-info`}>
-                                                    <div className=' flex justify-center gap-1 items-baseline'>
-                                                        <h3 className='h-[3.9rem] mt-6 text-[1rem] font-semibold nav_items'>اطلاعات شعب</h3>
-                                                        <span><FaMapSigns /></span>
-                                                    </div>
-                                                </NavLink> */}
-
                                                 <li className="relative group list-none">
                                                     <Link exact='true' className="text-[1rem] font-semibold mb-[69px] " >
 
@@ -273,7 +181,6 @@ const BaseHeader = () => {
                                                             <span className=' h-10'><BiSolidMoviePlay size={18} /></span>
                                                         </div>
                                                     </Link>
-                                                    {/* ********************* */}
                                                     <ul className=" top-16  absolute  w-[8rem] hidden  space-y-1  group-hover:block child:list-none text-center  mb-4 bg-[#e6e4e4ee] backdrop-blur-[2px]  shadow-2xl   z-[90] 
                     [&>*:first-child]:w-[8rem] [&>*:first-child]:pt-8 [&>*:first-child]:border-[#BF953F] [&>*:first-child]:border-t-[5px] [&>*:last-child]:pb-6">
                                                         <Reveal effect="fadeInUp" effectOut="fadeOutLeft">
@@ -301,34 +208,7 @@ const BaseHeader = () => {
                                                         </Reveal>
                                                     </ul>
                                                 </li>
-                                                {/* <li className="relative group list-none">
-                                                    <Link exact='true' className="text-[1rem] font-semibold mb-[69px] " >
-                                                        <div className=' flex justify-center gap-1 items-baseline'>
-                                                            <h3 className='h-[3.9rem] mt-6'>دوره ها</h3>
-                                                            <span><GiProgression /></span>
-                                                        </div>
-                                                    </Link>
-                                                    <ul className=" top-16  absolute  w-[8rem]   hidden space-y-1  group-hover:block child:list-none text-center  mb-4 bg-[#e6e4e4ee] backdrop-blur-[2px]  shadow-2xl   z-[90] 
-                    [&>*:first-child]:w-[8rem] [&>*:first-child]:pt-8 [&>*:first-child]:border-[#BF953F] [&>*:first-child]:border-t-[5px] [&>*:last-child]:pb-6">
-                                                        <Reveal effect="fadeInUp" effectOut="fadeOutLeft">
-                                                            <li>
-                                                                <Link exact='true' to='/courses/child'>
-                                                                    <h3 className='text-[1rem] font-semibold nav_items single px-8'>کودکان</h3>
-                                                                </Link>
-                                                            </li>
-                                                            <li>
-                                                                <Link exact='true' to='/courses/teenager'>
-                                                                    <h3 className='text-[1rem] font-semibold nav_items single file:px-8'>نوجوانان</h3>
-                                                                </Link>
-                                                            </li>
-                                                            <li>
-                                                                <Link exact='true' to='/courses/adult'>
-                                                                    <h3 className='text-[1rem] font-semibold nav_items single px-8'>بزرگسالان</h3>
-                                                                </Link>
-                                                            </li>
-                                                        </Reveal>
-                                                    </ul>
-                                                </li> */}
+                                             
                                             <NavLink exact='true' to={`/courses`}>
                                                 <div className=' flex justify-center gap-1 items-baseline'>
                                                     <h3 className='h-[3.9rem] mt-6 text-[1rem] font-semibold nav_items'>دوره ها</h3>
