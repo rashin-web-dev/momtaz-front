@@ -27,10 +27,12 @@ const SideBar = ({ navbar, handleSidebarClose, setOpenSidebar, openSidebar, open
 
     const teacherClick = () => {
         setShowTeacher(!showTeacher);
+        setShowVideo(false);
     }; 
 
     const videoClick = () => {
         setShowVideo(!showVideo);
+        setShowTeacher(false)
     }; 
 
     useEffect(() => {
@@ -80,7 +82,7 @@ const SideBar = ({ navbar, handleSidebarClose, setOpenSidebar, openSidebar, open
                             < Link to='/'>
                                 <img className=' m-auto mb-6 cursor-pointer h-[3.5rem] md:h-[4.5rem]' src='../../media/logo/light_logo.png' alt='logo' />
                             </Link>
-                            <NavLink to='https://www.momtaz-academy.ir/#info_side'>
+                            <NavLink to={`/about`}>
                                 <div className=' flex justify-center gap-1 items-start mr-4 mb-[-0.5rem]'>
                                     <span><FaLandmark /></span>
                                     <h3 className='  text-[1rem] font-semibold nav_items single mb-2'>معرفی آموزشگاه</h3>
@@ -129,7 +131,7 @@ const SideBar = ({ navbar, handleSidebarClose, setOpenSidebar, openSidebar, open
                                         <h3 className='h-[2.9rem]'>اساتید</h3>
                                     </div>
                                 </Link>
-                                <ul className={` top-8  absolute text-[#264247] w-[8rem]  
+                                <ul className={` top-8 right-[29%]  absolute text-[#264247] w-[8rem]  
                                   space-y-1  ${showTeacher ? 'block' : 'hidden'} child:list-none text-center  mb-4 bg-[#e6e4e4ee] backdrop-blur-[2px]  shadow-2xl   z-[90] 
                     [&>*:first-child]:w-[8rem] [&>*:first-child]:pt-8
                      [&>*:first-child]:border-[#BF953F] [&>*:first-child]:border-t-[5px] [&>*:last-child]:pb-6`}>
@@ -155,7 +157,7 @@ const SideBar = ({ navbar, handleSidebarClose, setOpenSidebar, openSidebar, open
                                         <h3 className='h-[2.9rem] '>ویدیوها</h3>
                                     </div>
                                 </Link>
-                                <ul className={`text-[#264247] top-8  ${showVideo ? 'block' : 'hidden'}  absolute  w-[8rem]    space-y-1   child:list-none text-center  mb-4 bg-[#e6e4e4ee] backdrop-blur-[2px]  shadow-2xl   z-[90] 
+                                <ul className={`text-[#264247] top-8 right-[29%]  ${showVideo ? 'block' : 'hidden'}  absolute  w-[8rem]    space-y-1   child:list-none text-center  mb-4 bg-[#e6e4e4ee] backdrop-blur-[2px]  shadow-2xl   z-[90] 
                     [&>*:first-child]:w-[8rem] [&>*:first-child]:pt-8 [&>*:first-child]:border-[#BF953F]
                      [&>*:first-child]:border-t-[5px] [&>*:last-child]:pb-6`}>
                                     <Reveal effect="fadeInUp" effectOut="fadeOutLeft">
@@ -167,7 +169,7 @@ const SideBar = ({ navbar, handleSidebarClose, setOpenSidebar, openSidebar, open
                                         </li>
                                         <li>
                                         <Link to={`/video/student`} state={{ videos: student_vid, value:"1" }}>
-                                                <h3 className='text-[1rem] font-semibold nav_items single  px-4'> دانش آموزان</h3>
+                                                <h3 className='text-[1rem] font-semibold nav_items single  px-4'> زبان آموزان</h3>
                                             </Link>
                                         </li>
                                         <li>
@@ -180,12 +182,12 @@ const SideBar = ({ navbar, handleSidebarClose, setOpenSidebar, openSidebar, open
                                 </ul>
                             </li>
 
-                            <NavLink exact='true' to='https://www.momtaz-academy.ir/#footer'>
+                            {/* <NavLink exact='true' to={`/branch-info`}>
                                 <div className=' flex justify-center gap-1 items-start'>
                                     <span><FaMapSigns /></span>
                                     <h3 className='  text-[1rem] font-semibold nav_items single'> اطلاعات شعب</h3>
                                 </div>
-                            </NavLink>
+                            </NavLink> */}
 
 
 

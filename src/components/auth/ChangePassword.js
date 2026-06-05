@@ -183,12 +183,12 @@ export default function ChangePassword({ setChangePass, setExpanded, user_id }) 
 
 
 
-                                            <div class=" bg-[#e6e4e4ee] backdrop-blur-[2px]   mt-2 relative mx-auto max-w-md rounded-lg  from-pink-300 to-blue-300  flex   bg-gradient-to-tr from-pink-300 to-blue-300 p-0.5 shadow-lg">
+                                            <div className=" bg-[#e6e4e4ee] backdrop-blur-[2px]   mt-2 relative mx-auto max-w-md rounded-lg  from-pink-300 to-blue-300  flex   bg-gradient-to-tr from-pink-300 to-blue-300 p-0.5 shadow-lg">
                                                 <button
                                                     type="submit"
                                                     onClick={form.submitForm}
                                                     disabled={form.isSubmitting}
-                                                    class=" w-full  m-[0.1rem] text-lg font-bold inline-block rounded bg-neutral-50 px-6 pb-2   uppercase leading-normal 
+                                                    className=" w-full  m-[0.1rem] text-lg font-bold inline-block rounded bg-neutral-50 px-6 pb-2   uppercase leading-normal 
                                                     text-grey hover:text-secondary-900 flex-1  backdrop-brightness-150 shadow-2xl   py-3 focus:bg-neutral-100 focus:shadow-[0_8px_9px_-4px_rgba(203,203,203,0.3),0_4px_18px_0_rgba(203,203,203,0.2)] focus:outline-none focus:ring-0 active:bg-neutral-200 active:shadow-[0_8px_9px_-4px_rgba(203,203,203,0.3),0_4px_18px_0_rgba(203,203,203,0.2)]  ">
                                                     {form.isSubmitting ? <span className=" pt-3">درحال بارگذاری...</span> : <span>ارسال</span>}
                                                 </button>

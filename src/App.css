@@ -122,3 +122,9 @@ button.MuiButtonBase-root.MuiTab-root.MuiTab-textColorPrimary.MuiTab-fullWidth.M
   display: flex !important;
   flex-wrap: wrap !important;
 }
+
+video.rh5v-DefaultPlayer_video{
+  max-width: 35rem !important;
+  margin: auto !important;
+}
+

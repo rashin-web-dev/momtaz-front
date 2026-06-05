@@ -138,6 +138,24 @@ div{
 @layer base {
 
     @font-face {
+        font-family: 'Yekan Bakh regular';
+        src: local('Yekan Bakh regular'), local('Yekan-Bakh-regular'),
+            /* url('../public/static/styles/fonts/Barlow/BarlowCondensed-Regular.ttf') format('woff2'); */
+            url('../public/static/styles/fonts/bakh/woff2/YekanBakhFaNum-Regular.woff2') format('woff2');
+
+        font-weight: 400;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'Yekan Bakh bold';
+        src: local('Yekan Bakh bold'), local('Yekan-Bakh-bold'),
+            /* url('../public/static/styles/fonts/Barlow/BarlowCondensed-Regular.ttf') format('woff2'); */
+            url('../public/static/styles/fonts/bakh/woff2/YekanBakhFaNum-Bold.woff2') format('woff2');
+
+        font-weight: 400;
+        font-style: normal;
+    }
+     @font-face {
         font-family: 'Yekan Bakh';
         src: local('Yekan Bakh'), local('Yekan-Bakh'),
             /* url('../public/static/styles/fonts/Barlow/BarlowCondensed-Regular.ttf') format('woff2'); */
@@ -265,6 +283,22 @@ div{
     .leading-paint {
         line-height: 0.25rem !important;
     }
+}
+video.rh5v-DefaultPlayer_video{
+  max-width: 35rem !important;
+  margin: auto !important;
+
+}
+
+.rh5v-DefaultPlayer_component.\!h-\[21rem\].w-full.rounded-lg.object-fill.shadow-md{
+        max-width: -webkit-fill-available !important;
+}
+
+.rh5v-Volume_icon{
+    padding: 0 !important;
+}
+.rh5v-PlayPause_icon {
+    padding: 2px !important;
 }
 
 
@@ -621,3 +655,18 @@ button.MuiButtonBase-root.MuiTab-root.MuiTab-textColorPrimary.MuiTab-fullWidth.M
     display: flex !important;
     flex-wrap: wrap !important;
 }
+video {
+    object-fit: fill !important;
+    border-radius: 0.5rem;
+}
+span.rh5v-Overlay_inner {
+    background-color: rgba(0, 0, 0, 0.2);
+    box-shadow: #000 !important;
+   
+}
+ @media screen  and (max-width: 760px)  {
+    span.rh5v-Overlay_inner{
+        width: 2.8rem !important;
+    }
+        
+    }

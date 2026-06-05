@@ -13,13 +13,13 @@ function StudentVideoIndex() {
             <div className=' flex justify-between child:text-gray-700 child:text-[1rem] child:md:text-xl mt-10'>
                 <div className=' flex justify-center gap-1 align-baseline'>
                     <PiStudentFill/>
-                    <div >دانش آموزان ما</div>
+                    <div >زبان آموزان</div>
                 </div>
                 <div >
-                    <Link to={`/video/student`} state={{videos:data}}>مشاهده همه</Link>
+                    <Link to={`/video/student`}  state={{ videos: data, value: "1" }}>مشاهده همه</Link>
                 </div>
             </div>
-            <hr class="w-full h-1  bg-gray-200 rounded  border-4 mb-3 " />
+            <hr className="w-full h-1  bg-gray-200 rounded  border-4 mb-3 " />
             <IndexVideo data={data}/>
         </div>
     );

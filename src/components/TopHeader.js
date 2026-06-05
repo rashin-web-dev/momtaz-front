@@ -12,7 +12,7 @@ const TopHeader = () => {
 
     return (
         <div dir='rtl' id='header' className='w-full z-[99] fixed top-0 '>
-            <div className="  bg-secondary-900 ">
+            <div className="  bg-[#0a192f] ">
                 <div className='max-w-[95%] m-auto h-8 flex justify-between align-middle items-center'>
                     <div className='flex font-Barlow-Regular text-md child:cursor-pointern text-secondary-50 align-middle items-center gap-1'>
                         <PiPhoneCallDuotone />

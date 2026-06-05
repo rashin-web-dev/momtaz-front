@@ -48,6 +48,8 @@ module.exports = {
         "Iran-Sanse-Web": "Iran Sanse Web",
         "Iran-Sanse-Light": "Iran Sanse Light",
         "Yekan-Bakh" : "Yekan Bakh",
+        "Yekan-Bakh-regular" : "Yekan Bakh regular",
+        "Yekan-Bakh-bold" : "Yekan Bakh bold",
         "vazir-Bold" : "vazir Bold",
         "vazir-Light" : "vazir Light",
         "BYekan" : "BYekan"

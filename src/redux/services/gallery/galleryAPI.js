@@ -5,10 +5,30 @@ export const galleryAPI = createApi({
     baseQuery: fetchBaseQuery({baseUrl:'https://api.momtaz-academy.ir/'}),
     endpoints: (builder) => ({
         getPicture: builder.query({
-            query: ()=>'gallery/picture/?is_active=true&media_type=5',
+            query: ()=>'gallery/picture/?is_active=true&media_type__slug=header',
+            providesTags: ['picture'],
+        }),
+        getmobilePicture: builder.query({
+            query: ()=>'gallery/picture/?is_active=true&media_type__slug=mobile-header',
+            providesTags: ['picture'],
+        }),
+         getLearnPicture: builder.query({
+            query: ()=>'gallery/picture/?is_active=true&media_type__slug=learn',
+            providesTags: ['picture'],
+        }),
+        getStudentPicture: builder.query({
+            query: ()=>'gallery/picture/?is_active=true&media_type__slug=student',
+            providesTags: ['picture'],
+        }),
+         getSchoolPicture: builder.query({
+            query: ()=>'gallery/picture/?is_active=true&media_type__slug=school',
+            providesTags: ['picture'],
+        }),
+        getGalleryPicture: builder.query({
+            query: ()=>'gallery/picture/?is_active=true&media_type__slug=gallery',
             providesTags: ['picture'],
         }),
 
     })
 })
-export const {useGetPictureQuery,} = galleryAPI;
+export const {useGetPictureQuery, useGetmobilePictureQuery, useGetGalleryPictureQuery, useGetLearnPictureQuery, useGetSchoolPictureQuery, useGetStudentPictureQuery} = galleryAPI;

@@ -1,9 +1,6 @@
-
 import queryString from 'query-string';
 import Swal from 'sweetalert2';
 import { useLoginUserMutation } from "../../pages/auth/loginAPI";
-
-
 
 const useLoginToken = () => {
     const [loginUser] = useLoginUserMutation();

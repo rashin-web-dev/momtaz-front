@@ -1,4 +1,4 @@
-/* HTML: <div class="loader"></div>
+/* HTML: <div className="loader"></div>
 .loader {
     width: 60px;
     height: 40px;
@@ -50,7 +50,7 @@
         transform: rotate(20deg)
     }
 } */
- /* HTML: <div class="loader"></div> */
+ /* HTML: <div className="loader"></div> */
  .loader {
      --c1: #673b14;
      --c2: #f8b13b;
