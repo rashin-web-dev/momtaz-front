@@ -1,13 +1,7 @@
-import React, { useContext } from "react";
-import { Fade, Zoom } from "react-awesome-reveal";
-import VideoPlayer from "./VideoPlayer";
-// import { UserContext } from "../UserContext";
-// import { useGetPanelQuery } from "../pages/auth/Panel";
+'use client'
+// import VideoPlayer from "./VideoPlayer"
 
 function Info() {
-  // const { user } = useContext(UserContext);
-  // const { data: c_user } = useGetPanelQuery(user?.id);
-
   return (
     <div
       dir="rtl"
@@ -17,23 +11,19 @@ function Info() {
       <div id="info_side" className=" relative top-[-5rem]"></div>
 
       <div className="lg:w-[40%]">
-        <VideoPlayer />
+        {/* <VideoPlayer /> */}
       </div>
       <div className=" mt-10 sm:mt-0 m-auto lg:w-[40%] !text-secondary-900">
-        <Zoom cascade damping={0.1}>
-          <h2 className=" mb-2 text-2xl mt-4 lg:mt-0">هدف ما</h2>
-        </Zoom>
-        <Zoom cascade damping={0.1}>
-          <h2 className=" mb-2 text-2xl">پیشرفت شما</h2>
-        </Zoom>
+        <h2 className=" mb-2 text-2xl mt-4 lg:mt-0">هدف ما</h2>
+        <h2 className=" mb-2 text-2xl">پیشرفت شما</h2>
         <div className=" m-auto w-[16rem] sm:w-full">
-          <Fade>
+          <div>
             آموزشگاه زبان ممتاز دارای مجوز رسمی زیرنظر آموزش وپرورش با بهره گیری
             از اساتید مجرب و روش های نوین و کاربردی همراه با ارائه کارنامه معتبر
             درپایان هر دوره در دو شعبه کیانشهر وکمپلو اهواز مشغول به کار است.
-          </Fade>
+          </div>
           <div className=" mt-2 text-lg flex gap-6 justify-center items-start">
-            <Zoom>موفقیت را با ما تجربه کنیدو لذت ببرید.</Zoom>
+            <div>موفقیت را با ما تجربه کنیدو لذت ببرید.</div>
           </div>
           <div className="">
             <img
@@ -46,9 +36,7 @@ function Info() {
             <div>
               <div className=" text-[#ff6c00] drop-shadow-lg m-auto  lg:text-lg xl:text-xl">
                 <h3 className=" m-auto pt-[0.7rem] text-pretty">
-                  <Fade delay={1e2} cascade damping={1e-1}>
-                    بیا این سفر هیجان انگیز یادگیری زبان را با هم شروع کنیم
-                  </Fade>
+                  بیا این سفر هیجان انگیز یادگیری زبان را با هم شروع کنیم
                 </h3>
               </div>
             </div>
@@ -56,7 +44,7 @@ function Info() {
         </div>
       </div>
     </div>
-  );
+  )
 }
 
-export default Info;
+export default Info

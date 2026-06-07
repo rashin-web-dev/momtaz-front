@@ -3,7 +3,7 @@ import { fetchBaseQuery } from '@reduxjs/toolkit/query'
 
 export const courseAPI = createApi({ 
     reducerPath: 'courseAPI',
-    baseQuery: fetchBaseQuery({baseUrl:'https://api.momtaz-academy.ir'}),
+    baseQuery: fetchBaseQuery({baseUrl:'https://momtaz.onrender.com'}),
     endpoints: (builder) => ({
         getCourse: builder.query({
             query: ()=>'/course/courses/?is_active=true',

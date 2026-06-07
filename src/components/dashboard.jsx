@@ -1,11 +1,11 @@
 import React, {useContext, useRef} from 'react';
-import { Link } from "react-router-dom";
+import Link from 'next/link';
 import { ImExit } from "react-icons/im";
 import { UserContext } from '../UserContext';
 import { ImProfile } from "react-icons/im";
 import { FaUserEdit } from "react-icons/fa";
-import { useGetPanelQuery } from '../pages/auth/Panel';
-import { useUpdateUserProfileMutation } from '../pages/auth/registerAPI';
+import { useGetPanelQuery } from '../redux/services/auth/Panel';
+import { useUpdateUserProfileMutation } from '../redux/services/auth/registerAPI';
 import Swal from 'sweetalert2';
 import { IoLibrary } from "react-icons/io5";
 
@@ -68,7 +68,7 @@ function Dashboard() {
                                 {data?.User?.main_img ?
                                     (<img
                                         className=' cursor-pointer m-auto h-32 w-32 rounded-full border-gold border-4'
-                                        src={`https://api.momtaz-academy.ir/${data?.User?.main_img}`}
+                                        src={`https://momtaz.onrender.com/${data?.User?.main_img}`}
                                         alt='profile'
                                     />)
                                     :
@@ -101,20 +101,20 @@ function Dashboard() {
     
             <ul className=" text-md child:p-2 ">
                 <li className="hover:text-gold">
-                    <Link to='/panel' className=" flex items-center gap-2">
+                    <Link href='/panel' className=" flex items-center gap-2">
                         <ImProfile />
                         پروفایل
                     </Link>
                 </li>
 
                 <li className="hover:text-gold ">
-                    <Link to='/user-course' className=" flex items-center gap-2">
+                    <Link href='/user-course' className=" flex items-center gap-2">
                         <IoLibrary />
                         <span>دوره ها</span>
                     </Link>
                 </li>
                 <li className="hover:text-gold ">
-                    <Link to='/user-update' className=" flex items-center gap-2">
+                    <Link href='/user-update' className=" flex items-center gap-2">
                         <FaUserEdit />
                         <span>ویرایش اطلاعات</span>
                     </Link>

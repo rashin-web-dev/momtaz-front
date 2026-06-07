@@ -1,48 +1,46 @@
+'use client'
 import React, { createContext, useState, useEffect } from 'react';
 import { jwtDecode } from "jwt-decode";
-import { useRefreshUserMutation } from './pages/auth/refreshTokenAPI';
-import queryString from 'query-string';
-
+import { useRefreshUserMutation } from './redux/services/auth/refreshTokenAPI';
 
 export const UserContext = createContext();
 
 export const UserProvider = ({ children }) => {
-    localStorage.getItem('authToken');
-    let [user, setUser] = useState(() => localStorage.getItem('authToken') ? (jwtDecode(localStorage.getItem('authToken'))) : null);
-    let [authToken, setAuthToken] = useState(() => localStorage.getItem('authToken') ? (JSON.parse(localStorage.getItem('authToken'))) : null);
-    const [refreshUser] = useRefreshUserMutation();
-    const[loading, setLoading] = useState(true)
+    const [user, setUser] = useState(null)
+    const [authToken, setAuthToken] = useState(null)
+    const [refreshUser] = useRefreshUserMutation()
+    
+    useEffect(() => {
+        localStorage.getItem('authToken')
+        const token = localStorage.getItem('authToken')
+        if (token) {
+            setAuthToken(JSON.parse(token))
+            setUser(jwtDecode(token))
+        }
+    }, [])
 
     const setCurrentUser = (response) => {
-        // const data = response.data;
-        // console.log('mydata: ', response.data);
-        setAuthToken(response.data);
-        setUser(jwtDecode(response.data.access));
-        localStorage.setItem('authToken', JSON.stringify(response.data));
-        // console.log(authToken)
-        // setUser(jwtDecode(response.access))
-        // console.log(user);
-
-    };
+        setAuthToken(response.data)
+        setUser(jwtDecode(response.data.access))
+        localStorage.setItem('authToken', JSON.stringify(response.data))
+    }
+    
     const LogoutUser = () => {
-        setUser(null);
-        setAuthToken(null);
+        setUser(null)
+        setAuthToken(null)
         localStorage.removeItem('authToken')
-        // navigator('/')
-    };
-
+    }
 
     const updateToken = async () => {
-        const response = refreshUser(queryString.stringify({
+        if (!authToken?.refresh) return
+        const response = refreshUser(new URLSearchParams({
             refresh: authToken.refresh,
-        }));
+        }))
         response.then(async response => {
-            // console.log('updateToken')
-            // console.log(response)
             if (response.data) {
-                setAuthToken(response.data);
-                setUser(jwtDecode(response.data.access));
-                localStorage.setItem('authToken', JSON.stringify(response.data));
+                setAuthToken(response.data)
+                setUser(jwtDecode(response.data.access))
+                localStorage.setItem('authToken', JSON.stringify(response.data))
             }
             else {
                 LogoutUser()
@@ -51,23 +49,20 @@ export const UserProvider = ({ children }) => {
     }
 
     const changeUser = (newUser) => {
-        console.log(newUser)
         setUser((prevUser) => ({
             ...prevUser,
             user_id: newUser.user_id,
             name: newUser.name,
             family: newUser.family,
             address: newUser.address,
-            // Add any other relevant user data here
-        }));
-    };
-
+        }))
+    }
 
     const contextData = {
         setCurrentUser: setCurrentUser,
         LogoutUser: LogoutUser,
         updateToken: updateToken,
-        changeUser:changeUser,
+        changeUser: changeUser,
         user: user
     }
 
@@ -79,16 +74,11 @@ export const UserProvider = ({ children }) => {
             }
         }, fourMinutes)
         return ()=> clearInterval(interval)
-    }, [authToken, loading])
-
-
-
-
-
+    }, [authToken])
 
     return (
         <UserContext.Provider value={contextData}>
             {children}
         </UserContext.Provider>
-    );
-};
+    )
+}

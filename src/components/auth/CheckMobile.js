@@ -1,11 +1,11 @@
 
 import React from "react";
-import { useRememberPasswordAPIMutation } from "../../pages/auth/registerAPI";
+import { useRememberPasswordAPIMutation } from "../../redux/services/auth/registerAPI";
 import { useFormik } from "formik";
 import queryString from 'query-string';
 import Swal from 'sweetalert2';
 import Box from '@mui/material/Box';
-import HeadShake from 'react-reveal/HeadShake';
+import { motion } from "framer-motion";
 import { FaUserEdit } from "react-icons/fa";
 import useLoginToken from "./useLoginToken";
 
@@ -127,7 +127,7 @@ export default function CheckMobile( {setExpanded, setUser, setCheckMobile, setR
                                                     className={`pr-5 text-right   rounded-md   h-10 w-full border-b-2 border-gray-300 text-gray-900 focus:outline-none focus:border-y-[#a177a0] focus:shadow-md `}
                                                     placeholder='موبایل' />
                                             </div>
-                                            <HeadShake bottom >
+                                            <motion.div animate={{x:[-5,5,-5,5,0]}} transition={{duration:0.4}}>
                                                 {form.errors.mobile_number && form.touched.mobile_number &&
                                                     <span className=" block text-gold !mb-5 ">
                                                         <Box sx={{
@@ -135,7 +135,7 @@ export default function CheckMobile( {setExpanded, setUser, setCheckMobile, setR
                                                         }}>{form.errors.mobile_number}
                                                         </Box>
                                                     </span>}
-                                            </HeadShake>
+                                            </motion.div>
                                             
                                             <div className=" bg-[#e6e4e4ee] backdrop-blur-[2px]   mt-2 relative mx-auto max-w-md rounded-lg  from-pink-300 to-blue-300  flex   bg-gradient-to-tr from-pink-300 to-blue-300 p-0.5 shadow-lg">
                                                 <button

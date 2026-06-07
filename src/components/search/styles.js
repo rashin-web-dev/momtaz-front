@@ -50,7 +50,7 @@ export const SearchInput = styled.input`
   appearance: none;
   color: #264247;
 
-  display: ${(props) => (props.showsearchinput ? "block" : "none")};
+  display: ${(props) => (props.$showsearchinput ? "block" : "none")};
 `;
 
 /** icons */

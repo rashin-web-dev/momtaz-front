@@ -1,13 +1,8 @@
 
 import React, { useContext } from "react";
-import { useUpdateUserMutation, } from '../../pages/auth/registerAPI';
-import { useFormik } from "formik";
-import { useNavigate } from "react-router-dom";
-import Swal from 'sweetalert2';
+import { useUpdateUserMutation, } from '../../redux/services/auth/registerAPI';
+import { useGetPanelQuery } from '../../redux/services/auth/Panel';
 import { UserContext } from "../../UserContext";
-import Box from '@mui/material/Box';
-import HeadShake from 'react-reveal/HeadShake';
-import { useGetPanelQuery } from "../../pages/auth/Panel";
 
 
 

@@ -4,7 +4,7 @@ import store from './redux/store';
 import { Provider } from "react-redux";
 import TopHeader from "./components/TopHeader"
 import BaseHeader from "./components/BaseHeader"
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import Link from 'next/link';
 import ScrollToTop from './components/ScrollToTop';
 // import AuthRoutes from './AuthRoutes';
 import Footer from './components/Footer';
@@ -39,16 +39,16 @@ function App() {
         <Provider store={store}>
           <BrowserRouter>
             <ScrollToTop />
-            <Routes>
-              <Route path="/about" element={
+            
+              <Route path="/about" 
                 <>
                   <TopHeader />
                   <BaseHeader />
                     <Branch />
                     <Footer />
                 </>
-              } />
-              <Route path="/" element={
+               />
+              <Route path="/" 
                 <>
 
                   <TopHeader />
@@ -59,14 +59,14 @@ function App() {
                   </Suspense>
 
                 </>
-              } />
-              <Route path="/contact" element={
+               />
+              <Route path="/contact" 
                 <>
                   <TopHeader />
                   <BaseHeader />
                 </>
-              } />
-              <Route path="/video/:type" element={
+               />
+              <Route path="/video/:type" 
                 <>
                   <Suspense fallback={<Loading />}>
                     <TopHeader />
@@ -75,8 +75,8 @@ function App() {
                     <Footer />
                   </Suspense>
                 </>
-              } />
-              <Route path="/course/:id" element={
+               />
+              <Route path="/course/:id" 
                 <>
 
                   <TopHeader />
@@ -86,8 +86,8 @@ function App() {
 
                   {/* <Contct /> */}
                 </>
-              } />
-              <Route path="/teacher/:slug" element={
+               />
+              <Route path="/teacher/:slug" 
                 <>
 
                   <TopHeader />
@@ -97,9 +97,9 @@ function App() {
 
                   {/* <Contct /> */}
                 </>
-              } />
+               />
 
-              {/* <Route path="/panel" element={
+              {/* <Route path="/panel" 
                 <>
 
                   <TopHeader />
@@ -107,9 +107,9 @@ function App() {
                   <Profile />
                   <Footer />
                 </>
-              } /> */}
+               /> */}
 
-              {/* <Route path="/user-course" element={
+              {/* <Route path="/user-course" 
                 <>
 
                   <TopHeader />
@@ -118,8 +118,8 @@ function App() {
                   <Footer />
 
                 </>
-              } /> */}
-              {/* <Route path="/user-update" element={
+               /> */}
+              {/* <Route path="/user-update" 
                 <>
 
                   <TopHeader />
@@ -128,24 +128,24 @@ function App() {
                   <Footer />
 
                 </>
-              } /> */}
-              {/* <Route path="/courses/:type" element={
+               /> */}
+              {/* <Route path="/courses/:type" 
                 <>
                   <TopHeader />
                   <BaseHeader />
                   <CourseList />
                   <Footer />
                 </>
-              } /> */}
-              <Route path="/courses" element={
+               /> */}
+              <Route path="/courses" 
                 <>
                   <TopHeader />
                   <BaseHeader />
                   <CourseList />
                   <Footer />
                 </>
-              } />
-              <Route path="/branch/:id" element={
+               />
+              <Route path="/branch/:id" 
                 <>
 
                   <TopHeader />
@@ -154,8 +154,8 @@ function App() {
                   <Footer />
 
                 </>
-              } />
-              <Route path="/about" element={
+               />
+              <Route path="/about" 
                 <>
 
                   <TopHeader />
@@ -164,8 +164,8 @@ function App() {
                   <Footer />
 
                 </>
-              } />
-            </Routes>
+               />
+            
           </BrowserRouter>
         </Provider>
       </SearchProvider>

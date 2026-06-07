@@ -1,22 +1,19 @@
-import React, { useRef } from "react";
+'use client';
+
+import React, { useState, useEffect } from "react";
 import {
   useGetPictureQuery,
   useGetmobilePictureQuery,
 } from "../redux/services/gallery/galleryAPI";
-// import { Carousel } from "react-responsive-carousel";
 import "react-responsive-carousel/lib/styles/carousel.min.css";
 import Skeleton from "@mui/material/Skeleton";
 import { Box } from "@mui/material";
 import LoadingScreen from "../LoadingScreen";
 import { LazyLoadImage } from "react-lazy-load-image-component";
-// Import Swiper React components
 import { Swiper, SwiperSlide } from 'swiper/react';
-// Import Swiper styles
 import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
-// import './style.css'
-// import required modules
 import { Autoplay, Pagination, Navigation } from 'swiper/modules';
 
 const Gallery = () => {
@@ -30,13 +27,33 @@ const Gallery = () => {
   } = useGetmobilePictureQuery();
 
  
-  // const container = useRef(null);
+  const [isMobile, setIsMobile] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 760);
+    };
+
+    handleResize();
+
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
+
+  if (!mounted) return null;
+
 
 
   return (
     <>
       <LoadingScreen show={isLoading} />
-      {window.innerWidth >= 760 ? (
+      {!isMobile ? (
         <div className=" bg-transparent  overflow-hidden h-[70vh] sm:h-screen w-full  z-0 relative top-[-1.5rem]">
           {isLoading ? (
             <Box className="h-[70vh] sm:h-screen   w-full">

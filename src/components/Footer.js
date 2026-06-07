@@ -1,3 +1,4 @@
+'use client'
 import React, { memo } from 'react';
 import { useGetBranchQuery } from '../redux/services/education/educationAPI';
 import { FaMapSigns, FaPhone, FaEnvelope } from "react-icons/fa";

@@ -1,13 +1,10 @@
+'use client'
 import React from 'react';
-import {  FaPhone, FaInstagram, FaEnvelope } from "react-icons/fa";
-import { Helmet } from "react-helmet";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Pagination, Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
-import SEO from './SEO';
-
+import { FaPhone, FaInstagram, FaEnvelope } from "react-icons/fa";
 
 
 function Branch() {
@@ -103,23 +100,11 @@ function Branch() {
        ));
      };
 
-     return (
-       <div
-         dir="rtl"
-         className="flex flex-col items-center pt-[10rem] bg-[#f8fafc] min-h-screen"
-       >
-         <SEO
-           title="شعبه‌ها"
-           description="آموزشگاه زبان ممتاز با مدیریت صادق حسین‌پور، ارائه دهنده خدمات آموزشی و فرهنگی در اهواز. مرکز تخصصی آموزش زبان‌های خارجی با بیش از یک دهه تجربه."
-           keywords="آموزشگاه زبان ممتاز, صادق حسین‌پور, آموزش زبان اهواز, زبانکده ممتاز, مؤسسه آموزشی سرای هفت سخن"
-           ogImage="../../media/images/founder.jpg"
-           schema={pageSchema}
-         />
-         <Helmet>
-           <script type="application/ld+json">
-             {JSON.stringify(pageSchema)}
-           </script>
-         </Helmet>
+return (
+        <div
+          dir="rtl"
+          className="flex flex-col items-center pt-[10rem] bg-[#f8fafc] min-h-screen"
+        >
 
          {/* Founder Section */}
          <div className="flex justify-center bg-[#f8fafc] w-full px-4 sm:px-6">
@@ -209,7 +194,7 @@ function Branch() {
                </p>
                <div className="p-4 sm:p-8">
                  <Swiper
-                   modules={[Autoplay, Pagination, Navigation]}
+                  //  modules={[Autoplay, Pagination, Navigation]}
                    spaceBetween={20}
                    slidesPerView={1}
                    pagination={{ clickable: true }}

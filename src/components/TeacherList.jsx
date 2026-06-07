@@ -1,46 +1,37 @@
 import React, {useState, useEffect} from "react";
 import { useGetTeacherQuery } from "../redux/services/teacher/teacherAPI";
-import TeacherCard from "../pages/teacher/TeacherCard";
-import { useParams } from 'react-router-dom';
-// import { Bounce } from "react-reveal";
+import TeacherCard from "../TeacherCard";
 import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 import Box from '@mui/material/Box';
 import { makeStyles } from "@mui/styles";
-import { Helmet } from "react-helmet";
-
 
 const useStyle = makeStyles({
     TabIndicatorProps :{
         backgroundColor:"gold"
     },
-
 });
+
 function TeacherList() { 
     const classes = useStyle();
-    const { id } = useParams(); 
     const { data: teachersData } = useGetTeacherQuery(); 
     const [filteredTeachers, setFilteredTeachers] = useState([]); 
-    // const [value, setValue] = useState(Number(id)-1);
-    const [value, setValue] = useState(Number(id) - 1 || 0);
+    const [value, setValue] = useState(0);
+
+    useEffect(() => { 
+        if (teachersData) { 
+            const filteredTeachersData = teachersData?.filter((teacher) => { 
+                return teacher?.user?.branch === (value === 0 ? 1 : 2);
+            }); 
+            setFilteredTeachers(filteredTeachersData); 
+        } 
+    }, [teachersData, value]); 
 
     const handleChange = (event, newValue) => {
-        value === 1 ? setValue(0) : setValue(1)
-        const selectedBranch = event.target.value; // Get selected branch ID (string) 
-        console.log(selectedBranch)
-        filteredTeachersData(value === 1 ? 1 : 2);  
-    };
-    const filteredTeachersData = (id) => { // id is a string here 
-        const filteredTeachers = teachersData?.filter((teacher) => {
-            return teacher?.user?.branch === id; // Assuming branch is a string  
-        });
-        console.log(filteredTeachers);
-        setFilteredTeachers(filteredTeachers);
+        setValue(newValue);  
     };
 
-    function CustomTabPanel(props) {
-        const { children, value, index, ...other } = props;
-
+    function CustomTabPanel({ children, value, index, ...other }) {
         return (
             <div
                 role="tabpanel"
@@ -54,30 +45,11 @@ function TeacherList() {
         );
     }
 
- 
-    useEffect(() => { 
-        if (teachersData) { 
-            console.log(teachersData); 
-            const filteredTeachersData = teachersData?.filter((teacher) => { 
-                console.log(teacher?.user?.branch); 
-                setValue(Number(id) - 1)
-                console.log(value)
-
-                return teacher?.user?.branch === Number(id); 
-            }); 
-            console.log(filteredTeachersData); 
-            setFilteredTeachers(filteredTeachersData); 
-        } 
-    }, [teachersData, id]); 
- 
     return (
       <div
         dir="rtl"
         className="max-w-[90%] m-auto relative  h-auto pt-[10rem] mb-32"
       >
-        <Helmet>
-          <title>آموزشگاه زبان ممتاز | اساتید </title>
-        </Helmet>
         <Box sx={{ width: "100%" }}>
           <Box>
             <Tabs
@@ -163,7 +135,7 @@ function TeacherList() {
           </CustomTabPanel>
         </Box>
       </div>
-    ); 
-} 
+    )
+}
 
-export default TeacherList;
+export default TeacherList

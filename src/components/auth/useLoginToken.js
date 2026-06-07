@@ -1,6 +1,6 @@
 import queryString from 'query-string';
 import Swal from 'sweetalert2';
-import { useLoginUserMutation } from "../../pages/auth/loginAPI";
+import { useLoginUserMutation } from "../../redux/services/auth/loginAPI";
 
 const useLoginToken = () => {
     const [loginUser] = useLoginUserMutation();
@@ -9,7 +9,7 @@ const useLoginToken = () => {
         return pattern.test(mobileNumber);
     };
 
-    const loginToken = async (mobile_number, password, userContext, navigate) => {
+    const loginToken = async (mobile_number, password, userContext, router) => {
         const response_login = await loginUser(queryString.stringify({
             mobile_number: mobile_number,
             password: password,
@@ -57,9 +57,9 @@ const useLoginToken = () => {
 
             const redirectUrl = localStorage.getItem('redirectUrl');
             if (redirectUrl) {
-                navigate(`${redirectUrl}`, { state: { data: localStorage.getItem('room') } });
+                router.push(`${redirectUrl}`);
             } else {
-                navigate('/');
+                router.push('/');
             }
         }
     };

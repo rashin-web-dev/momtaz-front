@@ -1,41 +1,36 @@
-import React, { useRef, useState } from "react";
+'use client'
+import React, { useRef, useState, useEffect } from "react"
 
-import { useGetGalleryPictureQuery } from "../redux/services/gallery/galleryAPI";
-import { makeStyles } from "@mui/styles";
-import { DefaultPlayer as Video } from "react-html5video";
-import "react-html5video/dist/styles.css";
-import { Helmet } from "react-helmet";
-import { Swiper, SwiperSlide } from "swiper/react";
-import "swiper/css";
-import "swiper/css/pagination";
-import "swiper/css/navigation";
-// import required modules
-import { Autoplay, Pagination, Navigation } from "swiper/modules";
+import { useGetGalleryPictureQuery } from "../redux/services/gallery/galleryAPI"
+import { Swiper, SwiperSlide } from "swiper/react"
+import "swiper/css"
+import "swiper/css/pagination"
+import "swiper/css/navigation"
+import { Autoplay, Pagination, Navigation } from "swiper/modules"
 
-const useStyle = makeStyles({
-  TabIndicatorProps: {
-    backgroundColor: "gold",
-  },
-});
 function ImageList() {
-  const classes = useStyle();
-  const { data: gallery } = useGetGalleryPictureQuery();
+  const { data: gallery } = useGetGalleryPictureQuery()
 
-  const swiperRef = useRef(null);
+  const swiperRef = useRef(null)
+  const [autoplayPaused, setAutoplayPaused] = useState(false)
+  const [mounted, setMounted] = useState(false)
 
-  const [autoplayPaused, setAutoplayPaused] = useState(false);
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  if (!mounted) return null
 
   const handleMouseEnter = () => {
-    setAutoplayPaused(true);
-  };
+    setAutoplayPaused(true)
+  }
 
   const handleMouseLeave = () => {
-    setAutoplayPaused(false);
-  };
+    setAutoplayPaused(false)
+  }
 
   return (
     <div dir="rtl" className="max-w-[80%] m-auto ">
-
       <>
         <div className=" hidden md:flex justify-between flex-wrap mb-2 !bg-none ">
           <div className="w-full   ">
@@ -86,7 +81,6 @@ function ImageList() {
                   gallery?.map((image) => (
                     <SwiperSlide key={image.id}>
                       <div
-                        // className="flex flex-wrap justify-between min-w-[10rem] gap-2 pt-[6.5rem]"
                         onMouseEnter={handleMouseEnter}
                         onMouseLeave={handleMouseLeave}
                       >
@@ -95,8 +89,6 @@ function ImageList() {
                           alt={image.title}
                           src={image.main_img}
                         />
-                        {/* <TeacherCard teacher={teacher} />{" "} */}
-                        {/* Make sure to pass the teacher object as a prop */}
                       </div>
                     </SwiperSlide>
                   ))}
@@ -127,7 +119,6 @@ function ImageList() {
                 gallery?.map((image) => (
                   <SwiperSlide key={image.id}>
                     <div
-                      // className="flex flex-wrap justify-between min-w-[10rem] gap-2 pt-[6.5rem]"
                       className="  mx-auto w-[-webkit-fill-available] mr-5 flex justify-center"
                       onMouseEnter={handleMouseEnter}
                       onMouseLeave={handleMouseLeave}
@@ -137,9 +128,6 @@ function ImageList() {
                         alt={image.title}
                         src={image.main_img}
                       />
-
-                      {/* <TeacherCard teacher={teacher} />{" "} */}
-                      {/* Make sure to pass the teacher object as a prop */}
                     </div>
                   </SwiperSlide>
                 ))}

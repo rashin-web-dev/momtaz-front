@@ -1,11 +1,11 @@
 
 import React, { useState } from "react";
-import { useCreateUserMutation, } from '../../pages/auth/registerAPI';
+import { useCreateUserMutation, } from '../../redux/services/auth/registerAPI';
 import { useFormik } from "formik";
 import queryString from 'query-string';
 import Swal from 'sweetalert2';
 import Box from '@mui/material/Box';
-import HeadShake from 'react-reveal/HeadShake';
+import { motion } from "framer-motion";
 import { FaUserEdit } from "react-icons/fa";
 import { PasswordInput } from "./PasswordInput";
 import useLoginToken from "./useLoginToken";
@@ -186,7 +186,7 @@ export default function Register({ setExpanded, setRegister, setLogin, setVerify
 
                                                     placeholder='نام' />
                                             </div>
-                                            <HeadShake bottom >
+                                            <motion.div animate={{x:[-5,5,-5,5,0]}} transition={{duration:0.4}}>
                                                 {form.errors.name && form.touched.name &&
                                                     <span className=" block pl-5  text-gold !mb-5 ">
                                                         <Box sx={{
@@ -194,7 +194,7 @@ export default function Register({ setExpanded, setRegister, setLogin, setVerify
                                                         }}>{form.errors.name}
                                                         </Box>
                                                     </span>}
-                                            </HeadShake>
+                                            </motion.div>
                                             <div className="relative">
                                                 <input
                                                     autoComplete="off"
@@ -207,7 +207,7 @@ export default function Register({ setExpanded, setRegister, setLogin, setVerify
                                                     className={` pr-5 text-right   md:mt-0  rounded-md   h-10 w-full border-b-2 border-gray-300 text-gray-900 focus:outline-none focus:border-y-[#a177a0] focus:shadow-md`}
                                                     placeholder='نام خانوادگی' />
                                             </div>
-                                            <HeadShake bottom >
+                                            <motion.div animate={{x:[-5,5,-5,5,0]}} transition={{duration:0.4}}>
                                                 {form.errors.family && form.touched.family &&
                                                     <span className=" block pl-5 text-gold !mb-5 ">
                                                         <Box sx={{
@@ -215,7 +215,7 @@ export default function Register({ setExpanded, setRegister, setLogin, setVerify
                                                         }}>{form.errors.family}
                                                         </Box>
                                                     </span>}
-                                            </HeadShake>
+                                            </motion.div>
                                             <div className="relative">
                                                 <input
                                                     autoComplete="off"
@@ -228,7 +228,7 @@ export default function Register({ setExpanded, setRegister, setLogin, setVerify
                                                     className={`pr-5 text-right   rounded-md   h-10 w-full border-b-2 border-gray-300 text-gray-900 focus:outline-none focus:border-y-[#a177a0] focus:shadow-md `}
                                                     placeholder='موبایل' />
                                             </div>
-                                            <HeadShake bottom >
+                                            <motion.div animate={{x:[-5,5,-5,5,0]}} transition={{duration:0.4}}>
                                                 {form.errors.mobile_number && form.touched.mobile_number &&
                                                     <span className=" block text-gold !mb-5 ">
                                                         <Box sx={{
@@ -236,7 +236,7 @@ export default function Register({ setExpanded, setRegister, setLogin, setVerify
                                                         }}>{form.errors.mobile_number}
                                                         </Box>
                                                     </span>}
-                                            </HeadShake>
+                                            </motion.div>
                                             <div className="relative">
                                                 <PasswordInput
                                                     id="password"
@@ -247,7 +247,7 @@ export default function Register({ setExpanded, setRegister, setLogin, setVerify
                                                     placeholder="رمز عبور"
                                                 />
                                             </div>
-                                            <HeadShake bottom >
+                                            <motion.div animate={{x:[-5,5,-5,5,0]}} transition={{duration:0.4}}>
                                                 {form.errors.password && form.touched.password &&
                                                     <span className=" block pl-5 text-gold !mb-5 ">
                                                         <Box sx={{
@@ -255,7 +255,7 @@ export default function Register({ setExpanded, setRegister, setLogin, setVerify
                                                         }}>{form.errors.password}
                                                         </Box>
                                                     </span>}
-                                            </HeadShake>
+                                            </motion.div>
                                             <div className="relative">
                                                 <PasswordInput
                                                     id="repassword"
@@ -266,7 +266,7 @@ export default function Register({ setExpanded, setRegister, setLogin, setVerify
                                                     placeholder="تکرار رمز عبور"
                                                 />
                                             </div>
-                                            <HeadShake bottom >
+                                            <motion.div animate={{x:[-5,5,-5,5,0]}} transition={{duration:0.4}}>
                                                 {form.errors.repassword && form.touched.repassword &&
                                                     <span className=" block pl-5 text-gold !mb-5 ">
                                                         <Box sx={{
@@ -274,7 +274,7 @@ export default function Register({ setExpanded, setRegister, setLogin, setVerify
                                                         }}>{form.errors.repassword}
                                                         </Box>
                                                     </span>}
-                                            </HeadShake>
+                                            </motion.div>
 
                                             <div className=" ">
                                                 <div className="flex justify-between items-center   mt-2 pt-1  font-bold text-sm text-grey">

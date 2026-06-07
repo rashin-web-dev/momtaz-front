@@ -1,11 +1,11 @@
 
 import React, { useContext } from "react";
-import { useChangePasswordMutation } from "../../pages/auth/registerAPI";
+import { useChangePasswordMutation } from "../../redux/services/auth/registerAPI";
 import { useFormik } from "formik";
-import { useNavigate } from "react-router-dom";
+import { useRouter } from 'next/navigation';
 import Swal from 'sweetalert2';
 import Box from '@mui/material/Box';
-import HeadShake from 'react-reveal/HeadShake';
+import { motion } from "framer-motion";
 import { FaUserEdit } from "react-icons/fa";
 import { PasswordInput } from "./PasswordInput";
 import { UserContext } from "../../UserContext";
@@ -20,7 +20,7 @@ export default function ChangePassword({ setChangePass, setExpanded, user_id }) 
     // const [remember, setRemember] = useState(JSON.parse(localStorage.getItem('remember')));
     const [ChangePassword, { error, isError }] = useChangePasswordMutation();
 
-    const navigate = useNavigate();
+    const router = useRouter();
     console.log(user_id)
 
     const form = useFormik({
@@ -50,9 +50,9 @@ export default function ChangePassword({ setChangePass, setExpanded, user_id }) 
         
                     const redirectUrl = localStorage.getItem('redirectUrl');
                     if (redirectUrl) {
-                        navigate(`${redirectUrl}`);
+                        router.push(`${redirectUrl}`);
                     } else {
-                        navigate('/');
+                        router.push('/');
                         setExpanded(false);
                         setChangePass(false);
                     }
@@ -133,7 +133,7 @@ export default function ChangePassword({ setChangePass, setExpanded, user_id }) 
                                     <form  onSubmit={form.handleSubmit}>
                                         <div className="  leading-6 space-y-2 text-gray-700  sm:leading-7   text-sm child:text-white child:md:text-light-blue child:md:dark:text-white  ">
 
-                                            <HeadShake bottom >
+                                            <motion.div animate={{x:[-5,5,-5,5,0]}} transition={{duration:0.4}}>
                                                 {form.errors.mobile_number && form.touched.mobile_number &&
                                                     <span className=" block text-gold !mb-5 ">
                                                         <Box sx={{
@@ -141,7 +141,7 @@ export default function ChangePassword({ setChangePass, setExpanded, user_id }) 
                                                         }}>{form.errors.mobile_number}
                                                         </Box>
                                                     </span>}
-                                            </HeadShake>
+                                            </motion.div>
                                             <div className="relative">
                                                 <PasswordInput
                                                     id="password"
@@ -152,7 +152,7 @@ export default function ChangePassword({ setChangePass, setExpanded, user_id }) 
                                                     placeholder="رمز عبور"
                                                 />
                                             </div>
-                                            <HeadShake bottom >
+                                            <motion.div animate={{x:[-5,5,-5,5,0]}} transition={{duration:0.4}}>
                                                 {form.errors.password && form.touched.password &&
                                                     <span className=" block pl-5 text-gold !mb-5 ">
                                                         <Box sx={{
@@ -160,7 +160,7 @@ export default function ChangePassword({ setChangePass, setExpanded, user_id }) 
                                                         }}>{form.errors.password}
                                                         </Box>
                                                     </span>}
-                                            </HeadShake>
+                                            </motion.div>
                                             <div className="relative">
                                                 <PasswordInput
                                                     id="repassword"
@@ -171,7 +171,7 @@ export default function ChangePassword({ setChangePass, setExpanded, user_id }) 
                                                     placeholder="تکرار رمز عبور"
                                                 />
                                             </div>
-                                            <HeadShake bottom >
+                                            <motion.div animate={{x:[-5,5,-5,5,0]}} transition={{duration:0.4}}>
                                                 {form.errors.repassword && form.touched.repassword &&
                                                     <span className=" block pl-5 text-gold !mb-5 ">
                                                         <Box sx={{
@@ -179,7 +179,7 @@ export default function ChangePassword({ setChangePass, setExpanded, user_id }) 
                                                         }}>{form.errors.repassword}
                                                         </Box>
                                                     </span>}
-                                            </HeadShake>
+                                            </motion.div>
 
 
 

@@ -1,3 +1,4 @@
+'use client'
 import { useEffect, useRef, useState, useContext } from "react";
 import {
     Container,
@@ -7,7 +8,7 @@ import {
 } from "./styles";
 import { SearchContext } from "../SearchContext";
 import { useGetCourseQuery } from "../../redux/services/course/courseAPI"
-import { useNavigate } from "react-router-dom";
+import { useRouter } from 'next/navigation';
 import Swal from 'sweetalert2';
 
 
@@ -16,7 +17,7 @@ function Search() {
     const { searchTerm, setSearchTerm } = useContext(SearchContext);
     console.log(searchTerm);
     const { data: courses } = useGetCourseQuery();
-    const navigate = useNavigate();
+    const router = useRouter();
 
     const handleSearch = async () => {
         await setSearchTerm(targetRef.current.value);
@@ -34,9 +35,9 @@ function Search() {
         console.log(searchTerm);
         if (searchTerm !== '') {
             if (searchTerm.includes('کیانشهر')) {
-                navigate(`/branch/1`);
+                router.push(`/branch/1`);
             } else if (searchTerm.includes('کمپلو')) {
-                navigate(`/branch/2`);
+                router.push(`/branch/2`);
             }
             else if (filteredCourse.length > 0) {
                 navigateToCourse(filteredCourse[0]?.id);
@@ -57,7 +58,7 @@ function Search() {
 
     const navigateToCourse = async (courseId) => {
         // Perform any necessary async navigation logic here
-        navigate(`/course/${courseId}`);
+        router.push(`/course/${courseId}`);
     };
     const targetRef = useRef('');
     const [isHovered, setIsHovered] = useState(false);
@@ -69,22 +70,32 @@ function Search() {
     }, [showsearchinput]);
 
     return (
-        <div className="md:border-solid md:border-l-2 md:border-[#264247] w-64 md:pl-4    border-black">
-            <Container
-                onMouseEnter={() => setIsHovered(true)}
-                onMouseLeave={() => setIsHovered(false)}
-                onFocus={() => setIsFocused(true)}
-                onBlur={() => setIsFocused(false)}
-                hover={showsearchinput}
-            >
-                <SearchInput onKeyDown={(e) => {
-                    if (e.key === "Enter") {
-                        handleSearch()
-                    }
-                }} onMouseEnter={handleSearch} onPointerEnter={handleSearch} ref={targetRef} showsearchinput={showsearchinput} />
-                {showsearchinput ? <IconRightArrow onClick={handleSearch} /> : <IconMagnifyingGlass />}
-            </Container>
-        </div>
+      <div className="md:border-solid md:border-l-2 md:border-[#264247] w-64 md:pl-4    border-black">
+        <Container
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+          onFocus={() => setIsFocused(true)}
+          onBlur={() => setIsFocused(false)}
+          hover={showsearchinput}
+        >
+          <SearchInput
+            showsearchinput={false}
+             onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                handleSearch();
+              }
+            }}
+            onMouseEnter={handleSearch}
+            onPointerEnter={handleSearch}
+            ref={targetRef}
+          />
+          {showsearchinput ? (
+            <IconRightArrow onClick={handleSearch} />
+          ) : (
+            <IconMagnifyingGlass />
+          )}
+        </Container>
+      </div>
     );
 }
 

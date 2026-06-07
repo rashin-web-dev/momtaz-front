@@ -1,270 +1,302 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Link, NavLink } from 'react-router-dom';
-import Reveal from 'react-reveal/Reveal';
-import Search from './search/search';
-import { useLocation } from 'react-router-dom';
-import { Bounce } from "react-reveal";
-import { FaLongArrowAltRight } from "react-icons/fa";
-import SideBar from './SideBar';
+"use client";
+import React, { useState, useEffect, useRef } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+import Search from "./search/search";
+import SideBar from "./SideBar";
 import { FaLandmark } from "react-icons/fa6";
 import { GiProgression } from "react-icons/gi";
 import { FaBookOpenReader } from "react-icons/fa6";
 import { BiSolidMoviePlay } from "react-icons/bi";
-import { useGetLearnVideosQuery } from '../redux/services/gallery/videoAPI';
-import { useGetSchoolVideosQuery } from '../redux/services/gallery/videoAPI';
-import { useGetStudentVideosQuery } from '../redux/services/gallery/videoAPI';
+import { useGetLearnVideosQuery } from "../redux/services/gallery/videoAPI";
+import { useGetSchoolVideosQuery } from "../redux/services/gallery/videoAPI";
+import { useGetStudentVideosQuery } from "../redux/services/gallery/videoAPI";
 
 const BaseHeader = () => {
-    const location = useLocation();
-    const data = location;
-    const isMobile = window.innerWidth < 950;
-    const [navbar, setNavbar] = useState(false);
-    const [openSidebar, setOpenSidebar] = useState(false);
-    const { data:learn_vid} = useGetLearnVideosQuery()
-    const { data:school_vid} = useGetSchoolVideosQuery()
-    const { data:student_vid } = useGetStudentVideosQuery()
+  const pathname = usePathname();
+  const [isMobile, setIsMobile] = useState(false);
+  const [navbar, setNavbar] = useState(false);
+  const [openSidebar, setOpenSidebar] = useState(false);
+  const { data: learn_vid } = useGetLearnVideosQuery();
+  const { data: school_vid } = useGetSchoolVideosQuery();
+  const { data: student_vid } = useGetStudentVideosQuery();
 
-    const handleSidebarOpen = () => {
-        setOpenSidebar(true);
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      setIsMobile(window.innerWidth < 950);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!isMobile || typeof window === "undefined") return;
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 950);
     };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, [isMobile]);
 
-    const handleSidebarClose = () => {
+  const handleSidebarOpen = () => {
+    setOpenSidebar(true);
+  };
+
+  const handleSidebarClose = () => {
+    setOpenSidebar(false);
+  };
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (openSidebar) {
         setOpenSidebar(false);
+      }
     };
 
-    useEffect(() => {
-        const handleScroll = () => {
-            if (openSidebar) {
-                setOpenSidebar(false);
-            }
-        };
+    window.addEventListener("scroll", handleScroll);
 
-        window.addEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, [openSidebar]);
 
-        return () => {
-            window.removeEventListener('scroll', handleScroll);
-        };
-    }, [openSidebar]);
+  const open = isMobile && openSidebar;
 
-    const open = isMobile && openSidebar;
+  const navbarRef = useRef(null);
 
-    const navbarRef = useRef(null);
- 
+  const [expanded, setExpanded] = useState(false);
 
-    const [expanded, setExpanded] = useState(false);
-   
+  useEffect(() => {
+    let timeoutId;
 
-    useEffect(() => {
-        let timeoutId;
+    const handleMouseLeave = (event) => {
+      if (!navbarRef.current.contains(event.relatedTarget)) {
+        clearTimeout(timeoutId);
+        timeoutId = setTimeout(() => {
+          setNavbar(false);
+        }, 1000);
+      }
+    };
 
-        const handleMouseLeave = (event) => {
-            if (!navbarRef.current.contains(event.relatedTarget)) {
-                clearTimeout(timeoutId); // Clear the previous timeout if the mouse re-enters before the timeout expires
-                timeoutId = setTimeout(() => {
-                    setNavbar(false);
-                }, 1000);
-            }
-        };
+    const currentNavbarRef = navbarRef.current;
 
-        const currentNavbarRef = navbarRef.current;
+    if (currentNavbarRef) {
+      currentNavbarRef.addEventListener("mouseleave", handleMouseLeave);
+    }
 
-        if (currentNavbarRef) {
-            currentNavbarRef.addEventListener("mouseleave", handleMouseLeave);
-        }
+    return () => {
+      if (currentNavbarRef) {
+        currentNavbarRef.removeEventListener("mouseleave", handleMouseLeave);
+      }
+      clearTimeout(timeoutId);
+    };
+  }, []);
 
-        return () => {
-            if (currentNavbarRef) {
-                currentNavbarRef.removeEventListener("mouseleave", handleMouseLeave);
-            }
-            clearTimeout(timeoutId);
-        }
-    }, []);
+  const isActive = (path) => pathname === path;
 
+  return (
+    <>
+      <div
+        dir="ltr"
+        className={`text-md w-full bg-[#ffffff71] backdrop-blur-[9px] shadow-2xl absolute z-[90] top-8  ${expanded ? "h-screen " : "h-[3.8rem] md:h-[4.7rem] transition duration-[900ms] ease-in-out"}`}
+      >
+        <div className=" pt-1  text-black  max-w-[87%] m-auto align-baseline ">
+          <nav>
+            <div className="justify-between mx-auto  md:items-center md:flex ">
+              <div className="">
+                <div
+                  id="auth"
+                  className="flex text-[1rem] font-semibold  items-center justify-between  md:h-[1.9rem] md:mb-8 "
+                >
+                  <div className=" flex  items-end   text-[#264247]">
+                    <span className="text-[1rem]   mr-2  pt-2 md:pt-0 ">
+                      آموزشگاه زبان ممتاز{" "}
+                    </span>
 
+                    {/* <div className={` hidden md:!block`}>
+                      <Search />
+                    </div> */}
+                  </div>
 
+                  <div className={`md:hidden ${isMobile && "flex"}`}>
+                    {isMobile && (
+                      <Link href="/">
+                        <img
+                          className=" drop-shadow-lg cursor-pointer h-[57px] lg:h-[63px] "
+                          src="../../media/logo/light_logo.png"
+                          alt="logo"
+                        />
+                      </Link>
+                    )}
 
+                    <button
+                      className="p-2 text-gray-700 rounded-md   border-none outline-none focus:border-gray-400 focus:border focus:outline-none hover:outline-none"
+                      onClick={() => handleSidebarOpen()}
+                    >
+                      {navbar ? (
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          className="w-6 h-6"
+                          viewBox="0 0 20 20"
+                          fill="currentColor"
+                        >
+                          <path
+                            fillRule="evenodd"
+                            d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                            clipRule="evenodd"
+                          />
+                        </svg>
+                      ) : (
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          className="w-6 h-6"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          strokeWidth={2}
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M4 6h16M4 12h16M4 18h16"
+                          />
+                        </svg>
+                      )}
+                    </button>
+                  </div>
+                </div>
+              </div>
 
-    return (
-        <>
-            {/* {expanded ?
-            
-        } */}
-            
-                <div dir="ltr" className={`text-md w-full bg-[#ffffff71] backdrop-blur-[9px] shadow-2xl absolute z-[90] top-8  ${expanded ? 'h-screen ' : 'h-[3.8rem] md:h-[4.7rem] transition duration-[900ms] ease-in-out'}`}>
-                  
-                    <div className=' pt-1  text-black  max-w-[87%] m-auto align-baseline '>
-                        <nav >
-                            <div className="justify-between mx-auto  md:items-center md:flex ">
-                                <div className=''>
-                                    {data && data.state?.arrow && data.state.arrow &&
-                                        <Bounce left>
-                                            <div className=" absolute top-[0.7rem] left-[5.5rem]">
-                                                <FaLongArrowAltRight size={50} color='#BF953F' />
-                                            </div>
-                                        </Bounce>
-                                    }
-                                    <div id="auth" className="flex text-[1rem] font-semibold  items-center justify-between  md:h-[1.9rem] md:mb-8 ">
-                                        <div className=' flex  items-end   text-[#264247]'>
-                                        <span className='text-[1rem]   mr-2  pt-2 md:pt-0 '>آموزشگاه زبان ممتاز </span>
+              <div ref={navbarRef}>
+                {isMobile ? (
+                  <SideBar
+                    setOpenSidebar={setOpenSidebar}
+                    openSidebar={openSidebar}
+                    navbar={navbar}
+                    handleSidebarClose={handleSidebarClose}
+                    open={open}
+                  />
+                ) : (
+                  <div
+                    className={` flex-col text-[#264247] sm:flex  items-center rounded-sm justify-self-center  md:flex  sm:gap-2 md:gap-2 lg:gap-6  md:flex-row  md:pb-0 md:mt-0 ${
+                      navbar ? "block opacity-100" : "hidden"
+                    }`}
+                  >
+                    <li className="relative group list-none">
+                      <div className="text-[1rem] font-semibold mb-[69px]">
+                        <div className=" flex justify-center gap-1 items-center">
+                          <h3 className="h-[3.9rem] mt-6">ویدیوها</h3>
+                          <span className=" h-10">
+                            <BiSolidMoviePlay size={18} />
+                          </span>
+                        </div>
+                      </div>
+                      <ul
+                        className=" top-16  absolute  w-[8rem] hidden  space-y-1  group-hover:block child:list-none text-center  mb-4 bg-[#e6e4e4ee] backdrop-blur-[2px]  shadow-2xl   z-[90] 
+                    [&>*:first-child]:w-[8rem] [&>*:first-child]:pt-8 [&>*:first-child]:border-[#BF953F] [&>*:first-child]:border-t-[5px] [&>*:last-child]:pb-6"
+                      >
+                        <div >
+                          <li>
+                            <Link href={`/video/learn`}>
+                              <h3 className="text-[1rem] font-semibold nav_items single px-4">
+                                {" "}
+                                آموزش رایگان
+                              </h3>
+                            </Link>
+                          </li>
+                          <li>
+                            <Link href={`/video/student`}>
+                              <h3 className="text-[1rem] font-semibold nav_items single    px-4 text-justify">
+                                {" "}
+                                زبان آموزان
+                              </h3>
+                            </Link>
+                          </li>
+                          <li>
+                            <Link href={`/video/school`}>
+                              <h3 className="text-[1rem] font-semibold nav_items  single   px-4 text-justify">
+                                آموزشگاه
+                              </h3>
+                            </Link>
+                          </li>
+                        </div>
+                      </ul>
+                    </li>
 
-                                           
-                                            <div className={` hidden md:!block`}><Search /></div>
+                    <Link
+                      className={`${isActive("/courses") ? "active" : ""} text-[1rem] font-semibold mb-[69px]`}
+                      href={`/courses`}
+                    >
+                      <div className=" flex justify-center gap-1 items-baseline">
+                        <h3 className="h-[3.9rem] mt-6 text-[1rem] font-semibold nav_items">
+                          دوره ها
+                        </h3>
+                        <span>
+                          <GiProgression />
+                        </span>
+                      </div>
+                    </Link>
+                    <li className="relative group list-none">
+                      <div className="text-[1rem] font-semibold mb-[69px]">
+                        <div className=" flex justify-center gap-1 items-baseline">
+                          <h3 className="h-[3.9rem] mt-6">اساتید</h3>
+                          <span>
+                            <FaBookOpenReader />
+                          </span>
+                        </div>
+                      </div>
+                      <ul
+                        className=" top-16  absolute  w-[8rem]   hidden space-y-1  group-hover:block child:list-none text-center  mb-4 bg-[#e6e4e4ee] backdrop-blur-[2px]  shadow-2xl   z-[90] 
+                    [&>*:first-child]:w-[8rem] [&>*:first-child]:pt-8 [&>*:first-child]:border-[#BF953F] [&>*:first-child]:border-t-[5px] [&>*:last-child]:pb-6"
+                      >
+                        <div >
+                          <li>
+                            <Link href="/branch/1">
+                              <h3 className="text-[1rem] font-semibold nav_items single px-4">
+                                شعبه کیانشهر
+                              </h3>
+                            </Link>
+                          </li>
+                          <li>
+                            <Link href="/branch/2">
+                              <h3 className="text-[1rem] font-semibold nav_items single file:px-8">
+                                شعبه کمپلو
+                              </h3>
+                            </Link>
+                          </li>
+                        </div>
+                      </ul>
+                    </li>
+                    <Link
+                      className={`${isActive("/about") ? "active" : ""} text-[1rem] font-semibold mb-[69px]`}
+                      href={`/about`}
+                    >
+                      <div className=" flex justify-center gap-1 items-baseline">
+                        <h3 className="h-[3.9rem] mt-6 text-[1rem] font-semibold nav_items">
+                          معرفی آموزشگاه
+                        </h3>
+                        <span>
+                          <FaLandmark />
+                        </span>
+                      </div>
+                    </Link>
+                    <Link href="/">
+                      <img
+                        className=" drop-shadow-lg cursor-pointer h-[71px] lg:h-[63px] mb-6"
+                        src="../../media/logo/light_logo.png"
+                        alt="logo"
+                      />
+                    </Link>
+                  </div>
+                )}
+              </div>
 
-                                        </div>
-
-
-                                        <div className={`md:hidden ${isMobile && 'flex'}`}>
-                                            {isMobile &&
-                                                < Link to='/'>
-                                                    <img className=' drop-shadow-lg cursor-pointer h-[57px] lg:h-[63px] ' src='../../media/logo/light_logo.png' alt='logo' />
-                                                </Link>
-                                            }
-
-                                            <button
-                                                className="p-2 text-gray-700 rounded-md   border-none outline-none focus:border-gray-400 focus:border focus:outline-none hover:outline-none"
-                                                onClick={() => handleSidebarOpen()}
-                                            >
-                                                {navbar ? (
-                                                    <svg
-                                                        xmlns="http://www.w3.org/2000/svg"
-                                                        className="w-6 h-6"
-                                                        viewBox="0 0 20 20"
-                                                        fill="currentColor"
-                                                    >
-                                                        <path
-                                                            fillRule="evenodd"
-                                                            d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
-                                                            clipRule="evenodd"
-                                                        />
-                                                    </svg>
-                                                ) : (
-                                                    <svg
-                                                        xmlns="http://www.w3.org/2000/svg"
-                                                        className="w-6 h-6"
-                                                        fill="none"
-                                                        viewBox="0 0 24 24"
-                                                        stroke="currentColor"
-                                                        strokeWidth={2}
-                                                    >
-                                                        <path
-                                                            strokeLinecap="round"
-                                                            strokeLinejoin="round"
-                                                            d="M4 6h16M4 12h16M4 18h16"
-                                                        />
-                                                    </svg>
-                                                )}
-                                            </button>
-
-                                        </div>
-
-                                    </div>
-
-                                </div>
-
-                                <div ref={navbarRef}>
-
-                                    {isMobile
-
-                                        ?
-                                        (<SideBar setOpenSidebar={setOpenSidebar} openSidebar={openSidebar} navbar={navbar} handleSidebarClose={handleSidebarClose} open={open} />)
-                                        : (
-
-                                            <div
-                                                className={` flex-col text-[#264247] sm:flex  items-center rounded-sm justify-self-center  md:flex  sm:gap-2 md:gap-2 lg:gap-6  md:flex-row  md:pb-0 md:mt-0 ${navbar ? "block opacity-100" : "hidden"
-                                                    }`}
-                                            >
-                                                <li className="relative group list-none">
-                                                    <Link exact='true' className="text-[1rem] font-semibold mb-[69px] " >
-
-                                                        <div className=' flex justify-center gap-1 items-center'>
-                                                            <h3 className='h-[3.9rem] mt-6'>ویدیوها</h3>
-                                                            <span className=' h-10'><BiSolidMoviePlay size={18} /></span>
-                                                        </div>
-                                                    </Link>
-                                                    <ul className=" top-16  absolute  w-[8rem] hidden  space-y-1  group-hover:block child:list-none text-center  mb-4 bg-[#e6e4e4ee] backdrop-blur-[2px]  shadow-2xl   z-[90] 
-                    [&>*:first-child]:w-[8rem] [&>*:first-child]:pt-8 [&>*:first-child]:border-[#BF953F] [&>*:first-child]:border-t-[5px] [&>*:last-child]:pb-6">
-                                                        <Reveal effect="fadeInUp" effectOut="fadeOutLeft">
-
-                                                            <li>
-                                                            <Link to={`/video/learn`} state={{ videos: learn_vid, value:"0" }} >
-                                                                    <h3 className='text-[1rem] font-semibold nav_items single px-4'> آموزش رایگان</h3>
-
-                                                                </Link>
-                                                            </li>
-                                                            <li>
-                                                            <Link to={`/video/student`} state={{ videos: student_vid, value:"1" }} >
-                                                                    <h3 className='text-[1rem] font-semibold nav_items single    px-4 text-justify'> زبان آموزان</h3>
-                                                                </Link>
-                                                            </li>
-                                                            <li>
-                                                            <Link to={`/video/school`} state={{ videos: school_vid, value:"2" }}>
-
-                                                                    <h3 className='text-[1rem] font-semibold nav_items  single   px-4 text-justify'>آموزشگاه</h3>
-                                                                </Link>
-                                                            </li>
-
-                                                            
-
-                                                        </Reveal>
-                                                    </ul>
-                                                </li>
-                                             
-                                            <NavLink exact='true' to={`/courses`}>
-                                                <div className=' flex justify-center gap-1 items-baseline'>
-                                                    <h3 className='h-[3.9rem] mt-6 text-[1rem] font-semibold nav_items'>دوره ها</h3>
-                                                    <span><GiProgression /></span>
-                                                </div>
-                                            </NavLink>
-                                                <li className="relative group list-none">
-                                                    <Link exact='true' className="text-[1rem] font-semibold mb-[69px] " >
-                                                        <div className=' flex justify-center gap-1 items-baseline'>
-                                                            <h3 className='h-[3.9rem] mt-6'>اساتید</h3>
-                                                            <span><FaBookOpenReader /></span>
-                                                        </div>
-                                                    </Link>
-                                                    <ul className=" top-16  absolute  w-[8rem]   hidden space-y-1  group-hover:block child:list-none text-center  mb-4 bg-[#e6e4e4ee] backdrop-blur-[2px]  shadow-2xl   z-[90] 
-                    [&>*:first-child]:w-[8rem] [&>*:first-child]:pt-8 [&>*:first-child]:border-[#BF953F] [&>*:first-child]:border-t-[5px] [&>*:last-child]:pb-6">
-                                                        <Reveal effect="fadeInUp" effectOut="fadeOutLeft">
-                                                            <li>
-                                                                <Link exact='true' to='/branch/1'>
-                                                                    <h3 className='text-[1rem] font-semibold nav_items single px-4'>شعبه کیانشهر</h3>
-                                                                </Link>
-                                                            </li>
-                                                            <li>
-                                                                <Link exact='true' to='/branch/2'>
-                                                                    <h3 className='text-[1rem] font-semibold nav_items single file:px-8'>شعبه کمپلو</h3>
-                                                                </Link>
-                                                            </li>
-                                                            
-                                                        </Reveal>
-                                                    </ul>
-                                                </li>
-                                                <NavLink to={`/about`}>
-                                                    <div className=' flex justify-center gap-1 items-baseline'>
-                                                        <h3 className='h-[3.9rem] mt-6 text-[1rem] font-semibold nav_items'>معرفی آموزشگاه</h3>
-                                                        <span><FaLandmark /></span>
-                                                    </div>
-
-                                                </NavLink>
-                                                <NavLink to='/'>
-                                                    <img className=' drop-shadow-lg cursor-pointer h-[71px] lg:h-[63px] mb-6' src='../../media/logo/light_logo.png' alt='logo' />
-                                                </NavLink>
-                                            </div>
-
-                                        )}
-
-                                </div>
-
-                            </div>
-                        </nav>
-                    </div >
-                </div >
-
-        </>
-
-
-    );
+              {/* </div> */}
+            </div>
+          </nav>
+        </div>
+      </div>
+    </>
+  );
 };
 
 export default BaseHeader;
-

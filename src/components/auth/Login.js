@@ -1,11 +1,11 @@
 
 import React, { useContext, useState } from "react";
-import { useLoginUserMutation } from "../../pages/auth/loginAPI";
+import { useLoginUserMutation } from "../../redux/services/auth/loginAPI";
 import { useFormik } from "formik";
 import { UserContext } from "../../UserContext";
-import {  useNavigate } from "react-router-dom";
+import { useRouter } from 'next/navigation';
 import Box from '@mui/material/Box';
-import HeadShake from 'react-reveal/HeadShake';
+import { motion } from "framer-motion";
 import { FaUserEdit } from "react-icons/fa";
 import { PasswordInput } from "./PasswordInput";
 import useLoginToken from "./useLoginToken";
@@ -20,7 +20,7 @@ export default function Login({ setExpanded, setLogin, setRegister, setRememberP
     const [user, setUser] = useState(JSON.parse(localStorage.getItem('user')));
 
     const userContext = useContext(UserContext);
-    const navigate = useNavigate();
+    const router = useRouter();
     const form = useFormik({
         initialValues: {
             mobile_number: user && remember ? user?.mobile_number : "",
@@ -28,7 +28,7 @@ export default function Login({ setExpanded, setLogin, setRegister, setRememberP
             checkboxField: false,
         },
         onSubmit: async (values, { setSubmitting, resetForm }) => {
-            loginToken(values.mobile_number, values.password, userContext, navigate);
+            loginToken(values.mobile_number, values.password, userContext, router);
 
             if (values.checkboxField) {
                 localStorage.setItem("remember", "true");
@@ -120,7 +120,7 @@ export default function Login({ setExpanded, setLogin, setRegister, setRememberP
                                                         className={`pr-5 text-right   rounded-md   h-10 w-full border-b-2 border-gray-300 text-gray-900 focus:outline-none focus:border-y-[#a177a0] focus:shadow-md `}
                                                         placeholder='موبایل' />
                                                 </div>
-                                                <HeadShake bottom >
+                                                <motion.div animate={{x:[-5,5,-5,5,0]}} transition={{duration:0.4}}>
                                                     {form.errors.mobile_number && form.touched.mobile_number &&
                                                         <span className=" block text-gold !mb-5 ">
                                                             <Box sx={{
@@ -128,7 +128,7 @@ export default function Login({ setExpanded, setLogin, setRegister, setRememberP
                                                             }}>{form.errors.mobile_number}
                                                             </Box>
                                                         </span>}
-                                                </HeadShake>
+                                                </motion.div>
                                                 <div className="relative">
                                                     <PasswordInput
                                                         id="password"
@@ -139,7 +139,7 @@ export default function Login({ setExpanded, setLogin, setRegister, setRememberP
                                                         placeholder="رمز عبور"
                                                     />
                                                 </div>
-                                                <HeadShake bottom >
+                                                <motion.div animate={{x:[-5,5,-5,5,0]}} transition={{duration:0.4}}>
                                                     {form.errors.password && form.touched.password &&
                                                         <span className=" block pl-5 text-gold !mb-5 ">
                                                             <Box sx={{
@@ -147,7 +147,7 @@ export default function Login({ setExpanded, setLogin, setRegister, setRememberP
                                                             }}>{form.errors.password}
                                                             </Box>
                                                         </span>}
-                                                </HeadShake>
+                                                </motion.div>
                                                 <div className=" ">
                                                     <div className="flex justify-between items-center  mt-2 pt-1  font-bold text-sm text-grey">
                                                         <p className="mb-0">

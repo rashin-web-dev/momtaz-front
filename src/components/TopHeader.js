@@ -1,3 +1,4 @@
+'use client'
 import React from 'react';
 import { PiPhoneCallDuotone } from "react-icons/pi";
 import { useGetBranchQuery } from '../redux/services/education/educationAPI';
