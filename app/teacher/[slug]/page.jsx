@@ -1,5 +1,5 @@
 'use client'
-import React from "react"
+import React, { use } from "react"
 import { useGetTeacherQuery } from "../../../src/redux/services/teacher/teacherAPI"
 import { BiSolidLeftArrow } from "react-icons/bi"
 import { MdLanguage } from "react-icons/md"
@@ -15,11 +15,11 @@ function TeacherDetail({ params }) {
   const levelType = (type) => {
     switch (type) {
       case "child":
-        return "کودک"
+        return "Kids"
       case "teenager":
-        return "نوجوان"
+        return "Teens"
       case "adult":
-        return "بزرگسال"
+        return "Adults"
       default:
         break
     }
@@ -27,16 +27,16 @@ function TeacherDetail({ params }) {
   const branch = (type) => {
     switch (type) {
       case 1:
-        return "کیانشهر"
+        return "Kian Shahr"
       case 2:
-        return "کمپلو"
+        return "Komple"
       default:
         break
     }
   }
 
   const { data } = useGetTeacherQuery()
-  const slug = React.use(params).slug
+  const slug = use(params).slug
   const teacher = data?.find((teacher) => teacher.slug === slug)
 
   return (
@@ -44,7 +44,7 @@ function TeacherDetail({ params }) {
       <TopHeader />
       <BaseHeader />
       <div
-        dir="rtl"
+        dir="ltr"
         className="max-w-[80%] m-auto relative top-[6.7rem] h-auto  pt-8 mb-32"
       >
         <div className="flex justify-between flex-wrap">
@@ -53,7 +53,7 @@ function TeacherDetail({ params }) {
               <img
                 className=" object-fill w-full  p-1  bg-gold rounded-md "
                 src={teacher?.user?.main_img}
-                alt="teacher"
+                alt="Teacher"
               />
             </div>
             <div >
@@ -68,7 +68,7 @@ function TeacherDetail({ params }) {
                 <div>
                   <div className=" flex  gap-1  items-start ">
                     <MdLanguage />
-                    <h3>زبان</h3>
+                    <h3>Languages</h3>
                   </div>
                   <h4 className="text-gold ">
                     {teacher?.language?.map((lang) => (
@@ -79,7 +79,7 @@ function TeacherDetail({ params }) {
                 <div>
                   <div className=" flex gap-1  items-start ">
                     <FaMapSigns size={20} />
-                    <h3>شعبه</h3>
+                    <h3>Branch</h3>
                   </div>
 
                   <h4 className=" text-gold">{branch(teacher?.user?.branch)}</h4>
@@ -87,7 +87,7 @@ function TeacherDetail({ params }) {
                 <div>
                   <div className=" flex gap-1  items-start ">
                     <BsPersonLinesFill />
-                    <h3>رده سنی</h3>
+                    <h3>Age Groups</h3>
                   </div>
 
                   <h4 className="text-gold ">
@@ -110,6 +110,7 @@ function TeacherDetail({ params }) {
                 "Seek",
                 "Time",
                 "Volume",
+                "Fullscreen",
               ]}
               onCanPlayThrough={() => {}}
             >
@@ -131,7 +132,7 @@ function TeacherDetail({ params }) {
           <div className=" mt-5 md:mt-0">
             {teacher?.Skills && (
               <div>
-                <he3 className="text-secondary-900 text-sm">مهارت ها:</he3>
+                <h3 className="text-secondary-900 text-sm">Skills:</h3>
                 <div className=" mb-5 text-justify leading-5 text-text_grey text-[1rem] ">
                   {teacher?.Skills}
                 </div>
@@ -139,7 +140,7 @@ function TeacherDetail({ params }) {
             )}
             {teacher?.work_experience && (
               <div>
-                <he3 className="text-secondary-900">سوابق:</he3>
+                <h3 className="text-secondary-900">Experience:</h3>
                 <div className=" mb-5 text-justify  text-[1rem] leading-5 text-text_grey ">
                   {teacher?.work_experience}
                 </div>
@@ -148,7 +149,7 @@ function TeacherDetail({ params }) {
 
             {teacher?.education && (
               <div>
-                <he3 className="text-secondary-900">تحصیلات:</he3>
+                <h3 className="text-secondary-900">Education:</h3>
                 <div className=" mb-5 text-justify  text-[1rem] leading-5 text-text_grey ">
                   {teacher?.education}
                 </div>
@@ -156,7 +157,7 @@ function TeacherDetail({ params }) {
             )}
             {teacher?.more_information && (
               <div>
-                <he3 className="text-secondary-900">اطلاعات بیش تر:</he3>
+                <h3 className="text-secondary-900">More Information:</h3>
                 <div className=" mb-5 text-justify  text-[1rem] leading-5 text-text_grey ">
                   {teacher?.more_information}
                 </div>

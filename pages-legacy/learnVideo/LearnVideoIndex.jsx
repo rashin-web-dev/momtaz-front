@@ -1,7 +1,7 @@
 import React from 'react';
 import { useGetLearnVideosQuery } from '../../redux/services/gallery/videoAPI';
 import IndexVideo from '../../src/components/IndexVideo';
-import {Link} from 'react-router-dom';
+import {Link} from 'next/link';
 import { MdFreeBreakfast } from "react-icons/md";
 
 function LearnVideoIndex() {

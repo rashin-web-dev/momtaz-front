@@ -2,13 +2,13 @@ import React from 'react';
 import 'react-responsive-carousel/lib/styles/carousel.min.css';
 import Gallery from './Gallery'
 import ScrollToTopButton from './ScrollToTopButton';
-import CourseListIndex from '../pages/course/CourseListIndex';
-import TeacherListIndex from '../pages/teacher/TeacherListIndex';
+import CourseListIndex from '../pages-legacy/course/CourseListIndex';
+import TeacherListIndex from '../pages-legacy/teacher/TeacherListIndex';
 import Info from './Info';
-import LearnVideoIndex from '../pages/learnVideo/LearnVideoIndex';
-import StudentVideoIndex from '../pages/studentVideo/StudentVideoIndex';
-import IndexAbout from '../pages/about/IndexAbout';
-import SchoolVideoIndex from '../pages/SchoolVideo/SchoolVideoIndex';
+import LearnVideoIndex from '../pages-legacy/learnVideo/LearnVideoIndex';
+import StudentVideoIndex from '../pages-legacy/studentVideo/StudentVideoIndex';
+import IndexAbout from '../pages-legacy/about/IndexAbout';
+import SchoolVideoIndex from '../pages-legacy/SchoolVideo/SchoolVideoIndex';
 import "react-responsive-carousel/lib/styles/carousel.min.css"; // requires a loader
 
 // const Gallery = React.lazy(() => import('./Gallery'));

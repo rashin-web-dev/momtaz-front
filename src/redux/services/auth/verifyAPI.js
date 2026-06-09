@@ -1,24 +1,20 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
+import { authedBaseQuery } from '../baseConfig'
 
-export const verifyAPI = createApi({ 
-    reducerPath: 'verifyAPI',
-    baseQuery: fetchBaseQuery({baseUrl:'https://momtaz.onrender.com'}),
-    endpoints: (builder) => ({
-        verifyUser: builder.mutation({
-            query: (loginUser)=>({
-            url: 'accounts/verify/',
-            method: 'POST',
-            headers: {
-                "Content-Type": "application/x-www-form-urlencoded",
-            },
-            body: loginUser,
-            // credentials: "include"
-        }),
-        invalidatesTag: ['users'],
+export const verifyAPI = createApi({
+  reducerPath: 'verifyAPI',
+  baseQuery: authedBaseQuery,
+  endpoints: (builder) => ({
+    verifyUser: builder.mutation({
+      query: (loginUser) => ({
+        url: 'accounts/verify/',
+        method: 'POST',
+        body: loginUser,
+      }),
+      invalidatesTags: ['users'],
     }),
-
-
-    })
+  }),
 })
-export const {useVerifyUserMutation} = verifyAPI;
+export const { useVerifyUserMutation } = verifyAPI
+
 

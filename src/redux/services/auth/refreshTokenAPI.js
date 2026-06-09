@@ -1,27 +1,20 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
+import { authedBaseQuery } from '../baseConfig'
 
 export const refreshAPI = createApi({
-    reducerPath: 'refreshAPI',
-    // baseQuery: fetchBaseQuery({ baseUrl: 'https://momtaz.onrender.com ' }),
-    baseQuery: fetchBaseQuery({ baseUrl: 'https://momtaz.onrender.com' }),
-    endpoints: (builder) => ({
-        refreshUser: builder.mutation({
-            query: (authToken) => {
-                console.log(authToken); // Log the newUser parameter
-                return {
-                    url: 'api/token/refresh/',
-                    method: 'POST',
-                    headers: {
-                        'Accept': 'application/json',
-                        "Content-Type": "application/x-www-form-urlencoded",
-                    },
-                    body: authToken
-                };
-            },
-            invalidatesTag: ['authToken'],
-        }),
-
-    })
+  reducerPath: 'refreshAPI',
+  baseQuery: authedBaseQuery,
+  endpoints: (builder) => ({
+    refreshUser: builder.mutation({
+      query: (authToken) => ({
+        url: 'api/token/refresh/',
+        method: 'POST',
+        body: authToken,
+      }),
+      invalidatesTags: ['authToken'],
+    }),
+  }),
 })
-export const { useRefreshUserMutation } = refreshAPI;
+export const { useRefreshUserMutation } = refreshAPI
+
 

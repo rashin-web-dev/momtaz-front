@@ -1,7 +1,7 @@
 import React from 'react';// Import play and pause icons from react-icons
 import {useGetSchoolVideosQuery } from '../../redux/services/gallery/videoAPI';
 import IndexVideo from '../../src/components/IndexVideo';
-import {Link} from 'react-router-dom';
+import {Link} from 'next/link';
 import { LuCalendarHeart } from "react-icons/lu";
 
 function SchoolVideoIndex() {

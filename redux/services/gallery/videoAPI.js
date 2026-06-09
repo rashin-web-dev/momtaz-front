@@ -5,6 +5,7 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 export const videoAPI = createApi({ 
     reducerPath: 'videoAPI',
     baseQuery: fetchBaseQuery({baseUrl:'https://momtaz.onrender.com/'}),
+    tagTypes: ['videos','learn','student','school'],
     endpoints: (builder) => ({
         getVideos: builder.query({
             query: ()=>'gallery/videos/',

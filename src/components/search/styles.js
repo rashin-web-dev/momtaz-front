@@ -11,23 +11,25 @@ export const Container = styled.div`
   border: 2px solid #BF953F;
   padding: 5px;
   /* background: #264247; */
-  transition: all 0.5s;
+  transition: width 0.25s ease, border 0.25s ease;
 
   display: flex;
   justify-content: center;
   align-items: center;
   flex-direction: column;
+  overflow: hidden;
 
-  ${({ hover }) =>
-        hover &&
-        css`
-      width: 50%;
+    ${({ $hover }) =>
+      $hover &&
+      css`
+      /* Use a fixed expanded width to avoid large percent-based jumps on first render */
+      width: 220px;
       /* -webkit-box-shadow: 3px 3px 3px 3px #BF953F;
       box-shadow: 3px 3px 9px 3px #BF953F; */
       border: 2px solid #BF953F;
 
       @media (min-width: 768px) {
-        width: 80%;
+        width: 320px;
       }
     `}
 `;
@@ -36,7 +38,6 @@ export const SearchInput = styled.input`
   position: absolute;
   top: 0;
   left: 0;
-  width: 100%;
   height: 35px;
   line-height: 25px;
   outline: 0;
@@ -45,12 +46,17 @@ export const SearchInput = styled.input`
   border-radius: 1.25rem;
   padding: 0 20px;
   margin: 0;
+  box-sizing: border-box;
+  /* Animate the input width instead of toggling display to avoid layout jumps */
+  width: ${(props) => (props.$showsearchinput ? "100%" : "0px")};
+  opacity: ${(props) => (props.$showsearchinput ? 1 : 0)};
+  pointer-events: ${(props) => (props.$showsearchinput ? "auto" : "none")};
+  transition: width 0.22s ease, opacity 0.18s ease;
   -moz-appearance: none;
   -webkit-appearance: none;
   appearance: none;
   color: #264247;
 
-  display: ${(props) => (props.$showsearchinput ? "block" : "none")};
 `;
 
 /** icons */

@@ -11,6 +11,9 @@ const nextConfig = {
     ],
   },
   transpilePackages: [ 'styled-components'],
+  compiler: {
+    styledComponents: true,
+  },
 }
 
 module.exports = nextConfig

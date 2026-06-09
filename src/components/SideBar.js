@@ -1,18 +1,17 @@
-"use client";
-import React, { useEffect, useState } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-
-import Box from "@mui/material/Box";
-import Drawer from "@mui/material/Drawer";
-import { FaLandmark } from "react-icons/fa6";
-import { GiProgression } from "react-icons/gi";
-import { FaBookOpenReader } from "react-icons/fa6";
-import { BiSolidMoviePlay } from "react-icons/bi";
-import { FaMapSigns } from "react-icons/fa";
-import { useGetLearnVideosQuery } from "../redux/services/gallery/videoAPI";
-import { useGetSchoolVideosQuery } from "../redux/services/gallery/videoAPI";
-import { useGetStudentVideosQuery } from "../redux/services/gallery/videoAPI";
+'use client'
+import React, { useEffect, useState } from "react"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+import Box from "@mui/material/Box"
+import Drawer from "@mui/material/Drawer"
+import { FaLandmark } from "react-icons/fa6"
+import { GiProgression } from "react-icons/gi"
+import { FaBookOpenReader } from "react-icons/fa6"
+import { BiSolidMoviePlay } from "react-icons/bi"
+import { FaMapSigns } from "react-icons/fa"
+import { useGetLearnVideosQuery } from "../redux/services/gallery/videoAPI"
+import { useGetSchoolVideosQuery } from "../redux/services/gallery/videoAPI"
+import { useGetStudentVideosQuery } from "../redux/services/gallery/videoAPI"
 
 const SideBar = ({
   navbar,
@@ -21,36 +20,36 @@ const SideBar = ({
   openSidebar,
   open,
 }) => {
-  const { data: learn_vid } = useGetLearnVideosQuery();
-  const { data: school_vid } = useGetSchoolVideosQuery();
-  const { data: student_vid } = useGetStudentVideosQuery();
-  const [showTeacher, setShowTeacher] = useState(false);
-  const [showVideo, setShowVideo] = useState(false);
-  const pathname = usePathname();
+  const { data: learn_vid } = useGetLearnVideosQuery()
+  const { data: school_vid } = useGetSchoolVideosQuery()
+  const { data: student_vid } = useGetStudentVideosQuery()
+  const [showTeacher, setShowTeacher] = useState(false)
+  const [showVideo, setShowVideo] = useState(false)
+  const pathname = usePathname()
 
   const teacherClick = () => {
-    setShowTeacher(!showTeacher);
-    setShowVideo(false);
-  };
+    setShowTeacher(!showTeacher)
+    setShowVideo(false)
+  }
 
   const videoClick = () => {
-    setShowVideo(!showVideo);
-    setShowTeacher(false);
-  };
+    setShowVideo(!showVideo)
+    setShowTeacher(false)
+  }
 
   useEffect(() => {
     const handleScroll = () => {
       if (openSidebar) {
-        setOpenSidebar(false);
+        setOpenSidebar(false)
       }
-    };
+    }
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll)
 
     return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, [openSidebar]);
+      window.removeEventListener("scroll", handleScroll)
+    }
+  }, [openSidebar])
 
   return (
     <>
@@ -74,8 +73,7 @@ const SideBar = ({
             className={`sidebar ${navbar ? "active" : ""} ${open ? "open" : ""}`}
           >
             <div
-              dir="rtl"
-              // ref={navbarRef}
+              dir="ltr"
               className={` font-Yekan-Bakh flex-col  md:flex  items-between rounded-sm justify-self-center  md:gap-2 lg:gap-6  md:flex-row  md:pb-0 md:mt-0 block opacity-100"
                             }`}
             >
@@ -95,7 +93,7 @@ const SideBar = ({
                     <FaLandmark />
                   </span>
                   <h3 className="  text-[1rem] font-semibold nav_items single mb-2">
-                    معرفی آموزشگاه
+                    About
                   </h3>
                 </div>
               </Link>
@@ -109,8 +107,7 @@ const SideBar = ({
                     <GiProgression />
                   </span>
                   <h3 className="  text-[1rem] font-semibold nav_items single mb-2">
-                    {" "}
-                    دوره ها
+                    Courses
                   </h3>
                 </div>
               </Link>
@@ -121,12 +118,12 @@ const SideBar = ({
                     <span>
                       <FaBookOpenReader />
                     </span>
-                    <h3 className="h-[2.9rem]">اساتید</h3>
+                    <h3 className="h-[2.9rem]">Teachers</h3>
                   </div>
                 </div>
                 <ul
-                  className={` top-8 right-[29%]  absolute text-[#264247] w-[8rem]  
-                                  space-y-1  ${showTeacher ? "block" : "hidden"} child:list-none text-center  mb-4 bg-[#e6e4e4ee] backdrop-blur-[2px]  shadow-2xl   z-[90] 
+                  className={` top-8 right-[29%]  absolute text-[#264247] w-[8rem]
+                                  space-y-1  ${showTeacher ? "block" : "hidden"} child:list-none text-center  mb-4 bg-[#e6e4e4ee] backdrop-blur-[2px]  shadow-2xl   z-[90]
                     [&>*:first-child]:w-[8rem] [&>*:first-child]:pt-8
                      [&>*:first-child]:border-[#BF953F] [&>*:first-child]:border-t-[5px] [&>*:last-child]:pb-6`}
                 >
@@ -134,14 +131,14 @@ const SideBar = ({
                     <li>
                       <Link href="/branch/1">
                         <h3 className="text-[1rem] font-semibold nav_items single px-4">
-                          شعبه کیانشهر
+                          Amsterdam Campu
                         </h3>
                       </Link>
                     </li>
                     <li>
                       <Link href="/branch/2">
                         <h3 className="text-[1rem] font-semibold nav_items single px-4">
-                          شعبه کمپلو
+                          Berlin Center Campu
                         </h3>
                       </Link>
                     </li>
@@ -158,11 +155,11 @@ const SideBar = ({
                     <span className=" h-10">
                       <BiSolidMoviePlay size={18} />
                     </span>
-                    <h3 className="h-[2.9rem] ">ویدیوها</h3>
+                    <h3 className="h-[2.9rem] ">Videos</h3>
                   </div>
                 </div>
                 <ul
-                  className={`text-[#264247] top-8 right-[29%]  ${showVideo ? "block" : "hidden"}  absolute  w-[8rem]    space-y-1   child:list-none text-center  mb-4 bg-[#e6e4e4ee] backdrop-blur-[2px]  shadow-2xl   z-[90] 
+                  className={`text-[#264247] top-8 right-[29%]  ${showVideo ? "block" : "hidden"}  absolute  w-[8rem]    space-y-1   child:list-none text-center  mb-4 bg-[#e6e4e4ee] backdrop-blur-[2px]  shadow-2xl   z-[90]
                     [&>*:first-child]:w-[8rem] [&>*:first-child]:pt-8 [&>*:first-child]:border-[#BF953F]
                      [&>*:first-child]:border-t-[5px] [&>*:last-child]:pb-6`}
                 >
@@ -174,7 +171,7 @@ const SideBar = ({
                       >
                         <h3 className="text-[1rem] font-semibold nav_items single px-4">
                           {" "}
-                          آموزش رایگان
+                          Free Lessons
                         </h3>
                       </Link>
                     </li>
@@ -185,7 +182,7 @@ const SideBar = ({
                       >
                         <h3 className="text-[1rem] font-semibold nav_items single  px-4">
                           {" "}
-                          زبان آموزان
+                          Student Videos
                         </h3>
                       </Link>
                     </li>
@@ -195,26 +192,19 @@ const SideBar = ({
                         state={{ videos: school_vid, value: "2" }}
                       >
                         <h3 className="text-[1rem] font-semibold nav_items single  px-4">
-                          آموزشگاه
+                          Academy Life
                         </h3>
                       </Link>
                     </li>
                   </div>
                 </ul>
               </li>
-
-              {/* <Link href='/branch-info' className={pathname === '/branch-info' ? 'active' : ''}>
-                                <div className=' flex justify-center gap-1 items-start'>
-                                    <span><FaMapSigns /></span>
-                                    <h3 className='  text-[1rem] font-semibold nav_items single'> اطلاعات شعب</h3>
-                                </div>
-                            </Link> */}
             </div>
           </div>
         </Box>
       </Drawer>
     </>
-  );
-};
+  )
+}
 
-export default SideBar;
+export default SideBar

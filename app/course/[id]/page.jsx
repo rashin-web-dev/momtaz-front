@@ -1,5 +1,5 @@
 'use client'
-import React, { useEffect, useState } from "react"
+import React, { useEffect, useState, use } from "react"
 import { useGetCourseQuery } from "../../../src/redux/services/course/courseAPI"
 import { BiSolidLeftArrow } from "react-icons/bi"
 import { MdLanguage } from "react-icons/md"
@@ -13,7 +13,7 @@ function CourseDetail({ params }) {
   const [currentTime, setCurrentTime] = useState(new Date().getTime())
   const [course, setCourse] = useState(null)
   const { data } = useGetCourseQuery()
-  const id = React.use(params).id
+  const id = use(params).id
   const activeIndex = Math.floor(
     (currentTime / 2000) % (course?.book?.length || 1)
   )
@@ -38,7 +38,7 @@ function CourseDetail({ params }) {
     "description": course.description || "",
     "provider": {
       "@type": "Organization",
-      "name": "مؤسسه آموزشی سرای هفت سخت ممتاز"
+      "name": "Momtaz Language Academy"
     }
   } : null
 
@@ -46,14 +46,14 @@ function CourseDetail({ params }) {
     <>
       <TopHeader />
       <BaseHeader />
-      <div dir="rtl" className="min-h-screen bg-[#f8fafc] pt-[6rem] sm:pt-[8rem] md:pt-[11rem]">
+      <div dir="ltr" className="min-h-screen bg-[#f8fafc] pt-[6rem] sm:pt-[8rem] md:pt-[11rem]">
         {courseSchema && (
           <script type="application/ld+json">
             {JSON.stringify(courseSchema)}
           </script>
         )}
         <div
-          dir="rtl"
+          dir="ltr"
           className="max-w-[80%] m-auto relative top-[6.7rem] h-auto  pt-8 mb-32"
         >
           <div className="flex justify-between flex-wrap">
@@ -69,7 +69,7 @@ function CourseDetail({ params }) {
                   <div>
                     <div className=" flex  gap-1  items-start ">
                       <MdLanguage />
-                      <h3>زبان</h3>
+                      <h3>Language</h3>
                     </div>
                     <h4 className="text-gold ">
                       {course?.language?.language_name}
@@ -78,7 +78,7 @@ function CourseDetail({ params }) {
                   <div>
                     <div className=" flex gap-1  items-start ">
                       <GiGraduateCap size={20} />
-                      <h3>تعداد زبان آموزان</h3>
+                      <h3>Students Enrolled</h3>
                     </div>
 
                     <h4 className=" text-gold">{course?.students}</h4>
@@ -86,16 +86,16 @@ function CourseDetail({ params }) {
                   <div>
                     <div className=" flex gap-1  items-start ">
                       <BsPersonLinesFill />
-                      <h3>رده سنی</h3>
+                      <h3>Age Group</h3>
                     </div>
 
                     <h4 className="text-gold ">
                       {course?.level === "child" ? (
-                        <div className=" inline">کودک</div>
+                        <div className=" inline">Kids</div>
                       ) : course?.level === "adult" ? (
-                        <div className=" inline ">بزرگسال</div>
+                        <div className=" inline ">Adults</div>
                       ) : (
-                        <div className="  inline ">نوجوان</div>
+                        <div className="  inline ">Teens</div>
                       )}
                     </h4>
                   </div>
@@ -112,11 +112,11 @@ function CourseDetail({ params }) {
                       index === activeIndex ? "active" : ""
                     }`}
                   >
-                    <div right when={index === activeIndex}>
+                    <div>
                       <img
                         className=" m-auto sm:m-0 w-[15rem] h-[18.2rem] rounded-sm "
                         src={book.book_img}
-                        alt="book"
+                        alt="Course material"
                       />
                     </div>
                   </div>
@@ -125,7 +125,7 @@ function CourseDetail({ params }) {
             </div>
           </div>
           <div className="w-full ">
-            <div dir="rtl" className="">
+            <div dir="ltr" className="">
               <div className="mt-5 text-justify text-md leading-8 text-text_grey">
                 {informationParts?.map((part, index) => (
                   <span

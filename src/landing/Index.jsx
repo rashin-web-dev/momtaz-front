@@ -8,36 +8,38 @@ import { RiGalleryFill } from "react-icons/ri"
 import { GiProgression } from "react-icons/gi"
 import { FaBookOpenReader } from "react-icons/fa6"
 import Link from "next/link"
+import CourseList from "../components/CourseList"
 
 function Index() {
   const schoolSchema = {
     "@context": "https://schema.org",
     "@type": "LanguageSchool",
-    "name": "آموزشگاه زبان ممتاز",
-    "description": "آموزشگاه زبان ممتاز دارای مجوز رسمی زیرنظر آموزش وپرورش با بهره گیری از اساتید مجرب و روش های نوین و کاربردی همراه با ارائه کارنامه معتبر درپایان هر دوره در دو شعبه کیانشهر وکمپلو اهواز مشغول به کار است.",
+    "name": "Momtaz Language Academy",
+    "description": "Modern international language institute offering English, German, French, and Spanish courses with certified instructors.",
+    "url": "https://www.momtaz-academy.de",
     "address": {
       "@type": "PostalAddress",
-      "addressLocality": "اهواز",
-      "addressRegion": "خوزستان",
-      "addressCountry": "IR"
+      "addressLocality": "Berlin",
+      "addressRegion": "Berlin",
+      "addressCountry": "DE"
     },
     "branch": [
       {
         "@type": "Place",
-        "name": "شعبه کیانشهر",
+        "name": "Amsterdam Campu",
         "address": {
           "@type": "PostalAddress",
-          "addressLocality": "اهواز",
-          "addressRegion": "خوزستان"
+          "addressLocality": "Berlin",
+          "addressRegion": "Berlin"
         }
       },
       {
         "@type": "Place",
-        "name": "شعبه کمپلو",
+        "name": "Berlin Center Campu",
         "address": {
           "@type": "PostalAddress",
-          "addressLocality": "اهواز",
-          "addressRegion": "خوزستان"
+          "addressLocality": "Berlin",
+          "addressRegion": "Berlin"
         }
       }
     ],
@@ -48,7 +50,7 @@ function Index() {
   }
 
   return (
-    <div dir="rtl" className="">
+    <div dir="ltr" className="">
       <script type="application/ld+json">
         {JSON.stringify(schoolSchema)}
       </script>
@@ -58,20 +60,22 @@ function Index() {
         <div className=" flex justify-between child:text-gray-700 child:text-[1rem] child:md:text-xl mt-10">
           <div className=" flex justify-center gap-1 align-baseline">
             <GiProgression />
-            <div>دوره های فعال اکادمی ممتاز</div>
+            <div>Active Courses</div>
           </div>
           <div>
-            <Link href="/courses">مشاهده همه</Link>
+            <Link href="/courses">View All</Link>
           </div>
         </div>
         <hr className="w-full h-1  bg-[white] rounded  border-4 mb-3" />
       </div>
 
+      <CourseList />
+
       <div className="max-w-[80%] m-auto relative">
         <div className=" flex justify-between child:text-gray-700 child:text-[1rem] child:md:text-xl mt-10">
           <div className=" flex justify-center gap-1 align-baseline">
             <FaBookOpenReader />
-            <div>اساتید ما</div>
+            <div>Our Teachers</div>
           </div>
           <div></div>
         </div>
@@ -81,7 +85,7 @@ function Index() {
         <div className=" flex justify-between child:text-gray-700 child:text-[1rem] child:md:text-xl mt-10">
           <div className=" flex justify-center gap-1 align-baseline">
             <RiGalleryFill />
-            <div>گالری </div>
+            <div>Gallery</div>
           </div>
           <div></div>
         </div>
@@ -94,5 +98,3 @@ function Index() {
 }
 
 export default Index
-
-export const dynamic = 'force-dynamic'

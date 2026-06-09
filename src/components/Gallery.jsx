@@ -17,14 +17,12 @@ import 'swiper/css/navigation';
 import { Autoplay, Pagination, Navigation } from 'swiper/modules';
 
 const Gallery = () => {
-  const {
-    data: DesktopGallery,
-  } = useGetPictureQuery();
+  const { data: DesktopGallery, isLoading } = useGetPictureQuery();
 
-  const {
-    data: MobileGallery,
-    isLoading,
-  } = useGetmobilePictureQuery();
+  // const {
+  //   data: MobileGallery,
+  //   isLoading,
+  // } = useGetmobilePictureQuery();
 
  
   const [isMobile, setIsMobile] = useState(false);
@@ -112,7 +110,7 @@ const Gallery = () => {
               modules={[Autoplay, Pagination, Navigation]}
               className="mySwiper"
             >
-              {MobileGallery?.map((src, index) => (
+              {DesktopGallery?.map((src, index) => (
                 <SwiperSlide>
                   <LazyLoadImage
                     // ref={container}

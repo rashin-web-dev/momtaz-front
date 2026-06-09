@@ -3,16 +3,22 @@
 @tailwind utilities;
 @import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap');
 
-/*  */
+:root {
+  --font-roboto-Black: 'Roboto Black', sans-serif;
+  --font-roboto-Bold: 'Roboto Bold', sans-serif;
+  --font-roboto-SemiBold: 'Roboto Medium', sans-serif;
+  --font-roboto-Regular: 'Roboto Regular', sans-serif;
+  --font-roboto-Light: 'Roboto Light', sans-serif;
+}
+
 body{
+    font-family: var(--font-roboto-Regular, 'Roboto', sans-serif);
     background-color: #ebebec83;
 }
 .video-player-wrapper {
     position: relative;
-    /* width: 100%; */
     max-width: 800px;
     margin: 0 auto;
-    /* border: 1px solid #ccc; */
     border-radius: 8px;
     overflow: hidden;
     box-shadow: #000;
@@ -23,7 +29,6 @@ div{
 .VideoPlayer-module_videoContainer__3wLzP {
     width: -webkit-fill-available !important;
     object-fit: fill !important;
-    /* border: 5px solid #BF953F; */
 }
 
 .custom-play-pause-button {
@@ -69,7 +74,6 @@ div{
 
 .custom-shape {
     clip-path: polygon(40% 0%, 40% 20%, 100% 20%, 100% 80%, 40% 80%, 40% 100%, 0% 50%);
-
 }
 
 .nav_items {
@@ -92,7 +96,7 @@ div{
 }
 
 .swal2 , .swal2-popup , .swal2-toast , .swal2-icon-success , .swal2-show , .swal2-title{
-    font-family: 'Yekan Bakh'!important;
+    font-family: var(--font-roboto-Regular, 'Roboto', sans-serif)!important;
     text-align: center;
 }
 
@@ -136,147 +140,40 @@ div{
 }
 
 @layer base {
+    @font-face {
+        font-family: 'Roboto Black';
+        src: url('/static/styles/fonts/Roboto/Roboto-Black.ttf') format('truetype');
+        font-weight: 900;
+        font-style: normal;
+    }
 
     @font-face {
-        font-family: 'Yekan Bakh regular';
-        src: local('Yekan Bakh regular'), local('Yekan-Bakh-regular'),
-            /* url('../public/static/styles/fonts/Barlow/BarlowCondensed-Regular.ttf') format('woff2'); */
-            url('../public/static/styles/fonts/bakh/woff2/YekanBakhFaNum-Regular.woff2') format('woff2');
+        font-family: 'Roboto Bold';
+        src: url('/static/styles/fonts/Roboto/Roboto-Bold.ttf') format('truetype');
+        font-weight: 700;
+        font-style: normal;
+    }
 
+    @font-face {
+        font-family: 'Roboto Medium';
+        src: url('/static/styles/fonts/Roboto/Roboto-Medium.ttf') format('truetype');
+        font-weight: 600;
+        font-style: normal;
+    }
+
+    @font-face {
+        font-family: 'Roboto Regular';
+        src: url('/static/styles/fonts/Roboto/Roboto-Regular.ttf') format('truetype');
         font-weight: 400;
         font-style: normal;
     }
-    @font-face {
-        font-family: 'Yekan Bakh bold';
-        src: local('Yekan Bakh bold'), local('Yekan-Bakh-bold'),
-            /* url('../public/static/styles/fonts/Barlow/BarlowCondensed-Regular.ttf') format('woff2'); */
-            url('../public/static/styles/fonts/bakh/woff2/YekanBakhFaNum-Bold.woff2') format('woff2');
 
-        font-weight: 400;
-        font-style: normal;
-    }
-     @font-face {
-        font-family: 'Yekan Bakh';
-        src: local('Yekan Bakh'), local('Yekan-Bakh'),
-            /* url('../public/static/styles/fonts/Barlow/BarlowCondensed-Regular.ttf') format('woff2'); */
-            url('../public/static/styles/fonts/Yekan_Bakh.ttf') format('woff2');
-
-        font-weight: 400;
-        font-style: normal;
-    }
     @font-face {
-        font-family: 'Vazir Bold';
-        src: local('vazir Bold'), local('vazir-Bold'),
-            /* url('../public/static/styles/fonts/Barlow/BarlowCondensed-Regular.ttf') format('woff2'); */
-            url('../public/static/styles/fonts/vazir-font-v18.0.0/Vazir-Bold.woff2') format('woff2');
-        font-weight: 400;
-        font-style: bold;
-    }
-    @font-face {
-        font-family: 'Vazir Light';
-        src: local('vazir Light'), local('vazir-Light'),
-            /* url('../public/static/styles/fonts/Barlow/BarlowCondensed-Regular.ttf') format('woff2'); */
-            url('../public/static/styles/fonts/vazir-font-v18.0.0/Vazir-Light.woff2') format('woff2');
-        font-weight: 400;
-        font-style: light;
-    }
-    @font-face {
-        font-family: 'BYekan';
-        src: local('BYekan'), local('BYekan'),
-            /* url('../public/static/styles/fonts/Barlow/BarlowCondensed-Regular.ttf') format('woff2'); */
-            url('../public/static/styles/fonts/BYekan.ttf') format('woff2');
-
+        font-family: 'Roboto Light';
+        src: url('/static/styles/fonts/Roboto/Roboto-Light.ttf') format('truetype');
         font-weight: 300;
         font-style: normal;
     }
-    @font-face {
-        font-family: 'Barlow Regular';
-        src: local('Barlow Regular'), local('Barlow-Regular'),
-            /* url('../public/static/styles/fonts/Barlow/BarlowCondensed-Regular.ttf') format('woff2'); */
-            url('../public/static/styles/fonts/Barlow/BarlowCondensed-Regular.ttf') format('woff2');
-
-        font-weight: 400;
-        font-style: normal;
-    }
-
-    @font-face {
-        font-family: 'Iran Sanse';
-        src: local('Iran Sanse'), local('Iran-Sanse'),
-            /* url('../public/static/styles/fonts/Barlow/BarlowCondensed-Regular.ttf') format('woff2'); */
-            url('../public/static/styles/fonts/iran/woff/IRANSansX-Medium.woff') format('woff');
-
-        font-weight: 400;
-        font-style: normal;
-    }
-
-    @font-face {
-        font-family: 'Iran Sanse Light';
-        src: local('Iran Sanse Light'), local('Iran-Sanse-Light'),
-            /* url('../public/static/styles/fonts/Barlow/BarlowCondensed-Regular.ttf') format('woff2'); */
-            url('../public/static/styles/fonts/iran/woff/IRANSansX-Light.woff') format('woff');
-
-        font-weight: 400;
-        font-style: normal;
-    }
-    @font-face {
-        font-family: 'Iran Sanse Web';
-        src: local('Iran Sanse Web'), local('Iran-Sanse-Web'),
-            /* url('../public/static/styles/fonts/Barlow/BarlowCondensed-Regular.ttf') format('woff2'); */
-            url('../public/static/styles/fonts/iransansweb.ttf') format('ttf');
-
-        font-weight: 400;
-        font-style: normal;
-    }
-
-    @font-face {
-        font-family: 'Chalk';
-        src: local('Chalk'), local('Chalk'),
-            url('../public/static/styles/fonts/Chalk-Regular.ttf') format('truetype');
-
-        font-weight: 400;
-        font-style: normal;
-    }
-
-    @font-face {
-        font-family: 'Marker';
-        src: local('Marker'), local('Marker'),
-            url('../public/static/styles/fonts/PermanentMarker-Regular.ttf') format('truetype');
-
-    }
-
-    @font-face {
-        font-family: 'ChalklineOutline';
-        src: local('ChalklineOutline'), local('ChalklineOutline'),
-            url('../public/static/styles/fonts/ChalklineOutline-AjZM.otf') format('otf');
-
-        /* font-style: normal; */
-    }
-
-    @font-face {
-        font-family: 'Kalam-Bold';
-        src: local('Kalam-Bold'), local('Kalam-Bold'),
-            url('../public/static/styles/fonts/Kalam/Kalam-Bold.ttf') format('truetype');
-
-
-    }
-
-    @font-face {
-        font-family: 'Kalam-Light';
-        src: local('Kalam-Light'), local('Kalam-Light'),
-            url('../public/static/styles/fonts/Kalam/Kalam-Light.ttf') format('truetype');
-
-    }
-
-    @font-face {
-        font-family: 'Kalam-Regular';
-        src: local('Kalam-Regular'), local('Kalam-Regular'),
-            url('../public/static/styles/fonts/Kalam/Kalam-Regular.ttf') format('truetype');
-
-
-    }
-
-
-
 }
 
 @layer components {
@@ -302,35 +199,9 @@ video.rh5v-DefaultPlayer_video{
 }
 
 
-/* @layer components {
-    .arrow-button {
-        @apply relative inline-block px-4 py-2 bg-gray-300 border-none outline-none cursor-pointer text-lg font-bold;
-
-        &::before,
-        &::after {
-            @apply content "";
-            @apply absolute top-1/2 transform -translate-y-1/2 w-4 h-4 bg-black;
-        }
-
-        &::before {
-            @apply left-4 border-t-2 border-l-2 transform rotate-45;
-        }
-
-        &::after {
-            @apply right-4 border-t-2 border-r-2 transform rotate-45;
-        }
-    }
-
-    .arrow-button__text {
-        @apply relative z-10;
-    }
-} */
-
 /* swipper */
 .swiper-slide img {
     display: block;
-    /* width: 100%;
-    height: 100%; */
     object-fit: cover;
 }
 
@@ -361,15 +232,6 @@ video.rh5v-DefaultPlayer_video{
     margin: auto !important;
 }
 
-/*
-\ .swiper-button-prev {
-    display: none !important;
-}
-
-.swiper-button-prev,
- {
-    display: none !important;
-} */
 .swiper-button-next,
 .swiper-rtl .swiper-button-prev {
     top: 8rem !important;
@@ -381,8 +243,6 @@ video.rh5v-DefaultPlayer_video{
 
 .swiper-button-prev,
 .swiper-rtl .swiper-button-next {
-    /* left: 0rem; */
-    /* right: 3rem; */
     top: 8rem !important;
     display: none !important;
     box-shadow: none !important;
@@ -406,11 +266,8 @@ video.rh5v-DefaultPlayer_video{
 /* course card */
 .ribbon {
     --f: 10px;
-    /* control the folded part*/
     --r: 15px;
-    /* control the ribbon shape */
     --t: 6.5rem;
-    /* the top offset */
 
     position: absolute;
     inset: var(--t) calc(-1*var(--f)) auto auto;
@@ -424,8 +281,6 @@ video.rh5v-DefaultPlayer_video{
 }
 
 
-
-/* course card */
 
 /* info ribbon */
 .info {
@@ -443,15 +298,12 @@ video.rh5v-DefaultPlayer_video{
     height: 100%;
     background-color: #BF953F;
 
-    /* position ribbon ends behind and slightly lower */
     position: absolute;
     z-index: -1;
     top: 20px;
 
-    /* clip ribbon end shape */
     clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 25% 50%);
 
-    /* draw and position the folded ribbon bit */
     background-image: linear-gradient(45deg, transparent 50%, #957535 50%);
     background-size: 20px 20px;
     background-repeat: no-repeat;
@@ -465,7 +317,6 @@ video.rh5v-DefaultPlayer_video{
 .info::after {
     right: -60px;
     transform: scaleX(-1);
-    /* flip horizontally */
 }
 
 .arrow-pointer {
@@ -501,32 +352,19 @@ video.rh5v-DefaultPlayer_video{
 
 
 /* end info ribbon */
-/* .card {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%,-50%);
-} */
-/* .card .image {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-} */
 .card .image img {
-    /* width: 100%; */
     transition: .5s;
 }
 .card:hover .image img {
-    /* opacity: .5; */
     top: 2rem;
-    transform: translateX(30%);/*100%*/
+    transform: translateX(30%);
     z-index: 99;
 }
 .card .details {
     position: absolute;
     top: 0;
     right: 0;
-    width: 60%;/*100%*/
+    width: 60%;
     height: 100%;
     background: #BF953F;
     transition: .5s;

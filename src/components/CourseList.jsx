@@ -31,6 +31,3 @@ function CourseList() {
 }
 
 export default CourseList
-
-export const dynamic = 'force-dynamic'
-export const ssr = false

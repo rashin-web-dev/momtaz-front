@@ -1,7 +1,7 @@
 import React from 'react';// Import play and pause icons from react-icons
 import {useGetStudentVideosQuery } from '../../redux/services/gallery/videoAPI';
 import IndexVideo from '../../src/components/IndexVideo';
-import {Link} from 'react-router-dom';
+import {Link} from 'next/link';
 import { PiStudentFill } from "react-icons/pi";
 function StudentVideoIndex() {
     const {data} = useGetStudentVideosQuery()

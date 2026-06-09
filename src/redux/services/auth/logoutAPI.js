@@ -1,17 +1,16 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
+import { authedBaseQuery } from '../baseConfig'
 
 export const logoutAPI = createApi({
-    reducerPath: 'logoutAPI',
-    // baseQuery: fetchBaseQuery({baseUrl:'https://momtaz.onrender.com'}),
-    baseQuery: fetchBaseQuery({baseUrl:'https://momtaz.onrender.com'}),
-    endpoints: (builder) => ({
-        logoutUser: builder.query({
-            query: ()=>'accounts/LogoutUserAPI/',
-            providesTags: ['logout'],
-        }),
-
-
-    })
+  reducerPath: 'logoutAPI',
+  baseQuery: authedBaseQuery,
+  endpoints: (builder) => ({
+    logoutUser: builder.query({
+      query: () => '/accounts/LogoutUserAPI/',
+      providesTags: ['logout'],
+    }),
+  }),
 })
-export const { useLogoutUserQuery } = logoutAPI;
+export const { useLogoutUserQuery } = logoutAPI
+
 

@@ -8,8 +8,8 @@ import store from '../src/redux/store'
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="fa" dir="rtl">
-      <body className="font-Yekan-Bakh bg-[#f8fafc]">
+    <html lang="en" dir="ltr">
+      <body className="font-ParagraphStandard-R-Roboto bg-[#f8fafc]">
         <Provider store={store}>
           <UserProvider>
             <SearchProvider>

@@ -1,97 +1,94 @@
-"use client";
-import React, { useState, useEffect, useRef } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-
-import Search from "./search/search";
-import SideBar from "./SideBar";
-import { FaLandmark } from "react-icons/fa6";
-import { GiProgression } from "react-icons/gi";
-import { FaBookOpenReader } from "react-icons/fa6";
-import { BiSolidMoviePlay } from "react-icons/bi";
-import { useGetLearnVideosQuery } from "../redux/services/gallery/videoAPI";
-import { useGetSchoolVideosQuery } from "../redux/services/gallery/videoAPI";
-import { useGetStudentVideosQuery } from "../redux/services/gallery/videoAPI";
+"use client"
+import React, { useState, useEffect, useRef } from "react"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+import Search from "./search/search"
+import SideBar from "./SideBar"
+import { FaLandmark } from "react-icons/fa6"
+import { GiProgression } from "react-icons/gi"
+import { FaBookOpenReader } from "react-icons/fa6"
+import { BiSolidMoviePlay } from "react-icons/bi"
+import { useGetLearnVideosQuery } from "../redux/services/gallery/videoAPI"
+import { useGetSchoolVideosQuery } from "../redux/services/gallery/videoAPI"
+import { useGetStudentVideosQuery } from "../redux/services/gallery/videoAPI"
 
 const BaseHeader = () => {
-  const pathname = usePathname();
-  const [isMobile, setIsMobile] = useState(false);
-  const [navbar, setNavbar] = useState(false);
-  const [openSidebar, setOpenSidebar] = useState(false);
-  const { data: learn_vid } = useGetLearnVideosQuery();
-  const { data: school_vid } = useGetSchoolVideosQuery();
-  const { data: student_vid } = useGetStudentVideosQuery();
+  const pathname = usePathname()
+  const [isMobile, setIsMobile] = useState(false)
+  const [navbar, setNavbar] = useState(false)
+  const [openSidebar, setOpenSidebar] = useState(false)
+  const { data: learn_vid } = useGetLearnVideosQuery()
+  const { data: school_vid } = useGetSchoolVideosQuery()
+  const { data: student_vid } = useGetStudentVideosQuery()
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-      setIsMobile(window.innerWidth < 950);
+      setIsMobile(window.innerWidth < 950)
     }
-  }, []);
+  }, [])
 
   useEffect(() => {
-    if (!isMobile || typeof window === "undefined") return;
+    if (!isMobile || typeof window === "undefined") return
     const handleResize = () => {
-      setIsMobile(window.innerWidth < 950);
-    };
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, [isMobile]);
+      setIsMobile(window.innerWidth < 950)
+    }
+    window.addEventListener("resize", handleResize)
+    return () => window.removeEventListener("resize", handleResize)
+  }, [isMobile])
 
   const handleSidebarOpen = () => {
-    setOpenSidebar(true);
-  };
+    setOpenSidebar(true)
+  }
 
   const handleSidebarClose = () => {
-    setOpenSidebar(false);
-  };
+    setOpenSidebar(false)
+  }
 
   useEffect(() => {
     const handleScroll = () => {
       if (openSidebar) {
-        setOpenSidebar(false);
+        setOpenSidebar(false)
       }
-    };
+    }
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll)
 
     return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, [openSidebar]);
+      window.removeEventListener("scroll", handleScroll)
+    }
+  }, [openSidebar])
 
-  const open = isMobile && openSidebar;
-
-  const navbarRef = useRef(null);
-
-  const [expanded, setExpanded] = useState(false);
+  const open = isMobile && openSidebar
+  const navbarRef = useRef(null)
+  const [expanded, setExpanded] = useState(false)
 
   useEffect(() => {
-    let timeoutId;
+    let timeoutId
 
     const handleMouseLeave = (event) => {
       if (!navbarRef.current.contains(event.relatedTarget)) {
-        clearTimeout(timeoutId);
+        clearTimeout(timeoutId)
         timeoutId = setTimeout(() => {
-          setNavbar(false);
-        }, 1000);
+          setNavbar(false)
+        }, 1000)
       }
-    };
+    }
 
-    const currentNavbarRef = navbarRef.current;
+    const currentNavbarRef = navbarRef.current
 
     if (currentNavbarRef) {
-      currentNavbarRef.addEventListener("mouseleave", handleMouseLeave);
+      currentNavbarRef.addEventListener("mouseleave", handleMouseLeave)
     }
 
     return () => {
       if (currentNavbarRef) {
-        currentNavbarRef.removeEventListener("mouseleave", handleMouseLeave);
+        currentNavbarRef.removeEventListener("mouseleave", handleMouseLeave)
       }
-      clearTimeout(timeoutId);
-    };
-  }, []);
+      clearTimeout(timeoutId)
+    }
+  }, [])
 
-  const isActive = (path) => pathname === path;
+  const isActive = (path) => pathname === path
 
   return (
     <>
@@ -108,13 +105,13 @@ const BaseHeader = () => {
                   className="flex text-[1rem] font-semibold  items-center justify-between  md:h-[1.9rem] md:mb-8 "
                 >
                   <div className=" flex  items-end   text-[#264247]">
-                    <span className="text-[1rem]   mr-2  pt-2 md:pt-0 ">
-                      آموزشگاه زبان ممتاز{" "}
+                    <span className="text-[1rem]   ml-2  pt-2 md:pt-0 ">
+                      Momtaz Language Academy{" "}
                     </span>
 
-                    {/* <div className={` hidden md:!block`}>
+                     <div className={` hidden md:!block`}>
                       <Search />
-                    </div> */}
+                    </div>
                   </div>
 
                   <div className={`md:hidden ${isMobile && "flex"}`}>
@@ -182,39 +179,37 @@ const BaseHeader = () => {
                     }`}
                   >
                     <li className="relative group list-none">
-                      <div className="text-[1rem] font-semibold mb-[69px]">
+                      <div className="text-[1rem] font-semibold ">
                         <div className=" flex justify-center gap-1 items-center">
-                          <h3 className="h-[3.9rem] mt-6">ویدیوها</h3>
+                          <h3 className="h-[3.9rem] mt-6">Videos</h3>
                           <span className=" h-10">
                             <BiSolidMoviePlay size={18} />
                           </span>
                         </div>
                       </div>
                       <ul
-                        className=" top-16  absolute  w-[8rem] hidden  space-y-1  group-hover:block child:list-none text-center  mb-4 bg-[#e6e4e4ee] backdrop-blur-[2px]  shadow-2xl   z-[90] 
+                        className=" top-16  absolute  w-[8rem] hidden  space-y-1  group-hover:block child:list-none text-center  mb-4 bg-[#e6e4e4ee] backdrop-blur-[2px]  shadow-2xl   z-[90]
                     [&>*:first-child]:w-[8rem] [&>*:first-child]:pt-8 [&>*:first-child]:border-[#BF953F] [&>*:first-child]:border-t-[5px] [&>*:last-child]:pb-6"
                       >
                         <div >
                           <li>
                             <Link href={`/video/learn`}>
                               <h3 className="text-[1rem] font-semibold nav_items single px-4">
-                                {" "}
-                                آموزش رایگان
+                                Free Lessons
                               </h3>
                             </Link>
                           </li>
                           <li>
                             <Link href={`/video/student`}>
                               <h3 className="text-[1rem] font-semibold nav_items single    px-4 text-justify">
-                                {" "}
-                                زبان آموزان
+                                Student Videos
                               </h3>
                             </Link>
                           </li>
                           <li>
                             <Link href={`/video/school`}>
                               <h3 className="text-[1rem] font-semibold nav_items  single   px-4 text-justify">
-                                آموزشگاه
+                                Academy Life
                               </h3>
                             </Link>
                           </li>
@@ -223,12 +218,12 @@ const BaseHeader = () => {
                     </li>
 
                     <Link
-                      className={`${isActive("/courses") ? "active" : ""} text-[1rem] font-semibold mb-[69px]`}
+                      className={`${isActive("/courses") ? "active" : ""} text-[1rem] font-semibold `}
                       href={`/courses`}
                     >
                       <div className=" flex justify-center gap-1 items-baseline">
                         <h3 className="h-[3.9rem] mt-6 text-[1rem] font-semibold nav_items">
-                          دوره ها
+                          Courses
                         </h3>
                         <span>
                           <GiProgression />
@@ -236,30 +231,30 @@ const BaseHeader = () => {
                       </div>
                     </Link>
                     <li className="relative group list-none">
-                      <div className="text-[1rem] font-semibold mb-[69px]">
+                      <div className="text-[1rem] font-semibold">
                         <div className=" flex justify-center gap-1 items-baseline">
-                          <h3 className="h-[3.9rem] mt-6">اساتید</h3>
+                          <h3 className="h-[3.9rem] mt-6">Teachers</h3>
                           <span>
                             <FaBookOpenReader />
                           </span>
                         </div>
                       </div>
                       <ul
-                        className=" top-16  absolute  w-[8rem]   hidden space-y-1  group-hover:block child:list-none text-center  mb-4 bg-[#e6e4e4ee] backdrop-blur-[2px]  shadow-2xl   z-[90] 
+                        className=" top-16  absolute  w-[8rem]   hidden space-y-1  group-hover:block child:list-none text-center  mb-4 bg-[#e6e4e4ee] backdrop-blur-[2px]  shadow-2xl   z-[90]
                     [&>*:first-child]:w-[8rem] [&>*:first-child]:pt-8 [&>*:first-child]:border-[#BF953F] [&>*:first-child]:border-t-[5px] [&>*:last-child]:pb-6"
                       >
                         <div >
                           <li>
                             <Link href="/branch/1">
                               <h3 className="text-[1rem] font-semibold nav_items single px-4">
-                                شعبه کیانشهر
+                                Amsterdam Campu
                               </h3>
                             </Link>
                           </li>
                           <li>
                             <Link href="/branch/2">
                               <h3 className="text-[1rem] font-semibold nav_items single file:px-8">
-                                شعبه کمپلو
+                                Berlin Center Campu
                               </h3>
                             </Link>
                           </li>
@@ -267,12 +262,12 @@ const BaseHeader = () => {
                       </ul>
                     </li>
                     <Link
-                      className={`${isActive("/about") ? "active" : ""} text-[1rem] font-semibold mb-[69px]`}
+                      className={`${isActive("/about") ? "active" : ""} text-[1rem] font-semibold`}
                       href={`/about`}
                     >
                       <div className=" flex justify-center gap-1 items-baseline">
                         <h3 className="h-[3.9rem] mt-6 text-[1rem] font-semibold nav_items">
-                          معرفی آموزشگاه
+                          About
                         </h3>
                         <span>
                           <FaLandmark />
@@ -290,13 +285,12 @@ const BaseHeader = () => {
                 )}
               </div>
 
-              {/* </div> */}
             </div>
           </nav>
         </div>
       </div>
     </>
-  );
-};
+  )
+}
 
-export default BaseHeader;
+export default BaseHeader

@@ -3,6 +3,7 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 export const galleryAPI = createApi({ 
     reducerPath: 'galleryAPI',
     baseQuery: fetchBaseQuery({baseUrl:'https://momtaz.onrender.com/'}),
+    tagTypes: ['picture'],
     endpoints: (builder) => ({
         getPicture: builder.query({
             query: ()=>'gallery/picture/?is_active=true&media_type__slug=header',

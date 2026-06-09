@@ -1,5 +1,5 @@
 'use client'
-import PropTypes from 'prop-types';
+import PropTypes from 'prop-types'
 
 const SEO = ({
   title,
@@ -11,13 +11,13 @@ const SEO = ({
   schema,
   canonicalUrl
 }) => {
-  const fullTitle = title ? `${title} | آموزشگاه زبان ممتاز اهواز` : 'آموزشگاه زبان ممتاز اهواز';
+  const fullTitle = title ? `${title} | Momtaz Language Academy` : 'Momtaz Language Academy'
 
   return schema && (typeof schema === 'object') ? (
     <script type="application/ld+json">
       {JSON.stringify(schema)}
     </script>
-  ) : null;
+  ) : null
 }
 
 SEO.propTypes = {

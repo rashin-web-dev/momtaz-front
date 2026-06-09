@@ -1,3 +1,48 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --font-roboto-Black: 'Roboto Black', sans-serif;
+  --font-roboto-Bold: 'Roboto Bold', sans-serif;
+  --font-roboto-SemiBold: 'Roboto Medium', sans-serif;
+  --font-roboto-Regular: 'Roboto Regular', sans-serif;
+  --font-roboto-Light: 'Roboto Light', sans-serif;
+}
+
+@layer base {
+  @font-face {
+    font-family: 'Roboto Black';
+    src: url('/static/styles/fonts/Roboto/Roboto-Black.ttf') format('truetype');
+    font-weight: 900;
+    font-style: normal;
+  }
+
+  @font-face {
+    font-family: 'Roboto Bold';
+    src: url('/static/styles/fonts/Roboto/Roboto-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  @font-face {
+    font-family: 'Roboto Medium';
+    src: url('/static/styles/fonts/Roboto/Roboto-Medium.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  @font-face {
+    font-family: 'Roboto Regular';
+    src: url('/static/styles/fonts/Roboto/Roboto-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @font-face {
+    font-family: 'Roboto Light';
+    src: url('/static/styles/fonts/Roboto/Roboto-Light.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+  }
+}

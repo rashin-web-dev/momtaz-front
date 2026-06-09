@@ -1,16 +1,18 @@
-import { createApi } from '@reduxjs/toolkit/query/react';
+import { createApi } from '@reduxjs/toolkit/query/react'
 import { fetchBaseQuery } from '@reduxjs/toolkit/query'
+import { publicBaseQuery } from '../baseConfig'
 
-export const teacherAPI = createApi({ 
-    reducerPath: 'teacherAPI',
-    baseQuery: fetchBaseQuery({baseUrl:'https://momtaz.onrender.com'}),
-    endpoints: (builder) => ({
-        getTeacher: builder.query({
-            query: ()=>'/teacher/teachers/?is_active=true',
-            providesTags: 'teachers',
-        }),
-    })
+export const teacherAPI = createApi({
+  reducerPath: 'teacherAPI',
+  baseQuery: publicBaseQuery,
+  tagTypes: ['teachers'],
+  endpoints: (builder) => ({
+    getTeacher: builder.query({
+      query: () => '/teacher/teachers/?is_active=true',
+      providesTags: ['teachers'],
+    }),
+  }),
 })
-// useAddListMutation, useDeleteListMutation
-export const { useGetTeacherQuery} = teacherAPI;
+export const { useGetTeacherQuery } = teacherAPI
+
 
