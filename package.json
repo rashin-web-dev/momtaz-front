@@ -5,7 +5,7 @@
   "homepage": "https://www.momtaz-academy.ir/",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "opennextjs-cloudflare build",
     "preview": "opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare deploy",
     "lint": "next lint"
