@@ -52,7 +52,8 @@
     "styled-components": "^6.0.8",
     "sweetalert2": "^11.7.32",
     "swiper": "^11.1.4",
-    "tw-elements-react": "^1.0.0-alpha1"
+    "tw-elements-react": "^1.0.0-alpha1",
+    "wrangler": "^4.99.0"
   },
   "devDependencies": {
     "@opennextjs/cloudflare": "^1.19.11",
