@@ -1,294 +1,203 @@
-"use client"
-import React, { useState, useEffect, useRef } from "react"
-import Link from "next/link"
-import { usePathname } from "next/navigation"
-import Search from "./search/search"
-import SideBar from "./SideBar"
-import { FaLandmark } from "react-icons/fa6"
-import { GiProgression } from "react-icons/gi"
-import { FaBookOpenReader } from "react-icons/fa6"
-import { BiSolidMoviePlay } from "react-icons/bi"
-import { useGetLearnVideosQuery } from "../redux/services/gallery/videoAPI"
-import { useGetSchoolVideosQuery } from "../redux/services/gallery/videoAPI"
-import { useGetStudentVideosQuery } from "../redux/services/gallery/videoAPI"
+'use client'
+import React, { useState, useEffect, useRef } from 'react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import Search from './search/search'
+import SideBar from './SideBar'
+import { FaLandmark } from 'react-icons/fa6'
+import { GiProgression } from 'react-icons/gi'
+import { FaBookOpenReader } from 'react-icons/fa6'
+import { BiSolidMoviePlay } from 'react-icons/bi'
+import { FaBars, FaXmark } from 'react-icons/fa6'
+import { useGetLearnVideosQuery } from '../redux/services/gallery/videoAPI'
+import { useGetSchoolVideosQuery } from '../redux/services/gallery/videoAPI'
+import { useGetStudentVideosQuery } from '../redux/services/gallery/videoAPI'
+
+function HeaderNavLink({ href, icon: Icon, label, active, dropdown }) {
+  return (
+    <div className="relative group">
+      <Link
+        href={href}
+        className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold transition-all duration-300 ${
+          active
+            ? 'text-slate-900 bg-[#FAF7F0]'
+            : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+        }`}
+      >
+        {Icon && <span className="text-[#BF953F]"><Icon size={16} /></span>}
+        {label}
+      </Link>
+      {dropdown && (
+        <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-300 absolute top-full left-0 mt-2 w-48 card-premium rounded-2xl p-2 shadow-xl z-50 border border-slate-100">
+          {dropdown}
+        </div>
+      )}
+    </div>
+  )
+}
 
 const BaseHeader = () => {
   const pathname = usePathname()
   const [isMobile, setIsMobile] = useState(false)
-  const [navbar, setNavbar] = useState(false)
   const [openSidebar, setOpenSidebar] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const { data: learn_vid } = useGetLearnVideosQuery()
   const { data: school_vid } = useGetSchoolVideosQuery()
   const { data: student_vid } = useGetStudentVideosQuery()
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
+    if (typeof window !== 'undefined') {
       setIsMobile(window.innerWidth < 950)
+      const handleScroll = () => setScrolled(window.scrollY > 20)
+      window.addEventListener('scroll', handleScroll)
+      return () => window.removeEventListener('scroll', handleScroll)
     }
   }, [])
 
   useEffect(() => {
-    if (!isMobile || typeof window === "undefined") return
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 950)
-    }
-    window.addEventListener("resize", handleResize)
-    return () => window.removeEventListener("resize", handleResize)
-  }, [isMobile])
-
-  const handleSidebarOpen = () => {
-    setOpenSidebar(true)
-  }
-
-  const handleSidebarClose = () => {
-    setOpenSidebar(false)
-  }
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (openSidebar) {
-        setOpenSidebar(false)
-      }
-    }
-
-    window.addEventListener("scroll", handleScroll)
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll)
-    }
-  }, [openSidebar])
-
-  const open = isMobile && openSidebar
-  const navbarRef = useRef(null)
-  const [expanded, setExpanded] = useState(false)
-
-  useEffect(() => {
-    let timeoutId
-
-    const handleMouseLeave = (event) => {
-      if (!navbarRef.current.contains(event.relatedTarget)) {
-        clearTimeout(timeoutId)
-        timeoutId = setTimeout(() => {
-          setNavbar(false)
-        }, 1000)
-      }
-    }
-
-    const currentNavbarRef = navbarRef.current
-
-    if (currentNavbarRef) {
-      currentNavbarRef.addEventListener("mouseleave", handleMouseLeave)
-    }
-
-    return () => {
-      if (currentNavbarRef) {
-        currentNavbarRef.removeEventListener("mouseleave", handleMouseLeave)
-      }
-      clearTimeout(timeoutId)
-    }
+    const handleResize = () => setIsMobile(window.innerWidth < 950)
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
   }, [])
 
-  const isActive = (path) => pathname === path
+  const handleSidebarOpen = () => setOpenSidebar(true)
+  const handleSidebarClose = () => setOpenSidebar(false)
+
+  useEffect(() => {
+    handleSidebarClose()
+  }, [pathname])
+
+  const isActive = (path) => pathname === path || pathname?.startsWith(path + '/')
+
+  const navLinks = (
+    <>
+      <HeaderNavLink
+        href="/courses"
+        icon={GiProgression}
+        label="Courses"
+        active={isActive('/courses')}
+      />
+      <HeaderNavLink
+        href="/teachers"
+        icon={FaBookOpenReader}
+        label="Teachers"
+        active={isActive('/teachers') || isActive('/branch')}
+        dropdown={
+          <div className="flex flex-col">
+            <Link
+              href="/branch/1"
+              className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-[#BF953F]" />
+              Amsterdam Campus
+            </Link>
+            <Link
+              href="/branch/2"
+              className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-[#BF953F]" />
+              Berlin Center
+            </Link>
+          </div>
+        }
+      />
+      <HeaderNavLink
+        href="/video/learn"
+        icon={BiSolidMoviePlay}
+        label="Videos"
+        active={isActive('/video')}
+        dropdown={
+          <div className="flex flex-col">
+            <Link href="/video/learn" className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#BF953F]" />
+              Free Lessons
+            </Link>
+            <Link href="/video/student" className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#BF953F]" />
+              Student Videos
+            </Link>
+            <Link href="/video/school" className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#BF953F]" />
+              Academy Life
+            </Link>
+          </div>
+        }
+      />
+      <HeaderNavLink
+        href="/about"
+        icon={FaLandmark}
+        label="About"
+        active={isActive('/about')}
+      />
+      <HeaderNavLink
+        href="/contact"
+        label="Contact"
+        active={isActive('/contact')}
+      />
+    </>
+  )
 
   return (
     <>
-      <div
+      <header
         dir="ltr"
-        className={`text-md w-full bg-[#ffffff71] backdrop-blur-[9px] shadow-2xl absolute z-[90] top-8  ${expanded ? "h-screen " : "h-[3.8rem] md:h-[4.7rem] transition duration-[900ms] ease-in-out"}`}
+        className={`fixed top-0 left-0 right-0 z-[90] transition-all duration-500 ${
+          scrolled
+            ? 'bg-white/95 backdrop-blur-md shadow-lg border-b border-slate-100'
+            : 'bg-white/80 backdrop-blur-md'
+        }`}
+        style={{ top: '32px' }}
       >
-        <div className=" pt-1  text-black  max-w-[87%] m-auto align-baseline ">
-          <nav>
-            <div className="justify-between mx-auto  md:items-center md:flex ">
-              <div className="">
-                <div
-                  id="auth"
-                  className="flex text-[1rem] font-semibold  items-center justify-between  md:h-[1.9rem] md:mb-8 "
-                >
-                  <div className=" flex  items-end   text-[#264247]">
-                    <span className="text-[1rem]   ml-2  pt-2 md:pt-0 ">
-                      Momtaz Language Academy{" "}
-                    </span>
-
-                     <div className={` hidden md:!block`}>
-                      <Search />
-                    </div>
-                  </div>
-
-                  <div className={`md:hidden ${isMobile && "flex"}`}>
-                    {isMobile && (
-                      <Link href="/">
-                        <img
-                          className=" drop-shadow-lg cursor-pointer h-[57px] lg:h-[63px] "
-                          src="../../media/logo/light_logo.png"
-                          alt="logo"
-                        />
-                      </Link>
-                    )}
-
-                    <button
-                      className="p-2 text-gray-700 rounded-md   border-none outline-none focus:border-gray-400 focus:border focus:outline-none hover:outline-none"
-                      onClick={() => handleSidebarOpen()}
-                    >
-                      {navbar ? (
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          className="w-6 h-6"
-                          viewBox="0 0 20 20"
-                          fill="currentColor"
-                        >
-                          <path
-                            fillRule="evenodd"
-                            d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
-                            clipRule="evenodd"
-                          />
-                        </svg>
-                      ) : (
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          className="w-6 h-6"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
-                          strokeWidth={2}
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            d="M4 6h16M4 12h16M4 18h16"
-                          />
-                        </svg>
-                      )}
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <div ref={navbarRef}>
-                {isMobile ? (
-                  <SideBar
-                    setOpenSidebar={setOpenSidebar}
-                    openSidebar={openSidebar}
-                    navbar={navbar}
-                    handleSidebarClose={handleSidebarClose}
-                    open={open}
+        <div className="max-w-[95%] md:max-w-[87%] m-auto">
+          <nav className="flex items-center justify-between h-[4.5rem] md:h-[4.7rem]">
+            {/* Logo & Brand */}
+            <div className="flex items-center gap-3">
+              <Link href="/" className="flex items-center gap-2.5">
+                <div className="h-10 w-10 sm:h-12 sm:w-12 relative">
+                  <img
+                    className="drop-shadow-lg cursor-pointer h-full w-auto"
+                    src="/media/logo/light_logo.png"
+                    alt="Momtaz Language Academy"
                   />
-                ) : (
-                  <div
-                    className={` flex-col text-[#264247] sm:flex  items-center rounded-sm justify-self-center  md:flex  sm:gap-2 md:gap-2 lg:gap-6  md:flex-row  md:pb-0 md:mt-0 ${
-                      navbar ? "block opacity-100" : "hidden"
-                    }`}
-                  >
-                    <li className="relative group list-none">
-                      <div className="text-[1rem] font-semibold ">
-                        <div className=" flex justify-center gap-1 items-center">
-                          <h3 className="h-[3.9rem] mt-6">Videos</h3>
-                          <span className=" h-10">
-                            <BiSolidMoviePlay size={18} />
-                          </span>
-                        </div>
-                      </div>
-                      <ul
-                        className=" top-16  absolute  w-[8rem] hidden  space-y-1  group-hover:block child:list-none text-center  mb-4 bg-[#e6e4e4ee] backdrop-blur-[2px]  shadow-2xl   z-[90]
-                    [&>*:first-child]:w-[8rem] [&>*:first-child]:pt-8 [&>*:first-child]:border-[#BF953F] [&>*:first-child]:border-t-[5px] [&>*:last-child]:pb-6"
-                      >
-                        <div >
-                          <li>
-                            <Link href={`/video/learn`}>
-                              <h3 className="text-[1rem] font-semibold nav_items single px-4">
-                                Free Lessons
-                              </h3>
-                            </Link>
-                          </li>
-                          <li>
-                            <Link href={`/video/student`}>
-                              <h3 className="text-[1rem] font-semibold nav_items single    px-4 text-justify">
-                                Student Videos
-                              </h3>
-                            </Link>
-                          </li>
-                          <li>
-                            <Link href={`/video/school`}>
-                              <h3 className="text-[1rem] font-semibold nav_items  single   px-4 text-justify">
-                                Academy Life
-                              </h3>
-                            </Link>
-                          </li>
-                        </div>
-                      </ul>
-                    </li>
+                </div>
+                <span className="hidden md:inline-flex flex-col">
+                  <span className="text-sm font-extrabold text-slate-900 tracking-tight leading-tight">
+                    Momtaz
+                  </span>
+                  <span className="text-[11px] font-semibold text-slate-500 tracking-widest uppercase">
+                    Language Academy
+                  </span>
+                </span>
+              </Link>
+            </div>
 
-                    <Link
-                      className={`${isActive("/courses") ? "active" : ""} text-[1rem] font-semibold `}
-                      href={`/courses`}
-                    >
-                      <div className=" flex justify-center gap-1 items-baseline">
-                        <h3 className="h-[3.9rem] mt-6 text-[1rem] font-semibold nav_items">
-                          Courses
-                        </h3>
-                        <span>
-                          <GiProgression />
-                        </span>
-                      </div>
-                    </Link>
-                    <li className="relative group list-none">
-                      <div className="text-[1rem] font-semibold">
-                        <div className=" flex justify-center gap-1 items-baseline">
-                          <h3 className="h-[3.9rem] mt-6">Teachers</h3>
-                          <span>
-                            <FaBookOpenReader />
-                          </span>
-                        </div>
-                      </div>
-                      <ul
-                        className=" top-16  absolute  w-[8rem]   hidden space-y-1  group-hover:block child:list-none text-center  mb-4 bg-[#e6e4e4ee] backdrop-blur-[2px]  shadow-2xl   z-[90]
-                    [&>*:first-child]:w-[8rem] [&>*:first-child]:pt-8 [&>*:first-child]:border-[#BF953F] [&>*:first-child]:border-t-[5px] [&>*:last-child]:pb-6"
-                      >
-                        <div >
-                          <li>
-                            <Link href="/branch/1">
-                              <h3 className="text-[1rem] font-semibold nav_items single px-4">
-                                Amsterdam Campu
-                              </h3>
-                            </Link>
-                          </li>
-                          <li>
-                            <Link href="/branch/2">
-                              <h3 className="text-[1rem] font-semibold nav_items single file:px-8">
-                                Berlin Center Campu
-                              </h3>
-                            </Link>
-                          </li>
-                        </div>
-                      </ul>
-                    </li>
-                    <Link
-                      className={`${isActive("/about") ? "active" : ""} text-[1rem] font-semibold`}
-                      href={`/about`}
-                    >
-                      <div className=" flex justify-center gap-1 items-baseline">
-                        <h3 className="h-[3.9rem] mt-6 text-[1rem] font-semibold nav_items">
-                          About
-                        </h3>
-                        <span>
-                          <FaLandmark />
-                        </span>
-                      </div>
-                    </Link>
-                    <Link href="/">
-                      <img
-                        className=" drop-shadow-lg cursor-pointer h-[71px] lg:h-[63px] mb-6"
-                        src="../../media/logo/light_logo.png"
-                        alt="logo"
-                      />
-                    </Link>
-                  </div>
-                )}
+            {/* Center Navigation */}
+            <div className="hidden lg:flex items-center gap-1">{navLinks}</div>
+
+            {/* Right side: Search + Mobile Toggle */}
+            <div className="flex items-center gap-3">
+              <div className="hidden md:block">
+                <Search />
               </div>
-
+              <button
+                onClick={handleSidebarOpen}
+                className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-xl bg-slate-50 text-slate-700 transition-colors hover:bg-[#FAF7F0] hover:text-[#BF953F]"
+                aria-label="Menu"
+              >
+                <FaBars size={18} />
+              </button>
             </div>
           </nav>
         </div>
-      </div>
+      </header>
+
+      {isMobile && (
+        <SideBar
+          openSidebar={openSidebar}
+          handleSidebarClose={handleSidebarClose}
+          open={openSidebar}
+        />
+      )}
     </>
   )
 }

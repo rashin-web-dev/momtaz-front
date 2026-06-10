@@ -1,50 +1,67 @@
 'use client'
-import React from 'react';
-import { PiPhoneCallDuotone } from "react-icons/pi";
-import { useGetBranchQuery } from '../redux/services/education/educationAPI';
-import { BsWhatsapp } from "react-icons/bs";
-import { RiInstagramFill } from "react-icons/ri";
-import { FaTelegramPlane } from "react-icons/fa";
-
+import React from 'react'
+import { PiPhoneCallDuotone } from "react-icons/pi"
+import { useGetBranchQuery } from '../redux/services/education/educationAPI'
+import { BsWhatsapp } from "react-icons/bs"
+import { RiInstagramFill } from "react-icons/ri"
+import { FaTelegramPlane } from "react-icons/fa"
+import Link from "next/link"
 
 const TopHeader = () => {
-    const { data } = useGetBranchQuery();
+  const { data } = useGetBranchQuery()
 
+  return (
+    <div className="w-full z-[99] fixed top-0">
+      <div className="bg-slate-900 border-b border-slate-800">
+        <div className="max-w-[95%] m-auto h-10 flex items-center justify-between">
+          <Link
+            href={`tel:${data && data[0] ? data[0].manager_mobile : ""}`}
+            className="flex items-center gap-2 text-sm font-medium text-slate-200 hover:text-white transition-colors"
+          >
+            <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-white/10">
+              <PiPhoneCallDuotone size={12} className="text-[#BF953F]" />
+            </span>
+            {data && data[0] && (
+              <span className="text-xs sm:text-sm">
+                {data[0].manager_mobile}
+              </span>
+            )}
+          </Link>
 
-    return (
-        <div dir='rtl' id='header' className='w-full z-[99] fixed top-0 '>
-            <div className="  bg-[#0a192f] ">
-                <div className='max-w-[95%] m-auto h-8 flex justify-between align-middle items-center'>
-                    <div className='flex font-Barlow-Regular text-md child:cursor-pointern text-secondary-50 align-middle items-center gap-1'>
-                        <PiPhoneCallDuotone />
-                        {data && data[0] && (
-                            <>
-                                {data[0].manager_mobile}
-                            </>
-                        )}
-                    </div>
-                    <div className=' flex justify-center items-center gap-2'>
-                        <a  href="https://instagram.com/momtaz_language_school?igshid=YmMyMTA2M2Y=" rel="noreferrer" target='_blank'>
-                            <RiInstagramFill style={{ color: 'white', cursor: 'pointer' }}
-                                size={16} />
-                        </a>
-                        <a  href="09160012006" rel="noreferrer" target='_blank'>
-                            <FaTelegramPlane style={{ color: 'white', cursor: 'pointer' }}
-                                size={16} />
-                        </a>
-                        <a  href=" https://wa.me/09160012006" rel="noreferrer" target='_blank'>
-                            <BsWhatsapp style={{ color: 'white', cursor: 'pointer' }}
-                                size={16} />
-                        </a>
-
-                    </div>
-
-
-                </div>
-            </div>
+          <div className="flex items-center gap-1">
+            {[
+              {
+                href: "https://instagram.com/momtaz_language_school?igshid=YmMyMTA2M2Y=",
+                Icon: RiInstagramFill,
+                label: "Instagram",
+              },
+              {
+                href: "https://t.me/05674537654",
+                Icon: FaTelegramPlane,
+                label: "Telegram",
+              },
+              {
+                href: "https://wa.me/05674537654",
+                Icon: BsWhatsapp,
+                label: "WhatsApp",
+              },
+            ].map(({ href, Icon, label }, idx) => (
+              <a
+                key={idx}
+                href={href}
+                rel="noreferrer"
+                target="_blank"
+                aria-label={label}
+                className="inline-flex h-7 w-7 items-center justify-center rounded-full text-slate-300 transition-colors hover:bg-white/10 hover:text-[#BF953F]"
+              >
+                <Icon size={13} />
+              </a>
+            ))}
+          </div>
         </div>
+      </div>
+    </div>
+  );
+}
 
-    );
-};
-
-export default TopHeader;
+export default TopHeader

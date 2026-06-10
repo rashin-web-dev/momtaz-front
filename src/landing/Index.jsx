@@ -3,25 +3,24 @@ import React from "react"
 import Gallery from "../components/Gallery"
 import ScrollToTopButton from "../components/ScrollToTopButton"
 import Info from "../components/Info"
-import ImageList from "../components/ImageList"
-import { RiGalleryFill } from "react-icons/ri"
-import { GiProgression } from "react-icons/gi"
-import { FaBookOpenReader } from "react-icons/fa6"
-import Link from "next/link"
 import CourseList from "../components/CourseList"
+import TeacherList from "../components/TeacherList"
+import Testimonials from "../components/Testimonials"
+import CTABanner from "../components/CTABanner"
 
 function Index() {
   const schoolSchema = {
     "@context": "https://schema.org",
     "@type": "LanguageSchool",
     "name": "Momtaz Language Academy",
-    "description": "Modern international language institute offering English, German, French, and Spanish courses with certified instructors.",
+    "description":
+      "Modern international language institute offering English, German, French, and Spanish courses with certified instructors.",
     "url": "https://www.momtaz-academy.de",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Berlin",
       "addressRegion": "Berlin",
-      "addressCountry": "DE"
+      "addressCountry": "DE",
     },
     "branch": [
       {
@@ -29,9 +28,9 @@ function Index() {
         "name": "Amsterdam Campu",
         "address": {
           "@type": "PostalAddress",
-          "addressLocality": "Berlin",
-          "addressRegion": "Berlin"
-        }
+          "addressLocality": "Amsterdam",
+          "addressRegion": "North Holland",
+        },
       },
       {
         "@type": "Place",
@@ -39,59 +38,40 @@ function Index() {
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Berlin",
-          "addressRegion": "Berlin"
-        }
-      }
+          "addressRegion": "Berlin",
+        },
+      },
     ],
     "offers": {
       "@type": "Offer",
-      "category": "Language Education"
-    }
+      "category": "Language Education",
+    },
   }
 
   return (
-    <div dir="ltr" className="">
-      <script type="application/ld+json">
-        {JSON.stringify(schoolSchema)}
-      </script>
+    <div dir="ltr" className="bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schoolSchema) }}
+      />
+      {/* Hero */}
       <Gallery />
-      <div className="max-w-[80%] m-auto relative">
-        <Info />
-        <div className=" flex justify-between child:text-gray-700 child:text-[1rem] child:md:text-xl mt-10">
-          <div className=" flex justify-center gap-1 align-baseline">
-            <GiProgression />
-            <div>Active Courses</div>
-          </div>
-          <div>
-            <Link href="/courses">View All</Link>
-          </div>
-        </div>
-        <hr className="w-full h-1  bg-[white] rounded  border-4 mb-3" />
-      </div>
 
+      {/* Mission / Why Choose Us */}
+      <Info />
+
+      {/* Active Courses */}
       <CourseList />
 
-      <div className="max-w-[80%] m-auto relative">
-        <div className=" flex justify-between child:text-gray-700 child:text-[1rem] child:md:text-xl mt-10">
-          <div className=" flex justify-center gap-1 align-baseline">
-            <FaBookOpenReader />
-            <div>Our Teachers</div>
-          </div>
-          <div></div>
-        </div>
-        <hr className="w-full h-1  bg-[white] rounded  border-4 mb-3" />
-      </div>
-      <div className="max-w-[80%] m-auto relative">
-        <div className=" flex justify-between child:text-gray-700 child:text-[1rem] child:md:text-xl mt-10">
-          <div className=" flex justify-center gap-1 align-baseline">
-            <RiGalleryFill />
-            <div>Gallery</div>
-          </div>
-          <div></div>
-        </div>
-        <hr className="w-full h-1  bg-[white] rounded  border-4 mb-3" />
-      </div>
-      <ImageList />
+      {/* Our Teachers */}
+      <TeacherList />
+
+      {/* Testimonials */}
+      <Testimonials />
+
+      {/* Final CTA banner */}
+      <CTABanner />
+
       <ScrollToTopButton />
     </div>
   )

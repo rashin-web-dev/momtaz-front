@@ -1,11 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 
-
-
 module.exports = {
-  // plugins: [require("daisyui")],
-
-  
   content: [
     './app/**/*.{js,jsx,ts,tsx,mdx}',
     './pages-legacy/**/*.{js,jsx,ts,tsx}',
@@ -17,33 +12,25 @@ module.exports = {
     clipPath: {
       mypolygon: "polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 1rem))",
     },
-    colors: {
-      'grey': '#737578',
-      'gold':'#BF953F'
-
-    },
-
-    // plugins: [
-    //   // require("daisyui"),
-    //   require('tailwind-clip-path'),
-      
-      
-    // ],
-
     extend: {
-      backgroundImage: theme => ({
-        // 'food-pattern': "url('/public/media/images/bg1.jpg')",
-        // 'red_paint': "url('/public/media/images/paint.png')",
-        // 'red_paint_n': "url('/public/media/images/paint_n.png')",
-        // 'black-wood': "url('/public/media/images/black-wood.jpg')",
-        // 'brown-wood': "url('/public/media/images/brown-wood.jpg')",
-        // 'order': "url('/public/media/images/order.png')",
-      }),
+      colors: {
+        grey: '#737578',
+        gold: '#BF953F',
+        slate: {
+          50:  '#F8FAFC',
+          100: '#F1F5F9',
+          200: '#E2E8F0',
+          300: '#CBD5E1',
+          400: '#94A3B8',
+          500: '#64748B',
+          600: '#475569',
+          700: '#334155',
+          800: '#1E293B',
+          900: '#0F172A',
+          950: '#020617',
+        },
+      },
       fontFamily: {
-        // "Barlow-Regular": "Barlow Regular",
-        // "Chalk": "Chalk",
-        // "Right-Chalk": "Right Chalk",
-        // "Marker": "Marker",
         "Kalam-Bold": "Kalam-Bold",
         "Kalam-Light": "Kalam-Light",
         "Kalam-Regular": "Kalam-Regular",
@@ -56,21 +43,14 @@ module.exports = {
         "vazir-Bold" : "vazir Bold",
         "vazir-Light" : "vazir Light",
         "BYekan" : "BYekan"
-
-
-
       },
-
       animation: {
         wiggle: 'wiggle 1s ease-in-out infinite',
       },
     },
   },
-   plugins: [
-    // require("tailwindcss-animate"),
-      // require('tailwind-clip-path'),
+  plugins: [
     function ({ addVariant }) {
-      // one universal child selector variant
       addVariant("child", "& > *");
       addVariant("child-hover", "& > *:hover");
       addVariant("child-first", "& > *:first-child");
@@ -80,8 +60,6 @@ module.exports = {
     },
     function ({ addUtilities }) {
       addUtilities({
-
- 
         ".ParagraphXSmall-DB-Roboto": {
           "font-size": "0.625rem",
           "line-height": "1.125rem",
