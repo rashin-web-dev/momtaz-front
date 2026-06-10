@@ -1,24 +1,23 @@
-import { Inter } from 'next/font/google'
-import '../src/index.css'
-import { Providers } from './providers'
+'use client'
 
-const inter = Inter({ subsets: ['latin'] })
+import './globals.css'
+import { Provider } from 'react-redux'
+import { UserProvider } from '../src/UserContext'
+import { SearchProvider } from '../src/components/SearchContext'
+import store from '../src/redux/store'
 
-export const metadata = {
-  title: 'Momtaz Academy',
-  description: 'Momtaz Academy - Online Learning Platform',
-}
-
-export default function RootLayout({
-  children,
-}) {
+export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body className={inter.className}>
-        <Providers>
-          {children}
-        </Providers>
+    <html lang="en" dir="ltr">
+      <body className="font-ParagraphStandard-R-Roboto bg-[#f8fafc]">
+        <Provider store={store}>
+          <UserProvider>
+            <SearchProvider>
+              {children}
+            </SearchProvider>
+          </UserProvider>
+        </Provider>
       </body>
     </html>
   )
-} 
+}

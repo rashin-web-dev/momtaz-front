@@ -1,5 +1,6 @@
-import { DefaultPlayer as Video } from "react-html5video";
-import "react-html5video/dist/styles.css";
+'use client'
+// import { DefaultPlayer as Video } from "react-html5video";
+// import "react-html5video/dist/styles.css";
 const VideoPlayer = () => {
     const videoLink = 'https://media.momtaz-academy.ir/gallery/advertising/add2.mp4';
 
@@ -15,10 +16,9 @@ const VideoPlayer = () => {
           className="video-player-wrapper object-fill shadow-md"
               >
                
-                <Video
-                // 
+                <video
                  width='400' height='400' className="h-full w-full rounded-lg object-fill shadow-md"
-                  // autoPlay
+                  // autoPlay  
                   loop
                   
                   // muted
@@ -45,7 +45,7 @@ const VideoPlayer = () => {
                     src={videoLink}
                     default
                   />
-                </Video>
+                </video>
               </div>
     );
 };

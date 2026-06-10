@@ -1,70 +1,40 @@
-import queryString from 'query-string';
-import Swal from 'sweetalert2';
-import { useLoginUserMutation } from "../../pages/auth/loginAPI";
+'use client'
+import { useRouter } from 'next/navigation'
+import Swal from 'sweetalert2'
 
 const useLoginToken = () => {
-    const [loginUser] = useLoginUserMutation();
-    const isValidIranianMobile = (mobileNumber) => {
-        const pattern = /^(\+98|0)?9\d{9}$/;
-        return pattern.test(mobileNumber);
-    };
+  const isValidIranianMobile = (mobileNumber) => {
+    const pattern = /^(\+98|0)?9\d{9}$/
+    return pattern.test(mobileNumber)
+  }
 
-    const loginToken = async (mobile_number, password, userContext, navigate) => {
-        const response_login = await loginUser(queryString.stringify({
-            mobile_number: mobile_number,
-            password: password,
-        }))
-        
-        if (response_login.error) {
-            localStorage.removeItem("user");
-            const Toast = Swal.mixin({
-                toast: true,
-                position: 'top-end',
-                showConfirmButton: false,
-                timer: 3000,
-                timerProgressBar: true,
-                didOpen: (toast) => {
-                    toast.addEventListener('mouseenter', Swal.stopTimer);
-                    toast.addEventListener('mouseleave', Swal.resumeTimer);
-                }
-            });
+  const loginToken = async (mobile_number, password, userContext, router) => {
+    const response = await fetch('/api/proxy?path=/accounts/login/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ mobile_number, password })
+    })
+    const result = await response.json()
 
-            Toast.fire({
-                icon: 'info',
-                title: response_login.error.data.detail
-            })
+    if (result.ok === false) {
+      Swal.fire({
+        icon: 'info',
+        title: result.error?.detail || 'Login failed'
+      })
+    } else {
+      userContext.setCurrentUser(result)
+      localStorage.setItem("loginCheck", "true")
+      Swal.fire({
+        icon: 'success',
+        title: "Signed in successfully"
+      })
 
-        }
-        else if (response_login.data) {
-            userContext.setCurrentUser(response_login);
-            localStorage.setItem("loginCheck", true);
-            const Toast = Swal.mixin({
-                toast: true,
-                position: 'top-end',
-                showConfirmButton: false,
-                timer: 3000,
-                timerProgressBar: true,
-                didOpen: (toast) => {
-                    toast.addEventListener('mouseenter', Swal.stopTimer)
-                    toast.addEventListener('mouseleave', Swal.resumeTimer)
-                }
-            });
+      const redirectUrl = localStorage.getItem('redirectUrl')
+      router.push(redirectUrl || '/')
+    }
+  }
 
-            Toast.fire({
-                icon: 'success',
-                title: "ورود با موفقیت انجام شد"
-            });
+  return { loginToken, isValidIranianMobile }
+}
 
-            const redirectUrl = localStorage.getItem('redirectUrl');
-            if (redirectUrl) {
-                navigate(`${redirectUrl}`, { state: { data: localStorage.getItem('room') } });
-            } else {
-                navigate('/');
-            }
-        }
-    };
-
-    return { loginToken, isValidIranianMobile };
-};
-
-export default useLoginToken;
+export default useLoginToken

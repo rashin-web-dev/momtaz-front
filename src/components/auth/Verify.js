@@ -1,14 +1,13 @@
 
 import React, { useContext } from "react";
-import { useVerifyUserMutation } from "../../pages/auth/verifyAPI";
+import { useVerifyUserMutation } from "../../redux/services/auth/verifyAPI";
 import { useFormik } from "formik";
 import queryString from 'query-string';
 import Swal from 'sweetalert2';
-import { useLocation } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 import Box from '@mui/material/Box';
-import HeadShake from 'react-reveal/HeadShake';
+import { motion } from "framer-motion";
 import { FaUserEdit } from "react-icons/fa";
-import {  useNavigate } from "react-router-dom";
 import { UserContext } from "../../UserContext";
 import useLoginToken from "./useLoginToken";
 
@@ -21,7 +20,7 @@ export default function Verify({ setVerify, setExpanded, setChangePass, mobile_n
 
 
     const [verifyUser, { error, isError }] = useVerifyUserMutation();
-    const navigate = useNavigate();
+    const router = useRouter();
     const form = useFormik({
         initialValues: { active_code: "", },
 
@@ -47,7 +46,7 @@ export default function Verify({ setVerify, setExpanded, setChangePass, mobile_n
                     }
                     else {
                         if (mobile_number) {
-                            loginToken(mobile_number, password, userContext, navigate);
+                            loginToken(mobile_number, password, userContext, router);
                             setTimeout(() => {
                                 setSubmitting(false)
                             }, 2000);
@@ -65,7 +64,7 @@ export default function Verify({ setVerify, setExpanded, setChangePass, mobile_n
                         })
                         setVerify(false);
                         setExpanded(false)
-                        navigate('/');
+                        router.push('/');
                     }
 
                 } else {
@@ -81,7 +80,7 @@ export default function Verify({ setVerify, setExpanded, setChangePass, mobile_n
 
 
 
-                // navigate('/');
+                // router.push('/');
                 setTimeout(() => {
                     setSubmitting(false)
                 }, 2000);
@@ -152,7 +151,7 @@ export default function Verify({ setVerify, setExpanded, setChangePass, mobile_n
 
                                                     placeholder='کد فعال سازی' />
                                             </div>
-                                            <HeadShake bottom >
+                                            <motion.div animate={{x:[-5,5,-5,5,0]}} transition={{duration:0.4}}>
                                                 {form.errors.active_code && form.touched.active_code &&
                                                     <span className=" block pl-5  text-gold !mb-5 ">
                                                         <Box sx={{
@@ -160,7 +159,7 @@ export default function Verify({ setVerify, setExpanded, setChangePass, mobile_n
                                                         }}>{form.errors.active_code}
                                                         </Box>
                                                     </span>}
-                                            </HeadShake>
+                                            </motion.div>
                                             <div className=" bg-[#e6e4e4ee] backdrop-blur-[2px]   mt-2 relative mx-auto max-w-md rounded-lg  from-pink-300 to-blue-300  flex   bg-gradient-to-tr from-pink-300 to-blue-300 p-0.5 shadow-lg">
                                                 <button
                                                     type="submit"

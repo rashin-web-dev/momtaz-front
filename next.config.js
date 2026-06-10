@@ -1,23 +1,18 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  swcMinify: true,
   images: {
-    domains: ['www.momtaz-academy.ir'],
-  },
-  webpack: (config) => {
-    config.module.rules.push({
-      test: /\.(mp4|webm)$/,
-      use: {
-        loader: 'file-loader',
-        options: {
-          publicPath: '/_next/static/videos/',
-          outputPath: 'static/videos/',
-          name: '[name].[hash].[ext]',
-        },
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'www.momtaz-academy.ir',
+        pathname: '/**',
       },
-    })
-    return config
+    ],
+  },
+  transpilePackages: [ 'styled-components'],
+  compiler: {
+    styledComponents: true,
   },
 }
 

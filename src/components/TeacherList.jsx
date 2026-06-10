@@ -1,169 +1,131 @@
-import React, {useState, useEffect} from "react";
-import { useGetTeacherQuery } from "../redux/services/teacher/teacherAPI";
-import TeacherCard from "../pages/teacher/TeacherCard";
-import { useParams } from 'react-router-dom';
-// import { Bounce } from "react-reveal";
-import Tabs from '@mui/material/Tabs';
-import Tab from '@mui/material/Tab';
-import Box from '@mui/material/Box';
-import { makeStyles } from "@mui/styles";
-import { Helmet } from "react-helmet";
+'use client'
+import React, { useState, useMemo } from "react"
+import { useGetTeacherQuery } from "../redux/services/teacher/teacherAPI"
+import TeacherCard from "./TeacherCard"
+import { motion } from "framer-motion"
+import { FaMapMarkerAlt, FaArrowRight } from "react-icons/fa"
+import Link from "next/link"
 
+function TeacherList() {
+  const { data: teachersData, isLoading } = useGetTeacherQuery()
+  const [activeBranch, setActiveBranch] = useState(1)
 
-const useStyle = makeStyles({
-    TabIndicatorProps :{
-        backgroundColor:"gold"
-    },
+  const filteredTeachers = useMemo(() => {
+    if (!teachersData) return []
+    return teachersData.filter(
+      (t) => t?.user?.branch === activeBranch && t?.user?.is_active
+    )
+  }, [teachersData, activeBranch])
 
-});
-function TeacherList() { 
-    const classes = useStyle();
-    const { id } = useParams(); 
-    const { data: teachersData } = useGetTeacherQuery(); 
-    const [filteredTeachers, setFilteredTeachers] = useState([]); 
-    // const [value, setValue] = useState(Number(id)-1);
-    const [value, setValue] = useState(Number(id) - 1 || 0);
+  const branches = [
+    { id: 1, name: "Amsterdam Campu", short: "Amsterdam" },
+    { id: 2, name: "Berlin Center", short: "Berlin Center" },
+  ]
 
-    const handleChange = (event, newValue) => {
-        value === 1 ? setValue(0) : setValue(1)
-        const selectedBranch = event.target.value; // Get selected branch ID (string) 
-        console.log(selectedBranch)
-        filteredTeachersData(value === 1 ? 1 : 2);  
-    };
-    const filteredTeachersData = (id) => { // id is a string here 
-        const filteredTeachers = teachersData?.filter((teacher) => {
-            return teacher?.user?.branch === id; // Assuming branch is a string  
-        });
-        console.log(filteredTeachers);
-        setFilteredTeachers(filteredTeachers);
-    };
+  return (
+    <section
+      dir="ltr"
+      id="teachers"
+      className="relative w-full bg-white py-20 lg:py-28"
+    >
+      <div className="container-x">
+        {/* Section header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6 }}
+          className="text-center max-w-2xl mx-auto mb-10"
+        >
+          <div className="pill mx-auto mb-4">
+            <span className="pill-dot" />
+            <span>Our Teachers</span>
+          </div>
+          <h2 className="section-title">
+            Learn from the{" "}
+            <span className="text-gradient">best instructors</span>
+          </h2>
+          <p className="section-sub">
+            Certified, passionate and native-level teachers who care about
+            your real progress. Choose a campus and meet your future mentor.
+          </p>
+        </motion.div>
 
-    function CustomTabPanel(props) {
-        const { children, value, index, ...other } = props;
+        {/* Branch tabs */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="flex justify-center mb-10"
+        >
+          <div className="inline-flex p-1.5 rounded-2xl bg-slate-100 border border-slate-200">
+            {branches.map((b) => {
+              const isActive = activeBranch === b.id
+              return (
+                <button
+                  key={b.id}
+                  onClick={() => setActiveBranch(b.id)}
+                  className={`relative inline-flex items-center gap-2 rounded-xl px-4 sm:px-6 py-2.5 text-sm font-semibold transition-all duration-300 ${
+                    isActive
+                      ? "bg-white text-slate-900 shadow-sm"
+                      : "text-slate-500 hover:text-slate-900"
+                  }`}
+                >
+                  <FaMapMarkerAlt
+                    className={isActive ? "text-[#BF953F]" : ""}
+                    size={12}
+                  />
+                  <span className="hidden sm:inline">{b.name}</span>
+                  <span className="sm:hidden">{b.short}</span>
+                </button>
+              )
+            })}
+          </div>
+        </motion.div>
 
-        return (
-            <div
-                role="tabpanel"
-                hidden={value !== index}
-                id={`simple-tabpanel-${index}`}
-                aria-labelledby={`simple-tab-${index}`}
-                {...other}
-            >
-                {value === index && <Box sx={{ p: 3 }}>{children}</Box>}
-            </div>
-        );
-    }
+        {/* Teachers grid */}
+        {isLoading ? (
+          <div className="text-center text-slate-400 py-12">
+            Loading teachers...
+          </div>
+        ) : filteredTeachers.length > 0 ? (
+          <motion.div
+            key={`branch-${activeBranch}`}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+          >
+            {filteredTeachers.slice(0, 8).map((teacher) => (
+              <TeacherCard key={teacher.id} teacher={teacher} />
+            ))}
+          </motion.div>
+        ) : (
+          <div className="text-center text-slate-500 py-12">
+            No teachers available for this campus yet.
+          </div>
+        )}
 
- 
-    useEffect(() => { 
-        if (teachersData) { 
-            console.log(teachersData); 
-            const filteredTeachersData = teachersData?.filter((teacher) => { 
-                console.log(teacher?.user?.branch); 
-                setValue(Number(id) - 1)
-                console.log(value)
-
-                return teacher?.user?.branch === Number(id); 
-            }); 
-            console.log(filteredTeachersData); 
-            setFilteredTeachers(filteredTeachersData); 
-        } 
-    }, [teachersData, id]); 
- 
-    return (
-      <div
-        dir="rtl"
-        className="max-w-[90%] m-auto relative  h-auto pt-[10rem] mb-32"
-      >
-        <Helmet>
-          <title>آموزشگاه زبان ممتاز | اساتید </title>
-        </Helmet>
-        <Box sx={{ width: "100%" }}>
-          <Box>
-            <Tabs
-              value={value}
-              centered
-              variant="fullWidth"
-              classes={{
-                indicator: classes.indicator,
-                TabIndicatorProps: classes.TabIndicatorProps,
-              }}
-              onChange={handleChange}
-              aria-label="basic tabs example"
-            >
-              <Tab
-                className={`${
-                  value === 0 ? " bg-grey rounded-lg" : "  bg-gold rounded-md"
-                } px-6 py-0 h-10 ml-2 my-3`}
-                label={
-                  <span
-                    className={`${
-                      value === 0
-                        ? " text-gold font-Yekan-Bakh text-[1rem] font-semibold"
-                        : " text-grey font-Yekan-Bakh text-[1rem] font-semibold"
-                    }   `}
-                  >
-                    شعبه کیانشهر{" "}
-                  </span>
-                }
-              />
-              <Tab
-                className={`${
-                  value === 1 ? "bg-gold  rounded-md" : "bg-gold  rounded-md"
-                } px-3 mx-1 my-3`}
-                label={
-                  <span
-                    className={`${
-                      value === 1
-                        ? " text-gold font-Yekan-Bakh text-[1rem] font-semibold"
-                        : " text-grey font-Yekan-Bakh text-[1rem] font-semibold"
-                    }   `}
-                  >
-                    شعبه کمپلو{" "}
-                  </span>
-                }
-              />
-            </Tabs>
-          </Box>
-          <CustomTabPanel value={value} index={0}>
-            <div
-              dir="rtl"
-              className=" pb-16 m-auto w-full overflow-hidden flex flex-wrap gap-16 justify-center"
-            >
-              {filteredTeachers?.map(
-                (filterteacher) =>
-                  filterteacher.user.main_img && (
-                    <div
-                      key={filterteacher.id}
-                      className="flex pt-16 flex-wrap justify-between min-w-[10rem] gap-16 mb-4"
-                    >
-                      <TeacherCard teacher={filterteacher} />
-                    </div>
-                  )
-              )}
-            </div>
-          </CustomTabPanel>
-          <CustomTabPanel value={value} index={1}>
-            <div
-              dir="rtl"
-              className=" pb-16 m-auto w-full overflow-hidden flex flex-wrap gap-16 justify-center"
-            >
-              {filteredTeachers?.map(
-                (filterteacher) =>
-                  filterteacher.user.main_img && (
-                    <div
-                      key={filterteacher.id}
-                      className="flex pt-16 flex-wrap justify-between min-w-[10rem] gap-16 mb-4"
-                    >
-                      <TeacherCard teacher={filterteacher} />
-                    </div>
-                  )
-              )}
-            </div>
-          </CustomTabPanel>
-        </Box>
+        {/* View all link */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="mt-12 text-center"
+        >
+          <Link
+            href={`/branch/${activeBranch}`}
+            className="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-slate-900 transition-colors"
+          >
+            See all instructors at this campus
+            <FaArrowRight size={12} />
+          </Link>
+        </motion.div>
       </div>
-    ); 
-} 
+    </section>
+  )
+}
 
-export default TeacherList;
+export default TeacherList

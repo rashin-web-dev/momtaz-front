@@ -1,5 +1,5 @@
+'use client'
 import React, { useEffect } from "react";
-// import { createUseStyles } from "react-jss";
 
 function LoadingScreen({ show }) {
   const [showLoading, setShowLoading] = React.useState(show);

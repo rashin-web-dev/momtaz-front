@@ -1,94 +1,46 @@
-import React, { createContext, useState, useEffect } from 'react';
-import { jwtDecode } from "jwt-decode";
-import { useRefreshUserMutation } from './pages/auth/refreshTokenAPI';
-import queryString from 'query-string';
+'use client'
+import { createContext } from "react"
+import CheckMobile from "./components/auth/CheckMobile"
+import Login from "./components/auth/Login"
+import Register from "./components/auth/Register"
+import Verify from "./components/auth/Verify"
+import ChangePassword from "./components/auth/ChangePassword"
+import UpdateUser from "./components/auth/UpdateUser"
 
+export const UserContext = createContext()
 
-export const UserContext = createContext();
+export function UserProvider({ children }) {
+  const user = typeof window !== 'undefined' ? JSON.parse(localStorage.getItem('user')) : null
 
-export const UserProvider = ({ children }) => {
-    localStorage.getItem('authToken');
-    let [user, setUser] = useState(() => localStorage.getItem('authToken') ? (jwtDecode(localStorage.getItem('authToken'))) : null);
-    let [authToken, setAuthToken] = useState(() => localStorage.getItem('authToken') ? (JSON.parse(localStorage.getItem('authToken'))) : null);
-    const [refreshUser] = useRefreshUserMutation();
-    const[loading, setLoading] = useState(true)
+  const setCurrentUser = (user) => {
+    localStorage.setItem('user', JSON.stringify(user))
+  }
 
-    const setCurrentUser = (response) => {
-        // const data = response.data;
-        // console.log('mydata: ', response.data);
-        setAuthToken(response.data);
-        setUser(jwtDecode(response.data.access));
-        localStorage.setItem('authToken', JSON.stringify(response.data));
-        // console.log(authToken)
-        // setUser(jwtDecode(response.access))
-        // console.log(user);
+  const LogoutUser = () => {
+    localStorage.removeItem('user')
+    localStorage.removeItem('loginCheck')
+    window.location.href = '/'
+  }
 
-    };
-    const LogoutUser = () => {
-        setUser(null);
-        setAuthToken(null);
-        localStorage.removeItem('authToken')
-        // navigator('/')
-    };
-
-
-    const updateToken = async () => {
-        const response = refreshUser(queryString.stringify({
-            refresh: authToken.refresh,
-        }));
-        response.then(async response => {
-            // console.log('updateToken')
-            // console.log(response)
-            if (response.data) {
-                setAuthToken(response.data);
-                setUser(jwtDecode(response.data.access));
-                localStorage.setItem('authToken', JSON.stringify(response.data));
-            }
-            else {
-                LogoutUser()
-            }
-        })
+  const changeUser = (data) => {
+    const updated = JSON.parse(localStorage.getItem('user'))
+    if (updated) {
+      localStorage.setItem('user', JSON.stringify({ ...updated, ...data }))
     }
+  }
 
-    const changeUser = (newUser) => {
-        console.log(newUser)
-        setUser((prevUser) => ({
-            ...prevUser,
-            user_id: newUser.user_id,
-            name: newUser.name,
-            family: newUser.family,
-            address: newUser.address,
-            // Add any other relevant user data here
-        }));
-    };
+  const data = {
+    login: <Login setExpanded={() => {}} setLogin={() => {}} setRegister={() => {}} setVerify={() => {}} setRememberPass={() => {}} setChangePass={() => {}} />,
+    register: <Register setExpanded={() => {}} setRegister={() => {}} setLogin={() => {}} setVerify={() => {}} setPassword={() => {}} setMobileNumber={() => {}} />,
+    changePass: <ChangePassword setChangePass={() => {}} setExpanded={() => {}} user_id={user?.id} />,
+    verify: <Verify setVerify={() => {}} setExpanded={() => {}} setChangePass={() => {}} mobile_number="" password={""} setUser={setCurrentUser} rememberPass={false} setRememberPass={() => {}} user_id={user?.id} />,
+    update: <UpdateUser />,
+    forgetPass: <CheckMobile setExpanded={() => {}} setUser={setCurrentUser} setCheckMobile={() => {}} setRememberPass={() => {}} setVerify={() => {}} />
+  }
 
-
-    const contextData = {
-        setCurrentUser: setCurrentUser,
-        LogoutUser: LogoutUser,
-        updateToken: updateToken,
-        changeUser:changeUser,
-        user: user
-    }
-
-    useEffect(() => {
-        let fourMinutes = 1000 * 60 * 4
-        const interval = setInterval(() => {
-            if(authToken){
-                updateToken()
-            }
-        }, fourMinutes)
-        return ()=> clearInterval(interval)
-    }, [authToken, loading])
-
-
-
-
-
-
-    return (
-        <UserContext.Provider value={contextData}>
-            {children}
-        </UserContext.Provider>
-    );
-};
+  return (
+    <UserContext.Provider value={{ data, user, setCurrentUser, LogoutUser, changeUser }}>
+      {children}
+    </UserContext.Provider>
+  )
+}

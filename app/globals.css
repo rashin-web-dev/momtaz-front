@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-roboto-Black: 'Roboto Black', sans-serif;
+  --font-roboto-Bold: 'Roboto Bold', sans-serif;
+  --font-roboto-SemiBold: 'Roboto Medium', sans-serif;
+  --font-roboto-Regular: 'Roboto Regular', sans-serif;
+  --font-roboto-Light: 'Roboto Light', sans-serif;
+
+  /* Premium design tokens */
+  --brand-primary: #0F172A;     /* Slate 900 - deep, premium navy */
+  --brand-accent:  #BF953F;     /* Refined gold */
+  --brand-accent-2: #D4AF37;   /* Lighter gold */
+  --brand-cream:   #FAF7F0;    /* Soft cream background */
+  --brand-surface: #FFFFFF;
+  --brand-ink:     #0B1220;    /* Headings */
+  --brand-muted:   #64748B;    /* Body secondary */
+  --brand-line:    #E5E7EB;    /* Hairlines */
+}
+
+html, body {
+  background-color: #FFFFFF;
+  color: #0B1220;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+@layer base {
+  @font-face {
+    font-family: 'Roboto Black';
+    src: url('/static/styles/fonts/Roboto/Roboto-Black.ttf') format('truetype');
+    font-weight: 900;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Roboto Bold';
+    src: url('/static/styles/fonts/Roboto/Roboto-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Roboto Medium';
+    src: url('/static/styles/fonts/Roboto/Roboto-Medium.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Roboto Regular';
+    src: url('/static/styles/fonts/Roboto/Roboto-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Roboto Light';
+    src: url('/static/styles/fonts/Roboto/Roboto-Light.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+  }
+
+  /* Refined scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: #F8FAFC; }
+  ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+}
+
+@layer components {
+  /* Section container */
+  .container-x {
+    @apply max-w-7xl mx-auto px-5 sm:px-8 lg:px-10;
+  }
+
+  /* Premium pill / chip */
+  .pill {
+    @apply inline-flex items-center gap-2 rounded-full px-4 py-1.5
+           text-xs sm:text-sm font-semibold tracking-wide
+           bg-[#FAF7F0] text-[#8C6A1A] border border-[#E8D9A8];
+  }
+  .pill-dot {
+    @apply h-1.5 w-1.5 rounded-full bg-[#BF953F];
+  }
+
+  /* Premium primary button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           rounded-xl bg-slate-900 px-6 py-3
+           text-sm sm:text-base font-semibold text-white
+           shadow-[0_8px_24px_-8px_rgba(15,23,42,0.45)]
+           transition-all duration-300 ease-out
+           hover:bg-slate-800 hover:-translate-y-0.5
+           hover:shadow-[0_12px_30px_-8px_rgba(15,23,42,0.55)]
+           focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-900;
+  }
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2
+           rounded-xl px-6 py-3 text-sm sm:text-base font-semibold text-white
+           bg-gradient-to-r from-[#BF953F] via-[#D4AF37] to-[#BF953F]
+           shadow-[0_8px_24px_-8px_rgba(191,149,63,0.6)]
+           transition-all duration-300 ease-out
+           hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-8px_rgba(191,149,63,0.7)]
+           focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#BF953F];
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2
+           rounded-xl bg-white px-6 py-3 text-sm sm:text-base font-semibold text-slate-900
+           border border-slate-200
+           transition-all duration-300 ease-out
+           hover:border-slate-900 hover:-translate-y-0.5
+           focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-900;
+  }
+
+  /* Premium card */
+  .card-premium {
+    @apply bg-white rounded-2xl border border-slate-100
+           shadow-[0_2px_4px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)]
+           transition-all duration-300 ease-out;
+  }
+  .card-premium-hover {
+    @apply hover:-translate-y-1 hover:shadow-[0_2px_4px_rgba(15,23,42,0.04),0_24px_48px_-16px_rgba(15,23,42,0.18)]
+           hover:border-slate-200;
+  }
+
+  /* Section header */
+  .section-title {
+    @apply text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900;
+    font-family: var(--font-roboto-Bold), sans-serif;
+  }
+  .section-sub {
+    @apply mt-4 text-base sm:text-lg text-slate-500 max-w-2xl mx-auto leading-relaxed;
+    font-family: var(--font-roboto-Regular), sans-serif;
+  }
+
+  /* Subtle grid background */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(15,23,42,0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15,23,42,0.04) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  /* Premium gradient text */
+  .text-gradient {
+    background: linear-gradient(90deg, #BF953F 0%, #D4AF37 50%, #BF953F 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Glass card */
+  .glass {
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    border: 1px solid rgba(255,255,255,0.6);
+  }
+}
+
+@layer utilities {
+  /* Smooth fade-in up */
+  .animate-fade-up { animation: fadeUp 0.7s ease-out both; }
+  .animate-fade { animation: fade 0.6s ease-out both; }
+  .animate-blob { animation: blob 12s infinite; }
+  .animation-delay-2000 { animation-delay: 2s; }
+  .animation-delay-4000 { animation-delay: 4s; }
+}
+
+@keyframes fadeUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes blob {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
