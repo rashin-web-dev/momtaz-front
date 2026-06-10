@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "preview": "opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare deploy",
     "lint": "next lint"
   },
   "dependencies": {
@@ -54,6 +55,7 @@
     "tw-elements-react": "^1.0.0-alpha1"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "^1.19.11",
     "autoprefixer": "^10.4.19",
     "daisyui": "^4.7.2",
     "eslint": "^8.0.0",
