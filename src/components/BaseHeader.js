@@ -78,7 +78,7 @@ const BaseHeader = () => {
         active={isActive('/courses')}
       />
       <HeaderNavLink
-        href="/teachers"
+        href="#"
         icon={FaBookOpenReader}
         label="Teachers"
         active={isActive('/teachers') || isActive('/branch')}
