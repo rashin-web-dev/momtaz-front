@@ -2,9 +2,7 @@
 import React, { useEffect, useState, use } from 'react'
 import { motion } from "framer-motion"
 import Link from "next/link"
-import { useGetLearnVideosQuery } from "../../../src/redux/services/gallery/videoAPI"
-import { useGetSchoolVideosQuery } from "../../../src/redux/services/gallery/videoAPI"
-import { useGetStudentVideosQuery } from "../../../src/redux/services/gallery/videoAPI"
+import { getVideos, filterByMediaType } from "../../../src/lib/data"
 import { FaArrowRight, FaPlay } from "react-icons/fa"
 import TopHeader from '../../../src/components/TopHeader'
 import BaseHeader from '../../../src/components/BaseHeader'
@@ -12,42 +10,24 @@ import Footer from '../../../src/components/Footer'
 
 function VideoPage({ params }) {
   const type = use(params).type
-  const { data: learn_vid } = useGetLearnVideosQuery()
-  const { data: school_vid } = useGetSchoolVideosQuery()
-  const { data: student_vid } = useGetStudentVideosQuery()
-  const [videos, setVideos] = useState(null)
+  const videos = getVideos()
+  const learn_vid = filterByMediaType(videos, "learn")
+  const school_vid = filterByMediaType(videos, "school")
+  const student_vid = filterByMediaType(videos, "student")
+  const [videosState, setVideos] = useState(null)
   const [value, setValue] = useState(0)
-
-  const paramType = (type) => {
-    switch (type) {
-      case "learn":
-        return setVideos(learn_vid), setValue(0)
-      case "student":
-        return setVideos(student_vid), setValue(1)
-      case "school":
-        return setVideos(school_vid), setValue(2)
-      default:
-        break
-    }
-  }
-
-  const tabs = [
-    { key: 0, label: "Free Lessons", category: "learn" },
-    { key: 1, label: "Student Videos", category: "student" },
-    { key: 2, label: "Academy Life", category: "school" },
-  ]
-
-  const tabData = [
-    { key: 0, label: "Free Lessons", videos: learn_vid },
-    { key: 1, label: "Student Videos", videos: student_vid },
-    { key: 2, label: "Academy Life", videos: school_vid },
-  ]
 
   useEffect(() => {
     if (type === "learn") { setVideos(learn_vid); setValue(0) }
     else if (type === "student") { setVideos(student_vid); setValue(1) }
     else if (type === "school") { setVideos(school_vid); setValue(2) }
   }, [type, learn_vid, student_vid, school_vid])
+
+  const tabs = [
+    { key: 0, label: "Free Lessons", category: "learn" },
+    { key: 1, label: "Student Videos", category: "student" },
+    { key: 2, label: "Academy Life", category: "school" },
+  ]
 
   const getTabLabel = (val) => {
     switch (val) {
@@ -108,7 +88,7 @@ function VideoPage({ params }) {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="flex flex-wrap items-center justify-center gap-3 mb-10"
           >
-            {tabData.map(({ key, label }) => (
+            {tabs.map(({ key, label }) => (
               <button
                 key={key}
                 onClick={() => {
@@ -138,8 +118,8 @@ function VideoPage({ params }) {
               transition={{ duration: 0.7 }}
               className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
             >
-              {videos?.length > 0 ? (
-                videos.map((video, idx) => (
+              {videosState?.length > 0 ? (
+                videosState.map((video, idx) => (
                   <motion.div
                     key={video.id}
                     initial={{ opacity: 0, y: 20 }}
@@ -222,6 +202,3 @@ function VideoPage({ params }) {
 }
 
 export default VideoPage
-
-export const dynamic = 'force-dynamic'
-export const ssr = false

@@ -1,13 +1,13 @@
 'use client'
 import React, { useState, useMemo } from "react"
-import { useGetTeacherQuery } from "../redux/services/teacher/teacherAPI"
+import { getTeachers } from "../lib/data"
 import TeacherCard from "./TeacherCard"
 import { motion } from "framer-motion"
 import { FaMapMarkerAlt, FaArrowRight } from "react-icons/fa"
 import Link from "next/link"
 
 function TeacherList() {
-  const { data: teachersData, isLoading } = useGetTeacherQuery()
+  const teachersData = getTeachers()
   const [activeBranch, setActiveBranch] = useState(1)
 
   const filteredTeachers = useMemo(() => {
@@ -85,11 +85,7 @@ function TeacherList() {
         </motion.div>
 
         {/* Teachers grid */}
-        {isLoading ? (
-          <div className="text-center text-slate-400 py-12">
-            Loading teachers...
-          </div>
-        ) : filteredTeachers.length > 0 ? (
+        {filteredTeachers.length > 0 ? (
           <motion.div
             key={`branch-${activeBranch}`}
             initial={{ opacity: 0, y: 16 }}

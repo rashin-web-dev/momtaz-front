@@ -3,7 +3,7 @@ import React, { useEffect, useState, use, useMemo } from "react"
 import { motion } from "framer-motion"
 import { FaMapMarkerAlt, FaUsers } from "react-icons/fa"
 import Link from "next/link"
-import { useGetTeacherQuery } from "../../../src/redux/services/teacher/teacherAPI"
+import { getTeachers, getBranchData } from "../../../src/lib/data"
 import TeacherCard from "../../../src/components/TeacherCard"
 import SEO from '../../../src/components/SEO'
 import TopHeader from '../../../src/components/TopHeader'
@@ -14,20 +14,16 @@ import PageHero from '../../../src/components/PageHero'
 
 function BranchPage({ params }) {
   const id = use(params).id
-  const { data: teachersData, isLoading } = useGetTeacherQuery()
-  const [activeBranch, setActiveBranch] = useState(1)
+  const teachersData = getTeachers()
+  const branches = getBranchData()
+  const [activeBranch, setActiveBranch] = useState(branches[0]?.id || 1)
 
   const filteredTeachers = useMemo(() => {
     if (!teachersData) return []
     return teachersData.filter(
-      (t) => t?.user?.branch === activeBranch && t?.user?.is_active
+      (t) => Number(t?.user?.branch) === activeBranch && t?.user?.is_active
     )
   }, [teachersData, activeBranch])
-
-  const branches = [
-    { id: 1, name: "Amsterdam Campu", short: "Amsterdam" },
-    { id: 2, name: "Berlin Center", short: "Berlin" },
-  ]
 
   useEffect(() => {
     if (id) {
@@ -35,7 +31,7 @@ function BranchPage({ params }) {
     }
   }, [id])
 
-  const current = branches.find((b) => b.id === activeBranch) || branches[0]
+  const current = branches.find((b) => Number(b.id) === activeBranch) || branches[0]
 
   return (
     <>
@@ -90,7 +86,7 @@ function BranchPage({ params }) {
           >
             <div className="inline-flex p-1.5 rounded-2xl bg-slate-100 border border-slate-200">
               {branches.map((b) => {
-                const isActive = activeBranch === b.id
+                const isActive = Number(b.id) === activeBranch
                 return (
                   <Link
                     key={b.id}
@@ -114,11 +110,7 @@ function BranchPage({ params }) {
           </motion.div>
 
           {/* Teachers grid */}
-          {isLoading ? (
-            <div className="text-center text-slate-400 py-12">
-              Loading teachers...
-            </div>
-          ) : filteredTeachers.length > 0 ? (
+          {filteredTeachers.length > 0 ? (
             <motion.div
               key={`branch-${activeBranch}`}
               initial={{ opacity: 0, y: 16 }}
@@ -145,6 +137,3 @@ function BranchPage({ params }) {
 }
 
 export default BranchPage
-
-export const dynamic = 'force-dynamic'
-export const ssr = false

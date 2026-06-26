@@ -81,14 +81,16 @@ export default function PageHero({
                       {b.label}
                     </Link>
                   ) : (
-                    <span className="text-slate-900 font-semibold">
-                      {b.label}
-                    </span>
+                    <span className="text-slate-900 font-semibold">{b.label}</span>
                   )}
                 </span>
               ))}
             </nav>
           )}
+
+          <div className="mt-6 text-xs text-slate-500">
+            Built by <a href="https://www.rashin-web-dev.ir" className="text-[#BF953F] hover:underline font-medium">Rashin Web Dev</a>
+          </div>
         </motion.div>
       </div>
     </section>

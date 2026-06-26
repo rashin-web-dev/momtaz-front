@@ -1,0 +1,30 @@
+[
+  {
+    "id": "1",
+    "main_img": "https://res.cloudinary.com/dbdq78gdj/image/upload/q_auto/f_auto/v1780981096/towfiqu-barbhuiya-5u6bz2tYhX8-unsplash_i1tvb7.jpg",
+    "register_date": "2026-06-08T20:30:00.000Z",
+    "is_active": true,
+    "media_type_id": "2"
+  },
+  {
+    "id": "2",
+    "main_img": "https://res.cloudinary.com/dbdq78gdj/image/upload/q_auto/f_auto/v1780981093/istockphoto-696445496-1024x1024_jx2fao.jpg",
+    "register_date": "2026-06-08T20:30:00.000Z",
+    "is_active": true,
+    "media_type_id": "2"
+  },
+  {
+    "id": "3",
+    "main_img": "https://res.cloudinary.com/dbdq78gdj/image/upload/q_auto/f_auto/v1780981093/istockphoto-2264298207-1024x1024_zpb96q.jpg",
+    "register_date": "2026-06-08T20:30:00.000Z",
+    "is_active": true,
+    "media_type_id": "2"
+  },
+  {
+    "id": "4",
+    "main_img": "https://res.cloudinary.com/dbdq78gdj/image/upload/q_auto/f_auto/v1780981093/istockphoto-1068017280-1024x1024_sszeva.jpg",
+    "register_date": "2026-06-08T20:30:00.000Z",
+    "is_active": true,
+    "media_type_id": "2"
+  }
+]

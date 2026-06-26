@@ -1,0 +1,252 @@
+[
+  {
+    "id": "2",
+    "placement": false,
+    "cost": 0,
+    "price_paid": 0,
+    "remaining_cost": 0,
+    "score_active": true,
+    "term_id": "2",
+    "user_id": "14"
+  },
+  {
+    "id": "3",
+    "placement": false,
+    "cost": 0,
+    "price_paid": 0,
+    "remaining_cost": 0,
+    "score_active": true,
+    "term_id": "3",
+    "user_id": "15"
+  },
+  {
+    "id": "4",
+    "placement": false,
+    "cost": 0,
+    "price_paid": 0,
+    "remaining_cost": 0,
+    "score_active": true,
+    "term_id": "4",
+    "user_id": "16"
+  },
+  {
+    "id": "5",
+    "placement": false,
+    "cost": 0,
+    "price_paid": 0,
+    "remaining_cost": 0,
+    "score_active": true,
+    "term_id": "5",
+    "user_id": "17"
+  },
+  {
+    "id": "6",
+    "placement": false,
+    "cost": 0,
+    "price_paid": 0,
+    "remaining_cost": 0,
+    "score_active": true,
+    "term_id": "6",
+    "user_id": "18"
+  },
+  {
+    "id": "7",
+    "placement": false,
+    "cost": 0,
+    "price_paid": 0,
+    "remaining_cost": 0,
+    "score_active": true,
+    "term_id": "7",
+    "user_id": "19"
+  },
+  {
+    "id": "8",
+    "placement": false,
+    "cost": 0,
+    "price_paid": 0,
+    "remaining_cost": 0,
+    "score_active": true,
+    "term_id": "8",
+    "user_id": "20"
+  },
+  {
+    "id": "9",
+    "placement": false,
+    "cost": 0,
+    "price_paid": 0,
+    "remaining_cost": 0,
+    "score_active": true,
+    "term_id": "9",
+    "user_id": "21"
+  },
+  {
+    "id": "10",
+    "placement": false,
+    "cost": 0,
+    "price_paid": 0,
+    "remaining_cost": 0,
+    "score_active": true,
+    "term_id": "2",
+    "user_id": "22"
+  },
+  {
+    "id": "11",
+    "placement": false,
+    "cost": 0,
+    "price_paid": 0,
+    "remaining_cost": 0,
+    "score_active": true,
+    "term_id": "3",
+    "user_id": "23"
+  },
+  {
+    "id": "12",
+    "placement": false,
+    "cost": 0,
+    "price_paid": 0,
+    "remaining_cost": 0,
+    "score_active": true,
+    "term_id": "4",
+    "user_id": "24"
+  },
+  {
+    "id": "13",
+    "placement": false,
+    "cost": 0,
+    "price_paid": 0,
+    "remaining_cost": 0,
+    "score_active": true,
+    "term_id": "5",
+    "user_id": "25"
+  },
+  {
+    "id": "14",
+    "placement": false,
+    "cost": 0,
+    "price_paid": 0,
+    "remaining_cost": 0,
+    "score_active": true,
+    "term_id": "6",
+    "user_id": "26"
+  },
+  {
+    "id": "15",
+    "placement": false,
+    "cost": 0,
+    "price_paid": 0,
+    "remaining_cost": 0,
+    "score_active": true,
+    "term_id": "7",
+    "user_id": "27"
+  },
+  {
+    "id": "16",
+    "placement": false,
+    "cost": 0,
+    "price_paid": 0,
+    "remaining_cost": 0,
+    "score_active": true,
+    "term_id": "8",
+    "user_id": "28"
+  },
+  {
+    "id": "17",
+    "placement": false,
+    "cost": 0,
+    "price_paid": 0,
+    "remaining_cost": 0,
+    "score_active": true,
+    "term_id": "9",
+    "user_id": "29"
+  },
+  {
+    "id": "18",
+    "placement": false,
+    "cost": 0,
+    "price_paid": 0,
+    "remaining_cost": 0,
+    "score_active": true,
+    "term_id": "2",
+    "user_id": "30"
+  },
+  {
+    "id": "19",
+    "placement": false,
+    "cost": 0,
+    "price_paid": 0,
+    "remaining_cost": 0,
+    "score_active": true,
+    "term_id": "3",
+    "user_id": "31"
+  },
+  {
+    "id": "20",
+    "placement": false,
+    "cost": 0,
+    "price_paid": 0,
+    "remaining_cost": 0,
+    "score_active": true,
+    "term_id": "4",
+    "user_id": "32"
+  },
+  {
+    "id": "21",
+    "placement": false,
+    "cost": 0,
+    "price_paid": 0,
+    "remaining_cost": 0,
+    "score_active": true,
+    "term_id": "5",
+    "user_id": "33"
+  },
+  {
+    "id": "22",
+    "placement": false,
+    "cost": 0,
+    "price_paid": 0,
+    "remaining_cost": 0,
+    "score_active": true,
+    "term_id": "6",
+    "user_id": "34"
+  },
+  {
+    "id": "23",
+    "placement": false,
+    "cost": 0,
+    "price_paid": 0,
+    "remaining_cost": 0,
+    "score_active": true,
+    "term_id": "7",
+    "user_id": "35"
+  },
+  {
+    "id": "24",
+    "placement": false,
+    "cost": 0,
+    "price_paid": 0,
+    "remaining_cost": 0,
+    "score_active": true,
+    "term_id": "8",
+    "user_id": "36"
+  },
+  {
+    "id": "25",
+    "placement": false,
+    "cost": 0,
+    "price_paid": 0,
+    "remaining_cost": 0,
+    "score_active": true,
+    "term_id": "9",
+    "user_id": "37"
+  },
+  {
+    "id": "26",
+    "placement": false,
+    "cost": 0,
+    "price_paid": 0,
+    "remaining_cost": 0,
+    "score_active": true,
+    "term_id": "2",
+    "user_id": "38"
+  }
+]

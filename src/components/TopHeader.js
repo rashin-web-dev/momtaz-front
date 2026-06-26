@@ -1,14 +1,14 @@
 'use client'
 import React from 'react'
 import { PiPhoneCallDuotone } from "react-icons/pi"
-import { useGetBranchQuery } from '../redux/services/education/educationAPI'
 import { BsWhatsapp } from "react-icons/bs"
 import { RiInstagramFill } from "react-icons/ri"
 import { FaTelegramPlane } from "react-icons/fa"
 import Link from "next/link"
+import { getBranchData } from "../lib/data"
 
 const TopHeader = () => {
-  const { data } = useGetBranchQuery()
+  const data = getBranchData()
 
   return (
     <div className="w-full z-[99] fixed top-0">
@@ -28,7 +28,7 @@ const TopHeader = () => {
             )}
           </Link>
 
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-3">
             {[
               {
                 href: "https://instagram.com/momtaz_language_school?igshid=YmMyMTA2M2Y=",
@@ -57,6 +57,9 @@ const TopHeader = () => {
                 <Icon size={13} />
               </a>
             ))}
+            <span className="text-xs text-slate-500 ml-1">
+              Built by <a href="https://www.rashin-web-dev.ir" className="text-[#D4AF37] hover:underline">Rashin Web Dev</a>
+            </span>
           </div>
         </div>
       </div>
