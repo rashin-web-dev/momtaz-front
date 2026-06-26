@@ -314,6 +314,10 @@ function Branch() {
               </motion.div>
             ))}
           </div>
+
+          <div className="mt-12 text-center text-xs text-slate-500">
+            Built by <a href="https://www.rashin-web-dev.ir" className="text-[#BF953F] hover:underline font-medium">Rashin Web Dev</a>
+          </div>
         </div>
       </section>
 

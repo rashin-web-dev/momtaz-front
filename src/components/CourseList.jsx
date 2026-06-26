@@ -1,5 +1,5 @@
 'use client'
-import { useGetCourseQuery } from "../redux/services/course/courseAPI"
+import { getCourses } from "../lib/data"
 import CourseCard from "./courses/CourseCard"
 import { CircularProgress, Alert } from "@mui/material"
 import { motion } from "framer-motion"
@@ -7,31 +7,7 @@ import { FaArrowRight } from "react-icons/fa"
 import Link from "next/link"
 
 function CourseList() {
-  const { data: coursesData, isLoading, isError } = useGetCourseQuery()
-
-  if (isLoading) {
-    return (
-      <section className="w-full py-16">
-        <div className="container-x">
-          <div className="flex justify-center items-center py-20">
-            <CircularProgress sx={{ color: "#0F172A" }} />
-          </div>
-        </div>
-      </section>
-    )
-  }
-
-  if (isError) {
-    return (
-      <section className="w-full py-16">
-        <div className="container-x">
-          <Alert severity="error" className="!rounded-xl">
-            Failed to load courses. Please try again later.
-          </Alert>
-        </div>
-      </section>
-    )
-  }
+  const coursesData = getCourses()
 
   if (!coursesData || (Array.isArray(coursesData) && coursesData.length === 0)) {
     return (

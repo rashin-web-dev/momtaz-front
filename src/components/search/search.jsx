@@ -1,13 +1,13 @@
 'use client'
 import React, { useEffect, useRef, useState, useContext } from "react"
-import { useGetCourseQuery } from "../../redux/services/course/courseAPI"
+import { getCourses } from "../../lib/data"
 import { useRouter } from 'next/navigation'
 import Swal from 'sweetalert2'
 import { SearchContext } from "../SearchContext"
 
 function Search() {
   const { searchTerm, setSearchTerm } = useContext(SearchContext)
-  const { data: courses } = useGetCourseQuery()
+  const courses = getCourses()
   const router = useRouter()
   const [value, setValue] = useState("")
 

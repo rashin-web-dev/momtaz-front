@@ -1,6 +1,6 @@
 'use client'
 import React, { use } from "react"
-import { useGetTeacherQuery } from "../../../src/redux/services/teacher/teacherAPI"
+import { getTeachers } from "../../../src/lib/data"
 import { motion } from "framer-motion"
 import Link from "next/link"
 import { FaArrowRight, FaStar, FaMapMarkerAlt, FaCheck } from "react-icons/fa"
@@ -63,7 +63,7 @@ function TeacherDetail({ params }) {
     }
   }
 
-  const { data } = useGetTeacherQuery()
+  const data = getTeachers()
   const slug = use(params).slug
   const teacher = data?.find((teacher) => teacher.slug === slug)
 
@@ -307,22 +307,27 @@ function TeacherDetail({ params }) {
                     )}
                   </div>
 
-                  {/* Back Link */}
-                  <div className="mt-10 pt-6 border-t border-slate-100">
-                    <Link
-                      href="/courses"
-                      className="inline-flex items-center gap-2 text-sm font-bold text-slate-900 hover:text-[#BF953F] transition-colors group"
-                    >
-                      <BiSolidLeftArrow className="transition-transform duration-300 group-hover:-translate-x-1" />
-                      Back to All Teachers
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
+{/* Back Link */}
+                   <div className="mt-10 pt-6 border-t border-slate-100">
+                     <Link
+                       href="/courses"
+                       className="inline-flex items-center gap-2 text-sm font-bold text-slate-900 hover:text-[#BF953F] transition-colors group"
+                     >
+                       <BiSolidLeftArrow className="transition-transform duration-300 group-hover:-translate-x-1" />
+                       Back to All Teachers
+                     </Link>
+                   </div>
+
+                   {/* Brand attribution */}
+                   <div className="mt-6 text-center text-xs text-slate-500">
+                     Built by <a href="https://www.rashin-web-dev.ir" className="text-[#BF953F] hover:underline font-medium">Rashin Web Dev</a> • Full-Stack Product & MVP Development
+                   </div>
+                 </div>
+               </div>
+             </motion.div>
+           </div>
+         </div>
+       </section>
 
       {/* CTA Section */}
       <section dir="ltr" className="relative w-full py-16 lg:py-20 bg-[#FAF7F0]">

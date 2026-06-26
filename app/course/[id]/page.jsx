@@ -1,5 +1,5 @@
 'use client'
-import React, { useEffect, useState, use } from "react"
+import React, { useEffect, useState, use, useMemo } from "react"
 import { motion } from "framer-motion"
 import Link from "next/link"
 import {
@@ -14,7 +14,7 @@ import {
   FaCalendarAlt,
   FaArrowRight,
 } from "react-icons/fa"
-import { useGetCourseQuery } from "../../../src/redux/services/course/courseAPI"
+import { getCourses } from "../../../src/lib/data"
 import TopHeader from '../../../src/components/TopHeader'
 import BaseHeader from '../../../src/components/BaseHeader'
 import Footer from '../../../src/components/Footer'
@@ -23,22 +23,20 @@ import CTABanner from '../../../src/components/CTABanner'
 function CourseDetail({ params }) {
   const [currentTime, setCurrentTime] = useState(new Date().getTime())
   const [course, setCourse] = useState(null)
-  const { data } = useGetCourseQuery()
+  const courses = useMemo(() => getCourses(), [])
   const id = use(params).id
   const activeIndex = Math.floor(
     (currentTime / 2000) % (course?.book?.length || 1)
   )
 
   useEffect(() => {
-    if (data) {
-      const current_course = data?.find((c) => c.id === Number(id))
-      setCourse(current_course)
-    }
+    const current_course = courses?.find((c) => c.id === id || c.id === Number(id))
+    setCourse(current_course)
     const interval = setInterval(() => {
       setCurrentTime(new Date().getTime())
     }, 2000)
     return () => clearInterval(interval)
-  }, [data, id])
+  }, [courses, id])
 
   const levelLabel = () => {
     if (course?.level === "child") return "Kids"
@@ -343,6 +341,3 @@ function CourseDetail({ params }) {
 }
 
 export default CourseDetail
-
-export const dynamic = 'force-dynamic'
-export const ssr = false

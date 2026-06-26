@@ -1,4 +1,4 @@
-/** @type {import('next').NextConfig} */
+/** @type {import('next').NextConfig } */
 const nextConfig = {
   reactStrictMode: true,
 
@@ -6,7 +6,22 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "momtaz-front.latifyrashin.workers.dev/",
+        hostname: "momtaz.onrender.com",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "www.momtaz-academy.ir",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "momtaz-front.latifyrashin.workers.dev",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "res.cloudinary.com",
         pathname: "/**",
       },
     ],

@@ -48,11 +48,32 @@ function Index() {
     },
   }
 
+  const softwareSchema = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Momtaz Language Academy",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "category": "Language Education",
+    },
+    "creator": {
+      "@type": "Person",
+      "name": "Rashin Latify",
+      "url": "https://www.rashin-web-dev.ir"
+    }
+  }
+
   return (
     <div dir="ltr" className="bg-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schoolSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
       />
       {/* Hero */}
       <Gallery />

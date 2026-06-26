@@ -1,0 +1,22 @@
+[
+  {
+    "id": 101,
+    "name": "Sarah",
+    "family": "Mohammadi",
+    "branch": 1,
+    "is_active": true,
+    "main_img": "/media/teachers/teacher1.jpg",
+    "mobile_number": "+989123456789",
+    "password": "pbkdf2_sha256$..."
+  },
+  {
+    "id": 102,
+    "name": "Ahmad",
+    "family": "Karimi",
+    "branch": 2,
+    "is_active": true,
+    "main_img": "/media/teachers/teacher2.jpg",
+    "mobile_number": "+49123456789",
+    "password": "pbkdf2_sha256$..."
+  }
+]
