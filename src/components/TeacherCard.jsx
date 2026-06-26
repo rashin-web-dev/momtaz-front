@@ -32,6 +32,7 @@ const TeacherCard = ({ teacher }) => {
   const fullName = `${teacher?.user?.name ?? ""} ${teacher?.user?.family ?? ""}`.trim()
   const levels = Array.isArray(teacher?.level) ? teacher.level : []
   const branchName = branch(teacher?.user?.branch)
+  const initials = `${teacher?.user?.name?.[0] ?? ""}${teacher?.user?.family?.[0] ?? ""}`.trim().toUpperCase()
 
   return (
     <motion.div
@@ -51,7 +52,11 @@ const TeacherCard = ({ teacher }) => {
               />
             ) : (
               <div className="absolute inset-0 flex items-center justify-center text-slate-400">
-                No photo
+                {initials ? (
+                  <span className="text-3xl font-extrabold text-slate-500">{initials}</span>
+                ) : (
+                  <span>No photo</span>
+                )}
               </div>
             )}
             {/* Soft bottom gradient */}

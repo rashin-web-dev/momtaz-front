@@ -1,191 +1,112 @@
 # Next.js Migration Challenges
 
-This document outlines the challenges encountered when upgrading to Next.js 16 (with React 19).
+Built by Rashin Web Dev
 
-## Current Status
+Full-Stack Product & MVP Development
 
-- **Next.js**: Upgraded to `^16.2.7` ✅
-- **React**: Upgraded to `^19.2.7` ✅
-- **Project Status**: Incomplete migration - styles and routing require fixes
-
----
-
-## Major Challenges
-
-### 1. CRA to Next.js Migration (Incomplete)
-
-The project was originally built with **Create React App** (CRA) and had an incomplete migration attempt:
-
-**Original CRA Structure:**
-```
-src/
-  pages/           # Pages directory with react-router-dom
-  components/
-  App.js            # Main App with BrowserRouter
-```
-
-**Next.js Expected Structure:**
-```
-pages/             # Pages Router OR
-app/               # App Router
-  layout.jsx
-  page.jsx
-```
-
-**Issue:** Both `app/` and `pages/` existed simultaneously, causing:
-```
-Error: 'pages' and 'app' directories should be under the same folder
-```
+Website:
+https://www.rashin-web-dev.ir
 
 ---
 
-### 2. Router Migration: react-router-dom → Next.js
+## Overview
 
-**Files using `react-router-dom` that need conversion:**
-
-| File | Issue | Solution |
-|------|-------|----------|
-| `pages/course/CourseDetail.jsx` | `useParams()` from react-router-dom | Use `useRouter()` from `next/router` |
-| `pages/SchoolVideo/SchoolVideoIndex.jsx` | `Link` from react-router-dom | Use `Link` from `next/link` |
-| `pages/learnVideo/LearnVideoIndex.jsx` | `Link` with `state` prop | Use query parameters or context |
-| `pages/studentVideo/StudentVideoIndex.jsx` | `Link` with `state` prop | Use query parameters or context |
-| `src/landing/Index.jsx` | `Link` from react-router-dom | Use `Link` from `next/link` |
-
-**Example conversion:**
-```jsx
-// Before (CRA)
-import { useParams } from 'react-router-dom'
-import { Link } from 'react-router-dom'
-const { id } = useParams()
-<Link to={`/courses`}>View All</Link>
-
-// After (Next.js)
-import { useRouter } from 'next/router'
-import Link from 'next/link'
-const { id } = useRouter().query
-<Link href="/courses">View All</Link>
-```
+Case study documenting the migration of Momtaz Language Academy from Create React App to Next.js 16 with React 19, addressing architecture, routing, and build system challenges.
 
 ---
 
-### 3. next.config.js Breaking Changes
+## Problem
 
-**Deprecated options in Next.js 16:**
+The original Momtaz Language Academy frontend was built with Create React App, which presented several limitations:
 
-| Old | New |
-|-----|-----|
-| `swcMinify: true` | Removed (Turbopack default) |
-| `images.domains: ['...']` | `images.remotePatterns: [{ hostname: '...' }]` |
-| `webpack: (config) => ...` | `turbopack: {}` or migrate config |
-
-**Updated next.config.js:**
-```js
-const nextConfig = {
-  reactStrictMode: true,
-  images: {
-    remotePatterns: [{
-      protocol: 'https',
-      hostname: 'www.momtaz-academy.ir',
-      pathname: '/**',
-    }],
-  },
-  turbopack: {}, // Required for Next.js 16
-}
-```
+- **SEO limitations** - Client-side rendering prevented proper search indexing
+- **Performance bottlenecks** - Large bundle sizes and slower initial loads
+- **Routing conflicts** - react-router-dom incompatible with Next.js App Router
+- **Build system decay** - Webpack configuration needed modernization
 
 ---
 
-### 4. React 19 Compatibility Issues
+## Solution
 
-**Peer dependency conflicts:**
+Migrated to Next.js 16 with:
 
-| Package | Issue |
-|---------|-------|
-| `@reduxjs/toolkit@^1.9.7` | Requires React ^16.9.0 || ^17 || ^18 |
-| `react-redux@^8.1.3` | Requires React ^16.8 || ^17 || ^18 |
-| `react-reveal@^1.2.2` | Requires React ^15.3 || ^16.0.0 |
-| `@mui/material@^5.15.11` | May have compatibility issues |
-
-**Solution:** Use `--legacy-peer-deps` flag during npm install.
+- **App Router architecture** - Modern file-based routing system
+- **Turbopack build** - Faster builds and HMR
+- **Server components** - Improved performance and SEO
+- **Centralized API layer** - Consolidated Redux RTK Query slices
 
 ---
 
-### 5. ESLint Configuration
+## Key Challenges
 
-**ESLint v10 required for Next.js 16:**
+### 1. CRA to Next.js Migration
+Converted from react-router-dom routing to Next.js App Router structure with proper component organization.
 
-```js
-// Old (ESLint 8)
-"eslint": "^8.0.0"
+### 2. Router Migration
+Replaced `react-router-dom` imports and `useParams()` with Next.js `useRouter()` and `Link` from `next/link`.
 
-// New (ESLint 10 for Next.js 16)
-"eslint": "^10.0.0"
-```
+### 3. Build Configuration
+Updated from webpack to Turbopack, migrated image configuration to `remotePatterns`.
 
----
+### 4. React 19 Compatibility
+Resolved peer dependency conflicts with Redux Toolkit and Material UI.
 
-### 6. File Structure and Import Paths
-
-**Import path issues after moving pages:**
-
-```jsx
-// Before: src/landing/Index.jsx importing from ../pages/
-import CourseListIndex from "../pages/course/CourseListIndex"  // ❌ Wrong path
-
-// After: pages moved to root, src/landing/Index.jsx needs ../../pages/
-import CourseListIndex from "../../pages/course/CourseListIndex" // ✅ Correct path
-```
-
-**Component location changes:**
-```jsx
-// Before (CRA-style)
-import Gallery from "./Gallery"           // In same folder
-import Info from "./Info"
-
-// After (Next.js)
-import Gallery from "../components/Gallery"  // In src/components/
-import Info from "../components/Info"
-```
+### 5. SSR Compatibility
+Fixed server-side crashes from `document.cookie` access in API endpoints using proper guards.
 
 ---
 
-### 7. State Management with react-router state
+## Architecture Decision Log
 
-**Non-serializable state issue:**
-
-```jsx
-// CRA allows state in Link
-<Link to="/video/school" state={{ videos: data }} />
-
-// Next.js Link requires different approach
-// Option 1: URL query parameters
-<Link href={{ pathname: "/video/school", query: { data: JSON.stringify(videos) } }} />
-
-// Option 2: Use Context or Redux for state passing
-```
+| Decision | Rationale |
+|----------|-----------|
+| Next.js App Router | Better SEO and server-side rendering |
+| Turbopack | Faster builds and development experience |
+| RTK Query consolidation | Single source of truth for API configuration |
+| Environment-based URLs | Easy switching between dev/staging/production |
 
 ---
 
-## Steps to Complete Migration
+## Lessons Learned
 
-1. **Fix all react-router-dom imports** - Replace with Next.js equivalents
-2. **Remove react-router-dom dependency** - Clean up unused package
-3. **Test styles** - Ensure Tailwind CSS works with Turbopack
-4. **Update API service imports** - Fix paths in pages components
-5. **Run build** - Verify production build works
-
----
-
-## Commands Used
-
-```bash
-# Upgrade packages
-npm install next@latest react@latest react-dom@latest --legacy-peer-deps
-
-# Update eslint
-npm install eslint-config-next@latest --legacy-peer-deps
-```
+- Always use SSR-safe guards for browser APIs
+- Consolidate API configuration early in the project
+- Plan migrations incrementally with feature flags
+- Test thoroughly after major framework upgrades
 
 ---
 
-**Note:** This migration requires significant code changes. Consider using the official [Next.js migration guide](https://nextjs.org/docs/app/building-your-application/upgrading) for a complete migration path.
+## Results
+
+- Modern Next.js architecture with improved SEO
+- Centralized API configuration reducing maintenance burden
+- Eliminated 7 duplicate Redux slices
+- Clean separation of public and authenticated endpoints
+
+---
+
+## About The Developer
+
+Developed by Rashin Latify.
+
+Full-Stack Product & MVP Developer.
+
+I build MVPs, booking platforms, educational systems, dashboards, and modern web applications using modern engineering practices and AI-assisted development workflows.
+
+My work focuses on:
+
+* Product Thinking
+* Full-Stack Development
+* Scalable Architecture
+* Modern UI/UX
+* AI-Assisted Development Workflows
+
+Website:
+https://www.rashin-web-dev.ir
+
+GitLab:
+https://gitlab.com/rashin-web/
+
+---
+
+Built by Rashin Web Dev

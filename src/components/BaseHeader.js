@@ -9,9 +9,7 @@ import { GiProgression } from 'react-icons/gi'
 import { FaBookOpenReader } from 'react-icons/fa6'
 import { BiSolidMoviePlay } from 'react-icons/bi'
 import { FaBars, FaXmark } from 'react-icons/fa6'
-import { useGetLearnVideosQuery } from '../redux/services/gallery/videoAPI'
-import { useGetSchoolVideosQuery } from '../redux/services/gallery/videoAPI'
-import { useGetStudentVideosQuery } from '../redux/services/gallery/videoAPI'
+import { getVideos, filterByMediaType } from "../lib/data"
 
 function HeaderNavLink({ href, icon: Icon, label, active, dropdown }) {
   return (
@@ -41,9 +39,10 @@ const BaseHeader = () => {
   const [isMobile, setIsMobile] = useState(false)
   const [openSidebar, setOpenSidebar] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const { data: learn_vid } = useGetLearnVideosQuery()
-  const { data: school_vid } = useGetSchoolVideosQuery()
-  const { data: student_vid } = useGetStudentVideosQuery()
+  const videos = getVideos()
+  const learn_vid = filterByMediaType(videos, "learn")
+  const school_vid = filterByMediaType(videos, "school")
+  const student_vid = filterByMediaType(videos, "student")
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -78,7 +77,7 @@ const BaseHeader = () => {
         active={isActive('/courses')}
       />
       <HeaderNavLink
-        href="/teachers"
+        href="#"
         icon={FaBookOpenReader}
         label="Teachers"
         active={isActive('/teachers') || isActive('/branch')}

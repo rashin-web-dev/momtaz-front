@@ -78,15 +78,19 @@ function Info() {
               Enjoy the journey.
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/about" className="btn-primary">
-                Discover More
-                <FaArrowRight size={14} />
-              </Link>
-              <Link href="/contact" className="btn-ghost">
-                Talk to Us
-              </Link>
-            </div>
+<div className="mt-8 flex flex-wrap gap-3">
+                <Link href="/about" className="btn-primary">
+                  Discover More
+                  <FaArrowRight size={14} />
+                </Link>
+                <Link href="/contact" className="btn-ghost">
+                  Talk to Us
+                </Link>
+              </div>
+
+              <div className="mt-4 text-xs text-slate-500">
+                Built by <a href="https://www.rashin-web-dev.ir" className="text-[#BF953F] hover:underline font-medium">Rashin Web Dev</a> • Full-Stack Product & MVP Development
+              </div>
           </motion.div>
 
           {/* RIGHT: Features grid */}

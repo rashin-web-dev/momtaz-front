@@ -1,6 +1,5 @@
 'use client'
 import React, { memo } from 'react'
-import { useGetBranchQuery } from '../redux/services/education/educationAPI'
 import {
   FaMapMarkerAlt,
   FaPhone,
@@ -12,9 +11,10 @@ import { FaTelegramPlane } from "react-icons/fa"
 import { BsWhatsapp } from "react-icons/bs"
 import { HiOutlineSparkles } from "react-icons/hi2"
 import Link from "next/link"
+import { getBranchData } from "../lib/data"
 
 const Footer = memo(() => {
-  const { data } = useGetBranchQuery()
+  const data = getBranchData()
 
   return (
     <footer
@@ -60,29 +60,36 @@ const Footer = memo(() => {
 
         {/* Footer columns */}
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
-          {/* Brand */}
-          <div className="col-span-2 lg:col-span-4">
-            <div className="flex items-center gap-3">
-              <img
-                className="h-12 w-12 rounded-xl bg-white/5 p-1.5 border border-white/10"
-                src="../../media/logo/light_logo.png"
-                alt="Momtaz Academy"
-              />
-              <div>
-                <div className="text-white font-extrabold text-lg leading-none">
-                  Momtaz Academy
-                </div>
-                <div className="text-[11px] text-slate-400 mt-1 tracking-wider uppercase">
-                  International Language School
-                </div>
-              </div>
-            </div>
-            <p className="mt-5 text-sm text-slate-400 leading-relaxed max-w-sm">
-              Momtaz Academy delivers professional language education with
-              certified instructors, modern facilities, and a supportive
-              international community.
-            </p>
-            <div className="mt-6 flex gap-2">
+{/* Brand */}
+           <div className="col-span-2 lg:col-span-4">
+             <div className="flex items-center gap-3">
+               <Link href="/" className="flex items-center gap-2.5">
+                 <div className="h-10 w-10 sm:h-12 sm:w-12 relative">
+                   <img
+                     className="drop-shadow-lg cursor-pointer h-full w-auto"
+                     src="/media/logo/light_logo.png"
+                     alt="Momtaz Language Academy"
+                   />
+                 </div>
+                 <div>
+                   <div className="text-white font-extrabold text-lg leading-none">
+                     Momtaz Academy
+                   </div>
+                   <div className="text-[11px] text-slate-400 mt-1 tracking-wider uppercase">
+                     International Language School
+                   </div>
+                 </div>
+               </Link>
+             </div>
+             <p className="mt-5 text-sm text-slate-400 leading-relaxed max-w-sm">
+               Momtaz Academy delivers professional language education with
+               certified instructors, modern facilities, and a supportive
+               international community.
+             </p>
+             <div className="mt-2 text-xs text-slate-500">
+               Built by <a href="https://www.rashin-web-dev.ir" className="text-[#D4AF37] hover:underline">Rashin Web Dev</a>
+             </div>
+             <div className="mt-6 flex gap-2">
               {[
                 {
                   icon: RiInstagramFill,

@@ -1,0 +1,57 @@
+[
+  {
+    "id": 2,
+    "teacher_id": "4",
+    "language_id": "1"
+  },
+  {
+    "id": 3,
+    "teacher_id": "5",
+    "language_id": "2"
+  },
+  {
+    "id": 5,
+    "teacher_id": "7",
+    "language_id": "4"
+  },
+  {
+    "id": 9,
+    "teacher_id": "11",
+    "language_id": "4"
+  },
+  {
+    "id": 12,
+    "teacher_id": "2",
+    "language_id": "3"
+  },
+  {
+    "id": 13,
+    "teacher_id": "9",
+    "language_id": "1"
+  },
+  {
+    "id": 14,
+    "teacher_id": "6",
+    "language_id": "2"
+  },
+  {
+    "id": 15,
+    "teacher_id": "8",
+    "language_id": "4"
+  },
+  {
+    "id": 16,
+    "teacher_id": "10",
+    "language_id": "1"
+  },
+  {
+    "id": 17,
+    "teacher_id": "12",
+    "language_id": "3"
+  },
+  {
+    "id": 18,
+    "teacher_id": "13",
+    "language_id": "1"
+  }
+]

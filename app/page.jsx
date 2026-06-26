@@ -1,4 +1,3 @@
-'use client'
 import Index from '../src/landing/Index'
 import TopHeader from '../src/components/TopHeader'
 import BaseHeader from '../src/components/BaseHeader'
