@@ -1,0 +1,28 @@
+[
+  {
+    "id": "2",
+    "branch_name": "Amsterdam Campu",
+    "branch_address": "Amsterdam Campus Damrak 120, 1012 JS Amsterdam, Netherlands",
+    "branch_manager": "rashin",
+    "branch_img": null,
+    "manager_mobile": "05674534456",
+    "register_date": "2026-06-08T20:30:00.000Z",
+    "publish_date": "2026-06-08T20:30:00.000Z",
+    "update_date": "2026-06-08T20:30:00.000Z",
+    "is_active": true,
+    "slug": "Amsterdam"
+  },
+  {
+    "id": "1",
+    "branch_name": "Berlin Center",
+    "branch_address": "Alexanderplatz 1",
+    "branch_manager": "John Smith",
+    "branch_img": null,
+    "manager_mobile": "05674537654",
+    "register_date": "2026-06-08T20:30:00.000Z",
+    "publish_date": "2026-06-08T20:30:00.000Z",
+    "update_date": "2026-06-09T20:30:00.000Z",
+    "is_active": true,
+    "slug": null
+  }
+]

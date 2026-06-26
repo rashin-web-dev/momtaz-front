@@ -1,0 +1,22 @@
+[
+  {
+    "id": "1",
+    "language_name": "English",
+    "slug": null
+  },
+  {
+    "id": "2",
+    "language_name": "German",
+    "slug": "german"
+  },
+  {
+    "id": "3",
+    "language_name": "French",
+    "slug": "french"
+  },
+  {
+    "id": "4",
+    "language_name": "Spanish",
+    "slug": "spanish"
+  }
+]

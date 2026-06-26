@@ -26,6 +26,3 @@ export default function AboutPage() {
     </>
   )
 }
-
-export const dynamic = 'force-dynamic'
-export const ssr = false

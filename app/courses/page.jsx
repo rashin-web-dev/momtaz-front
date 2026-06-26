@@ -1,4 +1,3 @@
-'use client'
 import CourseList from '../../src/components/CourseList'
 import TopHeader from '../../src/components/TopHeader'
 import BaseHeader from '../../src/components/BaseHeader'
@@ -24,6 +23,3 @@ export default function CoursesPage() {
     </>
   )
 }
-
-export const dynamic = 'force-dynamic'
-export const ssr = false

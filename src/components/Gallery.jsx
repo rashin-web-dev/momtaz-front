@@ -14,11 +14,11 @@ import {
   HiOutlineAcademicCap,
 } from "react-icons/hi2";
 import Link from "next/link";
-import { useGetPictureQuery } from "../redux/services/gallery/galleryAPI";
+import { filterByMediaType, getPictures } from "../lib/data";
 import LoadingScreen from "../LoadingScreen";
 
 const Gallery = () => {
-  const { data: DesktopGallery, isLoading } = useGetPictureQuery();
+  const DesktopGallery = filterByMediaType(getPictures(), "header");
   const [mounted, setMounted] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
 
@@ -46,7 +46,6 @@ const Gallery = () => {
 
   return (
     <>
-      <LoadingScreen show={isLoading} />
       <section
         dir="ltr"
         className="relative w-full overflow-hidden bg-gradient-to-br from-white via-[#FAF7F0] to-white pt-28 lg:pt-36 pb-20 lg:pb-28"
@@ -269,31 +268,38 @@ const Gallery = () => {
             </motion.div>
           </div>
 
-          {/* Bottom logos / languages strip */}
-          <div className="mt-20 lg:mt-28">
-            <p className="text-center text-xs uppercase tracking-[0.2em] text-slate-400 font-semibold">
-              Languages we teach
-            </p>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-slate-400">
-              {[
-                { name: "English", flag: "🇬🇧" },
-                { name: "German", flag: "🇩🇪" },
-                { name: "French", flag: "🇫🇷" },
-                { name: "Spanish", flag: "🇪🇸" },
-                { name: "Dutch", flag: "🇳🇱" },
-                { name: "Italian", flag: "🇮🇹" },
-              ].map((l) => (
-                <div
-                  key={l.name}
-                  className="flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors"
-                >
-                  <span className="text-xl">{l.flag}</span>
-                  <span>{l.name}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
+{/* Bottom logos / languages strip */}
+           <div className="mt-20 lg:mt-28">
+             <p className="text-center text-xs uppercase tracking-[0.2em] text-slate-400 font-semibold">
+               Languages we teach
+             </p>
+             <div className="mt-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-slate-400">
+               {[
+                 { name: "English", flag: "🇬🇧" },
+                 { name: "German", flag: "🇩🇪" },
+                 { name: "French", flag: "🇫🇷" },
+                 { name: "Spanish", flag: "🇪🇸" },
+                 { name: "Dutch", flag: "🇳🇱" },
+                 { name: "Italian", flag: "🇮🇹" },
+               ].map((l) => (
+                 <div
+                   key={l.name}
+                   className="flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors"
+                 >
+                   <span className="text-xl">{l.flag}</span>
+                   <span>{l.name}</span>
+                 </div>
+               ))}
+             </div>
+           </div>
+
+           {/* Brand attribution */}
+           <div className="mt-16 text-center text-xs text-slate-500">
+             Built by <a href="https://www.rashin-web-dev.ir" className="text-[#BF953F] hover:underline font-medium">Rashin Web Dev</a>
+             <span className="mx-2">•</span>
+             Full-Stack Product & MVP Development
+           </div>
+         </div>
       </section>
     </>
   );

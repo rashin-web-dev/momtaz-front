@@ -1,0 +1,98 @@
+[
+  {
+    "id": "2",
+    "course_name": "English A2",
+    "level": "Level 2",
+    "more_information": null,
+    "update_date": "2026-06-09T05:21:02.828Z",
+    "register_date": "2026-06-08T20:30:00.000Z",
+    "slug": "english-a2",
+    "is_active": true,
+    "students": "0",
+    "language_id": "1"
+  },
+  {
+    "id": "3",
+    "course_name": "German A1",
+    "level": "Level 3",
+    "more_information": null,
+    "update_date": "2026-06-09T05:21:04.280Z",
+    "register_date": "2026-06-08T20:30:00.000Z",
+    "slug": "german-a1",
+    "is_active": true,
+    "students": "0",
+    "language_id": "2"
+  },
+  {
+    "id": "4",
+    "course_name": "German A2",
+    "level": "Level 4",
+    "more_information": null,
+    "update_date": "2026-06-09T05:21:05.340Z",
+    "register_date": "2026-06-08T20:30:00.000Z",
+    "slug": "german-a2",
+    "is_active": true,
+    "students": "0",
+    "language_id": "2"
+  },
+  {
+    "id": "5",
+    "course_name": "French Beginner",
+    "level": "Level 5",
+    "more_information": null,
+    "update_date": "2026-06-09T05:21:06.924Z",
+    "register_date": "2026-06-08T20:30:00.000Z",
+    "slug": "french-beginner",
+    "is_active": true,
+    "students": "0",
+    "language_id": "3"
+  },
+  {
+    "id": "6",
+    "course_name": "French Intermediate",
+    "level": "Level 6",
+    "more_information": null,
+    "update_date": "2026-06-09T05:21:08.254Z",
+    "register_date": "2026-06-08T20:30:00.000Z",
+    "slug": "french-intermediate",
+    "is_active": true,
+    "students": "0",
+    "language_id": "3"
+  },
+  {
+    "id": "7",
+    "course_name": "Spanish A1",
+    "level": "Level 7",
+    "more_information": null,
+    "update_date": "2026-06-09T05:21:09.791Z",
+    "register_date": "2026-06-08T20:30:00.000Z",
+    "slug": "spanish-a1",
+    "is_active": true,
+    "students": "0",
+    "language_id": "4"
+  },
+  {
+    "id": "8",
+    "course_name": "Spanish Conversation",
+    "level": "Level 8",
+    "more_information": null,
+    "update_date": "2026-06-09T05:21:11.224Z",
+    "register_date": "2026-06-08T20:30:00.000Z",
+    "slug": "spanish-conversation",
+    "is_active": true,
+    "students": "0",
+    "language_id": "4"
+  },
+  {
+    "id": "1",
+    "course_name": "English A1",
+    "level": "Level 2",
+    "more_information": null,
+    "update_date": "2026-06-09T05:18:23.293Z",
+    "register_date": "2026-06-08T20:30:00.000Z",
+    "slug": "english-a1",
+    "is_active": true,
+    "students": null,
+    "language_id": "1"
+  }
+]

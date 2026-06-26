@@ -14,10 +14,10 @@ import TopHeader from '../../src/components/TopHeader'
 import BaseHeader from '../../src/components/BaseHeader'
 import Footer from '../../src/components/Footer'
 import PageHero from '../../src/components/PageHero'
-import { useGetBranchQuery } from '../../src/redux/services/education/educationAPI'
+import { getBranchData } from '../../src/lib/data'
 
 export default function ContactPage() {
-  const { data: branches } = useGetBranchQuery()
+  const branches = getBranchData()
 
   return (
     <>
@@ -258,6 +258,3 @@ export default function ContactPage() {
     </>
   )
 }
-
-export const dynamic = 'force-dynamic'
-export const ssr = false

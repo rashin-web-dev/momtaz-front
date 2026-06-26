@@ -1,0 +1,65 @@
+[
+  {
+    "id": "2",
+    "book_name": "English File Intermediate",
+    "term_number": "Term 2",
+    "book_img": "https://res.cloudinary.com/dbdq78gdj/image/upload/q_auto/f_auto/v1781066069/ef4inttb_hvchmm.jpg",
+    "book_detail": "Published by Oxford University Press, English File fourth edition has built on tried and trusted methodology and contain",
+    "slug": "english-file-intermediate",
+    "language_id": "1"
+  },
+  {
+    "id": "1",
+    "book_name": "English File Beginner",
+    "term_number": "Term 1",
+    "book_img": "https://res.cloudinary.com/dbdq78gdj/image/upload/q_auto/f_auto/v1781066299/Beginner_b02yvk.webp",
+    "book_detail": "ENGLISH FILE BEGINNER- Student Book with Digital Pack 4th Ed - Kel",
+    "slug": "english-file-beginner",
+    "language_id": "1"
+  },
+  {
+    "id": "4",
+    "book_name": "Menschen A2",
+    "term_number": "Term 4",
+    "book_img": "https://res.cloudinary.com/dbdq78gdj/image/upload/q_auto/f_auto/v1781066567/Menschen_ncb5du.jpg",
+    "book_detail": "Best nonfiction and history books of June 2026, as chosen by the Amazon Editors",
+    "slug": "menschen-a2",
+    "language_id": "2"
+  },
+  {
+    "id": "3",
+    "book_name": "Menschen A1",
+    "term_number": "Term 3",
+    "book_img": "https://res.cloudinary.com/dbdq78gdj/image/upload/q_auto/f_auto/v1781066892/Menschen-A1_vnlhqy.jpg",
+    "book_detail": "MENSCHEN A1.1 Kursb. AR (L.alum.): Evans,Sandra, Pude,Angela, Specht,Franz: 9783193619013: Amazon.com: Books‏",
+    "slug": "menschen-a1",
+    "language_id": "2"
+  },
+  {
+    "id": "6",
+    "book_name": "Alter Ego 2",
+    "term_number": "Term 6",
+    "book_img": "https://res.cloudinary.com/dbdq78gdj/image/upload/q_auto/f_auto/v1781067053/Alter-Ego-2_grollu.webp",
+    "book_detail": "Alter Ego 2 - Livre de l'élève (A2) (Grand format - Autre 2006), de V. Kizirian, Annie Berthet, Monique Waendendries, Bé",
+    "slug": "alter-ego-2",
+    "language_id": "3"
+  },
+  {
+    "id": "5",
+    "book_name": "Alter Ego 1",
+    "term_number": "Term 5",
+    "book_img": "https://res.cloudinary.com/dbdq78gdj/image/upload/q_auto/f_auto/v1781067181/Alter-Ego-1_pb3pwf.webp",
+    "book_detail": "Alter Ego A1 Plus PDF Resources | PDF | Cooking, Food & Wine‏",
+    "slug": "alter-ego-1",
+    "language_id": "3"
+  },
+  {
+    "id": "7",
+    "book_name": "Aula Internacional",
+    "term_number": "Term 7",
+    "book_img": "https://res.cloudinary.com/dbdq78gdj/image/upload/q_auto/f_auto/v1781067320/Aula-Internacional_lw32ki.jpg",
+    "book_detail": "Aula internacional plus - Klett World Languages Canada by Klett World Languages - Issuu‏",
+    "slug": "aula-internacional",
+    "language_id": "4"
+  }
+]

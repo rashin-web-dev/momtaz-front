@@ -83,43 +83,49 @@ function Testimonials() {
           </p>
         </motion.div>
 
-        {/* Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {testimonials.map((t, i) => (
-            <motion.div
-              key={t.name}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: i * 0.07 }}
-              className="card-premium card-premium-hover p-6 relative"
-            >
-              <FaQuoteLeft className="absolute top-5 right-5 text-slate-100 text-2xl" />
-              <div className="flex gap-0.5 mb-3">
-                {[...Array(t.rating)].map((_, j) => (
-                  <FaStar key={j} className="text-amber-400" size={14} />
-                ))}
-              </div>
-              <p className="text-[15px] text-slate-700 leading-relaxed">
-                &ldquo;{t.text}&rdquo;
-              </p>
-              <div className="mt-5 flex items-center gap-3 pt-4 border-t border-slate-100">
-                <div
-                  className={`h-10 w-10 rounded-full bg-gradient-to-br ${t.color} text-white flex items-center justify-center text-sm font-bold`}
-                >
-                  {t.avatar}
-                </div>
-                <div>
-                  <div className="text-sm font-semibold text-slate-900">
-                    {t.name}
-                  </div>
-                  <div className="text-xs text-slate-500">{t.role}</div>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
+{/* Grid */}
+         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+           {testimonials.map((t, i) => (
+             <motion.div
+               key={t.name}
+               initial={{ opacity: 0, y: 24 }}
+               whileInView={{ opacity: 1, y: 0 }}
+               viewport={{ once: true, amount: 0.2 }}
+               transition={{ duration: 0.5, delay: i * 0.07 }}
+               className="card-premium card-premium-hover p-6 relative"
+             >
+               <FaQuoteLeft className="absolute top-5 right-5 text-slate-100 text-2xl" />
+               <div className="flex gap-0.5 mb-3">
+                 {[...Array(t.rating)].map((_, j) => (
+                   <FaStar key={j} className="text-amber-400" size={14} />
+                 ))}
+               </div>
+               <p className="text-[15px] text-slate-700 leading-relaxed">
+                 &ldquo;{t.text}&rdquo;
+               </p>
+               <div className="mt-5 flex items-center gap-3 pt-4 border-t border-slate-100">
+                 <div
+                   className={`h-10 w-10 rounded-full bg-gradient-to-br ${t.color} text-white flex items-center justify-center text-sm font-bold`}
+                 >
+                   {t.avatar}
+                 </div>
+                 <div>
+                   <div className="text-sm font-semibold text-slate-900">
+                     {t.name}
+                   </div>
+                   <div className="text-xs text-slate-500">{t.role}</div>
+                 </div>
+               </div>
+             </motion.div>
+           ))}
+         </div>
+
+         <div className="mt-10 text-center text-xs text-slate-500">
+           Built by <a href="https://www.rashin-web-dev.ir" className="text-[#BF953F] hover:underline font-medium">Rashin Web Dev</a>
+           <span className="mx-2">•</span>
+           Full-Stack Product & MVP Development
+         </div>
+       </div>
     </section>
   )
 }
