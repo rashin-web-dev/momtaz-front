@@ -61,7 +61,7 @@ function Index() {
     "creator": {
       "@type": "Person",
       "name": "Rashin Latify",
-      "url": "https://www.rashin-web-dev.ir"
+      "url": "https://github.com/rashin-web-dev/momtaz-front"
     }
   }
 

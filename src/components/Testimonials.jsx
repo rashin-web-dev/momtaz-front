@@ -121,7 +121,7 @@ function Testimonials() {
          </div>
 
          <div className="mt-10 text-center text-xs text-slate-500">
-           Built by <a href="https://www.rashin-web-dev.ir" className="text-[#BF953F] hover:underline font-medium">Rashin Web Dev</a>
+           Built by <a href="https://github.com/rashin-web-dev/momtaz-front" className="text-[#BF953F] hover:underline font-medium">Rashin Web Dev</a>
            <span className="mx-2">•</span>
            Full-Stack Product & MVP Development
          </div>

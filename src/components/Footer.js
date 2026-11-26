@@ -87,7 +87,7 @@ const Footer = memo(() => {
                international community.
              </p>
              <div className="mt-2 text-xs text-slate-500">
-               Built by <a href="https://www.rashin-web-dev.ir" className="text-[#D4AF37] hover:underline">Rashin Web Dev</a>
+               Built by <a href="https://github.com/rashin-web-dev/momtaz-front" className="text-[#D4AF37] hover:underline">Rashin Web Dev</a>
              </div>
              <div className="mt-6 flex gap-2">
               {[

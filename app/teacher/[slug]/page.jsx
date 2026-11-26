@@ -320,7 +320,7 @@ function TeacherDetail({ params }) {
 
                    {/* Brand attribution */}
                    <div className="mt-6 text-center text-xs text-slate-500">
-                     Built by <a href="https://www.rashin-web-dev.ir" className="text-[#BF953F] hover:underline font-medium">Rashin Web Dev</a> • Full-Stack Product & MVP Development
+                     Built by <a href="https://github.com/rashin-web-dev/momtaz-front" className="text-[#BF953F] hover:underline font-medium">Rashin Web Dev</a> • Full-Stack Product & MVP Development
                    </div>
                  </div>
                </div>

@@ -71,7 +71,7 @@ function CTABanner() {
               </div>
 
               <div className="mt-6 text-xs text-slate-400">
-                Built by <a href="https://www.rashin-web-dev.ir" className="text-[#D4AF37] hover:underline">Rashin Web Dev</a>
+                Built by <a href="https://github.com/rashin-web-dev/momtaz-front" className="text-[#D4AF37] hover:underline">Rashin Web Dev</a>
               </div>
             </div>
 

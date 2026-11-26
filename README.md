@@ -5,7 +5,7 @@ Built by Rashin Web Dev
 Full-Stack Product & MVP Development
 
 Website:
-https://www.rashin-web-dev.ir
+https://github.com/rashin-web-dev/momtaz-front
 
 GitLab:
 https://gitlab.com/rashin-web/
@@ -252,7 +252,7 @@ My work focuses on:
 * AI-Assisted Development Workflows
 
 Website:
-https://www.rashin-web-dev.ir
+https://github.com/rashin-web-dev/momtaz-front
 
 GitLab:
 https://gitlab.com/rashin-web/

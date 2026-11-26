@@ -89,7 +89,7 @@ export default function PageHero({
           )}
 
           <div className="mt-6 text-xs text-slate-500">
-            Built by <a href="https://www.rashin-web-dev.ir" className="text-[#BF953F] hover:underline font-medium">Rashin Web Dev</a>
+            Built by <a href="https://github.com/rashin-web-dev/momtaz-front" className="text-[#BF953F] hover:underline font-medium">Rashin Web Dev</a>
           </div>
         </motion.div>
       </div>
