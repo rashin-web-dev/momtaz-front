@@ -1,29 +1,23 @@
 # Momtaz Language Academy
 
-Built by Rashin Web Dev
+A modern, responsive educational platform for language learning with course management, teacher profiles, and video content. Built as a frontend application with Next.js 16 (App Router), React 19, Redux Toolkit Query, and Tailwind CSS.
 
-Full-Stack Product & MVP Development
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=flat&logo=nextdotjs)
+![React](https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat&logo=typescript)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-38BDF8?style=flat&logo=tailwindcss)
+![Redux Toolkit](https://img.shields.io/badge/Redux_Toolkit-764ABC?style=flat&logo=redux)
+![Cloudflare Workers](https://img.shields.io/badge/Cloudflare_Workers-F38020?style=flat&logo=cloudflare)
 
-Website:
-https://github.com/rashin-web-dev/momtaz-front
-
-GitLab:
-https://gitlab.com/rashin-web/
-
-[![Production Ready](https://img.shields.io/badge/Production-Ready-blue?style=for-the-badge)]()
-[![Case Study](https://img.shields.io/badge/Case%20Study-Educational%20Platform-green?style=for-the-badge)]()
-[![Product Development](https://img.shields.io/badge/Product%20Development-Full%20Stack-purple?style=for-the-badge)]()
-[![Responsive Design](https://img.shields.io/badge/Responsive-Design-orange?style=for-the-badge)]()
-[![Modern Architecture](https://img.shields.io/badge/Modern-Architecture-red?style=for-the-badge)]()
-[![AI-Assisted Workflow](https://img.shields.io/badge/AI-Assisted%20Workflow-yellow?style=for-the-badge)]()
-
-A full-stack educational platform for language learning with course management, teacher profiles, and video content for Momtaz Language Academy.
+**Live Demo:** https://www.momtaz-academy.ir/
+**Portfolio Case Study:** https://www.rashin-web-dev.com/projects/momtaz-language-academy
+**Repository:** https://github.com/rashin-web-dev/momtaz-front
 
 ---
 
-## Overview
+## Project Overview
 
-Momtaz Language Academy is a modern web application designed to showcase and manage language courses for an international language school. The platform serves students, parents, and prospective learners with information about courses, instructors, and academy life across multiple branches in Amsterdam and Berlin.
+Momtaz Language Academy is a frontend web application for an international language school with branches in Amsterdam and Berlin. The platform showcases language courses (English, German, French, Spanish), instructor profiles, educational videos, and branch-specific information.
 
 **Target Audience:**
 - Students seeking language education
@@ -31,138 +25,225 @@ Momtaz Language Academy is a modern web application designed to showcase and man
 - Prospective learners interested in language programs
 
 **Problem Solved:**
-Traditional language schools struggle with outdated websites that don't effectively communicate their offerings or provide a modern user experience for course discovery and enrollment.
+Traditional language schools often rely on outdated static websites that don't effectively communicate course offerings or provide a modern user experience for course discovery.
 
-**Why Built:**
-To replace an outdated brochure-style website with a dynamic, responsive platform that showcases course offerings, instructor expertise, and academy culture.
-
----
-
-## Problem
-
-Language academies typically face challenges with:
-
-- **Outdated digital presence** - Static websites that don't reflect modern teaching methods
-- **Poor course discovery** - Difficulty for students to find suitable programs
-- **Limited branch visibility** - No centralized way to showcase multiple locations
-- **Teacher information scattered** - Students can't easily explore instructor profiles
-- **No engaging content preview** - Lack of video demonstrations or interactive elements
-
-This project addresses these by providing a comprehensive, modern web experience that transforms how prospective students engage with language education offerings.
-
----
-
-## Solution
-
-Built as a full-stack Next.js application with:
-
-- **Dynamic course catalog** with filtering by language, level, and availability
-- **Teacher profiles** showcasing expertise and branch assignments
-- **Video gallery** featuring learning clips and academy life
-- **Multi-branch support** with location-specific instructor listings
-- **Responsive design** optimized for all devices and screen sizes
-- **Performance-focused architecture** with modern React 19 and Next.js 16
+**My Role:**
+Frontend development within a team. I was responsible for the complete frontend architecture, implementation, API integration, responsive design, and deployment configuration. Backend (Django REST Framework) and product strategy were handled by other team members.
 
 ---
 
 ## Key Features
 
-### User Features
-- Browse courses by language (English, German, French, Spanish)
-- Filter courses by level (Kids, Teens, Adults)
-- View teacher profiles and certifications
-- Watch educational videos and academy life content
-- Responsive experience across all devices
+### User-Facing Features
+- **Course Catalog** — Browse and filter courses by language, level (Kids, Teens, Adults), and availability
+- **Teacher Profiles** — Instructor showcase with certifications, expertise, and branch assignments
+- **Video Gallery** — Educational content and academy life videos with category filtering
+- **Multi-Branch Support** — Location-specific instructor listings for Amsterdam and Berlin
+- **Fully Responsive** — Mobile-first design optimized for all devices and screen sizes
+- **RTL/LTR Support** — Prepared for Persian/Farsi localization with bundled fonts
 
-### Admin Features
-- Course management via backend API
-- Branch location management
-- Video content organization
-- Teacher profile management
-
-### Platform Features
-- Next.js 16 with React 19
-- Redux Toolkit Query for API state management
-- Tailwind CSS with custom design system
-- Framer Motion animations
-- Mobile-first responsive design
+### Technical Features
+- **Next.js 16 App Router** — Server Components for SEO-critical pages, Client Components for interactivity
+- **Redux Toolkit Query** — Centralized API layer with caching, optimistic updates, and environment-aware base configuration
+- **Tailwind CSS + Custom Design System** — Utility-first styling with consistent component patterns
+- **Framer Motion & react-awesome-reveal** — Smooth animations and scroll-triggered reveals
+- **JSON-LD Structured Data** — Schema.org markup for LanguageSchool and SoftwareApplication
+- **Cloudflare Workers Deployment** — Edge deployment via OpenNext adapter
 
 ---
 
-## Architecture
+## Technical Implementation
+
+### Architecture
 
 ```
-Frontend (Next.js 16)
+Frontend (Next.js 16 App Router)
     ↓
 Redux Toolkit Query (API Layer)
     ↓
 Backend API (Django REST Framework)
 ```
 
-- **Frontend**: Server-side rendered React application with App Router
-- **State Management**: RTK Query for caching and API integration
-- **Styling**: Tailwind CSS with custom component classes
-- **Deployment**: Cloudflare Workers via OpenNext
+- **Frontend:** Server-side rendered React application using App Router with hybrid rendering (static + dynamic routes)
+- **State Management:** RTK Query for server state; React Context for client-side search/global UI state
+- **Styling:** Tailwind CSS with custom component classes and design tokens
+- **Deployment:** Cloudflare Workers via OpenNext for edge performance
+
+### Project Structure
+
+```
+momtaz-front/
+├── app/                          # Next.js App Router pages
+│   ├── layout.jsx                # Root layout, metadata, providers
+│   ├── page.jsx                  # Homepage composition
+│   ├── about/page.jsx
+│   ├── contact/page.jsx
+│   ├── courses/page.jsx
+│   ├── course/[id]/page.jsx
+│   ├── teacher/[slug]/page.jsx
+│   ├── video/[type]/page.jsx
+│   └── branch/[id]/page.jsx
+├── src/
+│   ├── components/               # Reusable UI components
+│   │   ├── Gallery.jsx           # Hero carousel with video support
+│   │   ├── CourseList.jsx        # Filterable course grid
+│   │   ├── CourseCard.jsx        # Individual course card
+│   │   ├── TeacherList.jsx       # Teacher grid with branch filtering
+│   │   ├── TeacherCard.jsx       # Teacher profile card
+│   │   ├── VideoList.jsx         # Video gallery with tabs
+│   │   ├── BaseHeader.jsx        # Main navigation
+│   │   ├── TopHeader.jsx         # Contact bar
+│   │   ├── Footer.jsx
+│   │   ├── Branch.jsx            # Branch selector
+│   │   ├── SearchContext.js      # Global search state
+│   │   ├── SEO.jsx               # JSON-LD injection
+│   │   └── ...
+│   ├── landing/Index.jsx         # Homepage section composition
+│   ├── redux/
+│   │   ├── store.js              # RTK store configuration
+│   │   └── services/             # RTK Query API slices
+│   │       ├── baseConfig.js     # Environment-aware base queries
+│   │       ├── course/courseAPI.js
+│   │       ├── teacher/teacherAPI.js
+│   │       ├── gallery/galleryAPI.js
+│   │       ├── gallery/videoAPI.js
+│   │       ├── education/educationAPI.js
+│   │       └── auth/             # Auth endpoints (login, register, etc.)
+│   ├── lib/api.js                # API base URL & auth header helpers
+│   └── pages/                    # Legacy Pages Router components (being migrated)
+├── public/                       # Static assets
+├── screenshots/                  # Project screenshots for documentation
+├── next.config.js                # Next.js configuration
+├── tailwind.config.js            # Tailwind configuration
+└── package.json
+```
+
+### API Integration
+
+The frontend communicates with a Django REST Framework backend via Redux Toolkit Query:
+
+- **Centralized Base Configuration** (`src/redux/services/baseConfig.js`) — Single source of truth for API base URL and auth headers, supporting both development and production environments
+- **Domain-Organized Slices** — Separate API slices for courses, teachers, gallery, education, and auth
+- **SSR-Compatible** — Fixed server-side crashes from `document.cookie` access by moving auth header logic to a client-safe utility
+- **TypeScript Interfaces** — Strongly typed API responses for course, teacher, video, and branch entities
+
+### Responsive Design
+
+- **Mobile-First Approach** — Tailwind's responsive utilities (`sm:`, `md:`, `lg:`, `xl:`) throughout
+- **Breakpoints:** 640px, 768px, 1024px, 1280px
+- **Touch-Friendly** — Adequate tap targets, swipeable carousels (Swiper), mobile navigation drawer
+- **Tested On:** Chrome DevTools device toolbar, physical iOS/Android devices
+
+### Performance & SEO
+
+- **Static Generation** — Homepage, about, contact, courses listing prerendered at build time
+- **Dynamic Routes** — Course detail, teacher detail, video pages server-rendered on demand
+- **Metadata API** — Per-route `metadata` exports for title, description, Open Graph, Twitter cards
+- **JSON-LD** — Structured data for LanguageSchool (homepage) and Course/Profile (detail pages)
+- **Image Optimization** — Next.js Image component with remote patterns for Cloudinary and backend media
+- **Font Optimization** — `next/font/local` for self-hosted web fonts (Roboto, Yekan Bakh)
 
 ---
 
-## Tech Stack
+## Engineering Decisions & Challenges
 
-### Frontend
-- Next.js 16 - React framework with App Router
-- React 19 - Modern UI library
-- Tailwind CSS 3 - Utility-first styling
-- Framer Motion - Animation library
-- Redux Toolkit - State management
+### Next.js 16 Migration (from CRA)
+Upgraded from Create React App to Next.js 16 with React 19. Key migrations:
+- React Router → Next.js App Router (file-based routing)
+- Webpack → Turbopack (development)
+- Client-only rendering → Hybrid SSR/SSG
+- Context-based API calls → RTK Query with caching
 
-### Backend
-- Django REST Framework - API backend
-- PostgreSQL - Database
+### API Layer Refactor
+Consolidated 7 duplicate RTK Query slice definitions into a centralized `baseConfig.js` with `publicBaseQuery` and `authedBaseQuery` factories. This eliminated environment-specific URL scattering and simplified auth header management.
 
-### Infrastructure
-- Cloudflare Workers - Serverless deployment
-- OpenNext - Next.js adapter for Cloudflare
+### SSR Compatibility Fix
+Resolved `document.cookie` access crashes during server-side rendering by extracting auth header logic into a client-only utility (`src/lib/api.js`) that safely reads cookies only in browser context.
 
-### Development Tools
-- Vite-inspired build with Turbopack
-- ESLint for code quality
+### Dual Router Transition
+The codebase currently uses both App Router (`app/`) for new pages and legacy Pages Router components (`src/pages/`) for auth flows. The migration is incremental to maintain stability.
 
 ---
 
-## My Role
+## My Contribution & Responsibilities
 
-As the sole developer, I was responsible for:
+As the **frontend developer** on a team project:
 
-- Product architecture and technical decisions
-- UI/UX design and component development
-- Frontend development with Next.js migration
-- API integration and state management
-- Responsive design implementation
-- Deployment configuration
+| Area | My Responsibility |
+|------|-------------------|
+| Frontend Architecture | Next.js 16 App Router setup, routing strategy, component hierarchy |
+| UI Implementation | All user-facing components: hero, course catalog, teacher profiles, video gallery, branch selector, forms |
+| API Integration | RTK Query setup, base configuration, all API slices, TypeScript interfaces |
+| State Management | Redux store, RTK Query middleware, React Context for search/UI state |
+| Responsive Design | Mobile-first Tailwind implementation, breakpoint testing, RTL preparation |
+| Performance | Static generation strategy, image optimization, font loading, bundle analysis |
+| Deployment | Cloudflare Workers + OpenNext configuration, environment management |
+| Code Quality | ESLint setup, TypeScript strict mode, component patterns, documentation |
 
----
-
-## Challenges & Learnings
-
-### Technical Challenges
-- **Next.js 16 Migration**: Upgraded from CRA to Next.js 16 with React 19, requiring migration from react-router-dom and webpack to Turbopack
-- **API Layer Refactor**: Consolidated 7 duplicate RTK Query slices into centralized baseConfig for better environment management
-- **SSR Compatibility**: Fixed server-side crashes from document.cookie access in API endpoints
-
-### Product Decisions
-- Chose Next.js for SEO benefits and performance
-- Implemented branch-based filtering for multi-location support
-- Designed responsive course cards with dynamic content rotation
+**Not my responsibility:** Backend API (Django), database design, product strategy, UX research, content creation, DevOps infrastructure beyond frontend deployment.
 
 ---
 
-## Results
+## Installation & Development
 
-- Modern educational platform replacing outdated static site
-- Responsive cross-device experience
-- Scalable architecture ready for feature expansion
-- Improved course discovery workflow
-- Clean, maintainable codebase with centralized API configuration
+### Prerequisites
+- Node.js 18+ (Node 20+ recommended)
+- npm or pnpm
+
+### Installation
+```bash
+git clone https://github.com/rashin-web-dev/momtaz-front.git
+cd momtaz-front
+npm install
+```
+
+### Environment Variables
+Copy `.env.example` to `.env.local`:
+```bash
+cp .env.example .env.local
+```
+
+Required variables:
+| Variable | Description | Example |
+|----------|-------------|---------|
+| `NEXT_PUBLIC_API_URL` | Backend API base URL | `https://momtaz.onrender.com` |
+| `BASE_MAIN` | Admin/media base URL | `https://momtaz.onrender.com/admin/` |
+
+### Development Server
+```bash
+npm run dev
+```
+Open http://localhost:3000
+
+### Available Scripts
+```bash
+npm run dev              # Start development server (Turbopack)
+npm run build            # Production build
+npm run cloudflare-build # Build for Cloudflare Workers via OpenNext
+npm run preview          # Preview Cloudflare build locally
+npm run deploy           # Deploy to Cloudflare Workers
+npm run lint             # Run ESLint
+```
+
+---
+
+## Screenshots
+
+### Homepage
+![Homepage](screenshots/homepage.png)
+*Hero section with course highlights, language showcase, and animated gallery*
+
+### Course Catalog
+![Courses](screenshots/courses.png)
+*Filterable course listings with level indicators, language tags, and book information*
+
+### Teacher Profiles
+![Teachers](screenshots/teachers.png)
+*Instructor showcase with certifications, expertise areas, and branch assignments*
+
+### Mobile Experience
+![Mobile](screenshots/mobile.png)
+*Fully responsive design with mobile navigation drawer and optimized layouts*
 
 ---
 
@@ -171,92 +252,29 @@ As the sole developer, I was responsible for:
 - Payment integration for online course registration
 - User dashboard for enrolled students
 - Real-time chat with instructors
-- Advanced search and filtering
-- Multi-language support
+- Advanced search and filtering with Algolia or similar
+- Multi-language content (Persian/Farsi, German, Dutch)
+- Automated visual regression testing
+- Storybook component documentation
 
 ---
 
-## Local Development
+## Credits & Ownership
 
-### Prerequisites
-- Node.js 18+
-- npm or yarn
+**Project:** Momtaz Language Academy  
+**Frontend Development:** Rashin Latify (Rashin Web Dev)  
+**Backend Development:** Team members (Django REST Framework)  
+**Design & Product:** Collaborative team effort  
+**Deployment:** Cloudflare Workers via OpenNext  
 
-### Installation
-```bash
-npm install
-```
-
-### Environment Variables
-Create `.env.local`:
-```bash
-NEXT_PUBLIC_API_URL=https://momtaz.onrender.com
-```
-
-### Development Server
-```bash
-npm run dev
-```
-Open http://localhost:3000
-
-### Build Commands
-```bash
-npm run build      # Production build
-npm run preview    # Cloudflare preview
-npm run deploy     # Deploy to Cloudflare
-npm run lint       # Run ESLint
-```
+This repository contains the frontend application only. The backend API is maintained separately.
 
 ---
 
-## Screenshots
+## License
 
-### Homepage
-Hero section with course highlights and language showcase
-
-### Course Catalog
-Filterable course listings with level indicators and book information
-
-### Teacher Profiles
-Instructor showcase with branch assignments
-
-### Video Gallery
-Educational and academy-life video content
-
-### Mobile Experience
-Fully responsive design for mobile learners
+Private repository — portfolio demonstration purposes only.
 
 ---
 
-## Live Demo
-
-- **Live Website**: https://www.momtaz-academy.ir/
-- **Repository**: https://gitlab.com/rashin-web/
-
----
-
-## About The Developer
-
-Developed by Rashin Latify.
-
-Full-Stack Product & MVP Developer.
-
-I specialize in building MVPs, booking platforms, educational systems, dashboards, and modern web applications using modern engineering practices and AI-assisted development workflows.
-
-My work focuses on:
-
-* Product Thinking
-* Full-Stack Development
-* Scalable Architecture
-* Modern UI/UX
-* AI-Assisted Development Workflows
-
-Website:
-https://github.com/rashin-web-dev/momtaz-front
-
-GitLab:
-https://gitlab.com/rashin-web/
-
----
-
-Built by Rashin Web Dev
+*Built by [Rashin Web Dev](https://www.rashin-web-dev.com) — React & Next.js Developer | Agency Partner*
