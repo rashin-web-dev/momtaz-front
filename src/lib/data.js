@@ -9,7 +9,7 @@ import mediaTypesRaw from "../../content/gallery_mediatype.json";
 import videosRaw from "../../content/gallery_video.json";
 import branchesRaw from "../../content/main_branch.json";
 import educationTermsRaw from "../../content/education_term.json";
-import usersRaw from "../../content/accounts_customuser.json";
+import usersRaw from "../../content/accounts_customuser.example.json";
 
 function ensureArray(val) {
   return Array.isArray(val) ? val : [];

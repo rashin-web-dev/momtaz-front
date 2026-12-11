@@ -31,6 +31,9 @@ yarn-error.log*
 .env.test.local
 .env.production.local
 
+# private account data (exported from backend; never publish)
+content/accounts_customuser.json
+
 # vercel
 .vercel
 

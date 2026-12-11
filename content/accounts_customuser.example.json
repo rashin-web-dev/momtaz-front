@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "password": "",
+    "last_login": null,
+    "is_superuser": false,
+    "mobile_number": "",
+    "email": "teacher.one@example.com",
+    "name": "Teacher One",
+    "family": "Demo",
+    "national_id": "",
+    "birth_date": null,
+    "address": "",
+    "main_img": null,
+    "gender": "",
+    "register_date": null,
+    "is_active": true,
+    "rank": "",
+    "active_code": "",
+    "branch_id": 1
+  },
+  {
+    "id": 2,
+    "password": "",
+    "last_login": null,
+    "is_superuser": false,
+    "mobile_number": "",
+    "email": "teacher.two@example.com",
+    "name": "Teacher Two",
+    "family": "Demo",
+    "national_id": "",
+    "birth_date": null,
+    "address": "",
+    "main_img": null,
+    "gender": "",
+    "register_date": null,
+    "is_active": true,
+    "rank": "",
+    "active_code": "",
+    "branch_id": 1
+  }
+]
